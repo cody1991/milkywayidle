@@ -1,0 +1,126 @@
+import { useEffect, useState } from 'react';
+import {
+  ChecklistItem,
+  INITIAL_CHECKLIST,
+  Priority,
+  Category,
+} from '../data/accountData';
+
+const STORAGE_KEY = 'mwi_optimizer_xavierma_v4';
+
+export interface PersistedState {
+  checklist: ChecklistItem[];
+  completedGuideSteps: string[];
+  notes: string;
+}
+
+const DEFAULT_STATE: PersistedState = {
+  checklist: INITIAL_CHECKLIST,
+  completedGuideSteps: [],
+  notes: '',
+};
+
+export function useDashboardState() {
+  const [state, setState] = useState<PersistedState>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return DEFAULT_STATE;
+      const parsed = JSON.parse(raw) as Partial<PersistedState>;
+      return {
+        checklist: parsed.checklist ?? DEFAULT_STATE.checklist,
+        completedGuideSteps: parsed.completedGuideSteps ?? [],
+        notes: parsed.notes ?? '',
+      };
+    } catch {
+      return DEFAULT_STATE;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [state]);
+
+  const toggleChecklist = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      checklist: prev.checklist.map((item) =>
+        item.id === id ? { ...item, done: !item.done } : item
+      ),
+    }));
+  };
+
+  const addChecklistItem = (title: string, detail: string, priority: Priority, category: Category) => {
+    const newItem: ChecklistItem = {
+      id: `custom-${Date.now()}`,
+      title: title.trim(),
+      detail: detail.trim() || '自定义优化项',
+      priority,
+      category,
+      impact: '自定义目标',
+      done: false,
+      custom: true,
+    };
+    setState((prev) => ({
+      ...prev,
+      checklist: [newItem, ...prev.checklist],
+    }));
+  };
+
+  const deleteChecklistItem = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      checklist: prev.checklist.filter((item) => item.id !== id),
+    }));
+  };
+
+  const toggleGuideStep = (id: string) => {
+    setState((prev) => {
+      const exists = prev.completedGuideSteps.includes(id);
+      return {
+        ...prev,
+        completedGuideSteps: exists
+          ? prev.completedGuideSteps.filter((s) => s !== id)
+          : [...prev.completedGuideSteps, id],
+      };
+    });
+  };
+
+  const setNotes = (notes: string) => {
+    setState((prev) => ({ ...prev, notes }));
+  };
+
+  const exportJson = () => JSON.stringify(state, null, 2);
+
+  const importJson = (json: string): boolean => {
+    try {
+      const parsed = JSON.parse(json) as Partial<PersistedState>;
+      if (!Array.isArray(parsed.checklist)) return false;
+      setState({
+        checklist: parsed.checklist,
+        completedGuideSteps: parsed.completedGuideSteps ?? [],
+        notes: parsed.notes ?? '',
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const resetAll = () => setState(DEFAULT_STATE);
+
+  return {
+    state,
+    toggleChecklist,
+    toggleGuideStep,
+    addChecklistItem,
+    deleteChecklistItem,
+    setNotes,
+    exportJson,
+    importJson,
+    resetAll,
+  };
+}

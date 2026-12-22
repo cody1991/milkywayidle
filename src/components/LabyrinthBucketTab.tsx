@@ -1,0 +1,199 @@
+import { useState } from 'react';
+import { BookOpen, Compass, ShieldAlert, AlertCircle } from 'lucide-react';
+import { LABYRINTH_ROOMS, LOADOUTS } from '../data/accountData';
+
+export function LabyrinthBucketTab() {
+  const [selectedLoadout, setSelectedLoadout] = useState(LOADOUTS[0].id);
+  const combatRooms = LABYRINTH_ROOMS.filter((r) => r.type === 'combat');
+  const active = LOADOUTS.find((l) => l.id === selectedLoadout) ?? LOADOUTS[0];
+
+  // Only show gear slots that actually have warnings/issues or strategic notes!
+  const actionableGear = active.gear.filter((g) => g.status !== 'ok' || Boolean(g.note));
+
+  return (
+    <div className="space-y-6">
+      {/* Concise Labyrinth Shop Priority & Golden Rules (Replaces 14 useless +/- bars!) */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Compass className="h-5 w-5 text-indigo-600" />
+            <h2 className="text-base font-bold text-slate-900">迷宫商店加点顺序 & 冲层铁律（adudu + HG 版）</h2>
+          </div>
+          <span className="text-xs text-slate-500">
+            你的生活房全部 +46 ~ +71 已成型，短板完全在火把上限与 7 个战斗房
+          </span>
+        </div>
+
+        {/* Single crisp shop priority bar */}
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 text-xs text-slate-700 leading-relaxed">
+          <span className="font-bold text-indigo-900">下一步商店加点顺序（现有 559 代币）：</span>
+          <span className="font-semibold text-rose-700"> ① 火把上限 (1/15，下级仅 200，包里 2,488 火把严重溢出！)</span> →{' '}
+          <span className="font-semibold text-amber-800"> ② 探照灯上限 (4/10，下级 300)</span> →{' '}
+          <span className="font-semibold text-slate-900"> ③ 补满 战斗伤害 / 攻速 / 暴击 (10/12 → 12/12)</span> →{' '}
+          <span className="text-slate-500"> ④ 深度稳定过 9 层后再补全自动层数 (9/15)。冷却(6/6)和斗篷(8/8)已满。</span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs text-slate-600">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <span className="font-semibold text-slate-900">先信标再斗篷：</span>被堵路时先开信标看清后面再交斗篷；失败重试<strong>不额外扣火把</strong>（进房才扣）。
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <span className="font-semibold text-slate-900">1–4层不绕路捡箱：</span>5 层起按 <code className="text-indigo-700 font-semibold">x = 剩余火把/25</code> 决定提前几层全清（F10 收益 ~137M/天）。
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <span className="font-semibold text-slate-900">外部茶/咖啡无效：</span>迷宫只吃专家箱子；但<strong>采集/效率/速度卷轴在生活房生效</strong>！装插件 GreasyFork #566829 算 70% 胜率跳过线。
+          </div>
+        </div>
+      </div>
+
+      {/* 10 Combat Rooms Weakness & Fix Table */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-5 w-5 text-rose-500" />
+            <h2 className="text-base font-bold text-slate-900">10 大迷宫战斗怪弱点 & 你的修复方案（必须对弱点！）</h2>
+          </div>
+          <span className="text-xs text-slate-500">+15 顶级装也打不过 F6 非弱点螳螂，却能轻松打 F13 弱点弓手</span>
+        </div>
+
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-50 text-slate-500">
+              <tr>
+                <th className="px-3.5 py-2.5 font-semibold">怪物</th>
+                <th className="px-3.5 py-2.5 font-semibold">弱点</th>
+                <th className="px-3.5 py-2.5 font-semibold">当前配置</th>
+                <th className="px-3.5 py-2.5 font-semibold">当前阈值</th>
+                <th className="px-3.5 py-2.5 font-semibold">具体修复建议</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {combatRooms.map((room) => {
+                const pos = room.skipThreshold >= 0;
+                return (
+                  <tr key={room.enName} className={pos ? 'bg-white' : 'bg-rose-50/25'}>
+                    <td className="px-3.5 py-2.5 font-semibold text-slate-900 whitespace-nowrap">{room.name}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      <span className="rounded-md border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700">
+                        {room.weakness}
+                      </span>
+                    </td>
+                    <td className="px-3.5 py-2.5 text-slate-700 whitespace-nowrap">{room.loadout}</td>
+                    <td className={`px-3.5 py-2.5 font-mono font-bold whitespace-nowrap ${pos ? 'text-emerald-600' : 'text-rose-600'}`}>
+                      {pos ? `+${room.skipThreshold}` : room.skipThreshold}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-slate-600">{room.note}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Actionable Loadout Fixes Only */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 className="text-base font-bold text-slate-900">三系水桶 & 炼金预设修改清单（只列需改项）</h2>
+          <div className="flex flex-wrap gap-1.5">
+            {LOADOUTS.map((l) => (
+              <button
+                key={l.id}
+                onClick={() => setSelectedLoadout(l.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                  selectedLoadout === l.id
+                    ? 'border-indigo-600 bg-indigo-600 text-white'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {l.name.split('（')[0]}
+                {l.status === 'critical' && <ShieldAlert className="h-3.5 w-3.5 text-rose-400" />}
+                {l.status === 'warn' && <AlertCircle className="h-3.5 w-3.5 text-amber-400" />}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+          <span className="font-semibold text-slate-900">{active.name}：</span>
+          {active.summary}
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {/* Actionable Gear */}
+          <div className="space-y-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">装备部位修改 / 升级路线</h3>
+            {actionableGear.map((g, idx) => (
+              <div key={idx} className="rounded-xl border border-slate-200 bg-white p-3 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-slate-900">
+                    {g.slot} · {g.item}
+                    {g.refined ? ' ★' : ''}
+                    {g.enhancement !== undefined ? ` +${g.enhancement}` : ''}
+                  </span>
+                  {g.status === 'critical' && (
+                    <span className="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[11px] font-medium text-rose-700">急修</span>
+                  )}
+                  {g.status === 'warn' && (
+                    <span className="rounded bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">可提</span>
+                  )}
+                </div>
+                {g.note && <p className="mt-1 text-slate-600">{g.note}</p>}
+              </div>
+            ))}
+          </div>
+
+          {/* Abilities + Food/Drinks Issues */}
+          <div className="space-y-4">
+            {active.abilities.length > 0 && (
+              <div className="space-y-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">技能栏 & 触发条件</h3>
+                {active.abilities.map((ab, i) => (
+                  <div
+                    key={i}
+                    className={`rounded-xl border p-2.5 text-xs ${
+                      ab.status === 'critical'
+                        ? 'border-rose-200 bg-rose-50/40'
+                        : ab.status === 'warn'
+                        ? 'border-amber-200 bg-amber-50/40'
+                        : 'border-slate-200 bg-slate-50/50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between font-medium text-slate-900">
+                      <span>{ab.name}</span>
+                      <span className="font-mono text-indigo-700">Lv.{ab.level}</span>
+                    </div>
+                    {ab.trigger && <div className="text-[11px] font-mono text-slate-500 mt-0.5">当前触发：{ab.trigger}</div>}
+                    {ab.note && <div className="text-[11px] text-rose-700 mt-0.5 font-medium">{ab.note}</div>}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">饮品 & 食物检查</h3>
+              {active.drinks.map((d, i) => (
+                <div key={i} className="rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-900">{d.name}</span>
+                    {d.stock !== undefined && <span className="font-mono text-slate-500">库存 {d.stock.toLocaleString()}</span>}
+                  </div>
+                  {d.note && <div className="mt-0.5 text-[11px] font-medium text-rose-700">{d.note}</div>}
+                </div>
+              ))}
+              {active.food.filter((f) => f.note).map((f, i) => (
+                <div key={i} className="rounded-xl border border-amber-200 bg-amber-50/40 p-2.5 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-900">{f.name}</span>
+                    <span className="font-mono text-slate-500">{f.trigger}</span>
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium text-amber-800">{f.note}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
