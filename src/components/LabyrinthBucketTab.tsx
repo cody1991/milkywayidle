@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Compass, ShieldAlert, AlertCircle } from 'lucide-react';
+import { BookOpen, Compass, ShieldAlert, AlertCircle, Swords } from 'lucide-react';
 import { LABYRINTH_ROOMS, LOADOUTS } from '../data/accountData';
 
 export function LabyrinthBucketTab() {
@@ -191,6 +191,34 @@ export function LabyrinthBucketTab() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Dungeon & Endgame Summary */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Swords className="h-5 w-5 text-rose-600" />
+            <h2 className="text-base font-bold text-slate-900">地下城 & 终局属性路线（HG 2026.9 + 灵犀）</h2>
+          </div>
+          <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+            属性优先级：攻击 &gt; 远程 &gt; 魔法/防御 &gt; 近战 &gt; 耐力 &gt; 智力
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3 text-xs text-slate-600 leading-relaxed">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+            <div className="text-sm font-bold text-slate-900">地下城打什么？</div>
+            <p><strong>跳过 D1</strong>（易亏）；<strong>D2 底材已够</strong>（16件披风+187K币）；主力组队打 <strong>D3 秘法 / D4 海盗 T1 精炼本</strong> 清掉 65 个钥匙碎片。打本必换<strong>暴击咖啡</strong> + 全开战斗卷轴！</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+            <div className="text-sm font-bold text-slate-900">暮光 T3 组队（100M+/天）</div>
+            <p>灵犀实测精炼近战组队暮光 T3 日净收益可达 <strong>100M+/天</strong>；精炼升级顺序牢记：<strong>先全身 ★+12 防具，再冲 ★+14 武器</strong>。</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+            <div className="text-sm font-bold text-slate-900">定向补攻击 & 远魔</div>
+            <p>切<strong>枪 + 攻击护符</strong>可 100% 灌攻击经验；<strong>远魔 94→105+</strong> 找队友组队带，只要不同时低 ≥20% 且低 ≥10 级就无经验惩罚。</p>
           </div>
         </div>
       </div>

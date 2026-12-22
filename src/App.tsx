@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
-  BookOpen,
   Coins,
   Compass,
   Download,
+  FlaskConical,
   Footprints,
   LayoutDashboard,
   RotateCcw,
@@ -13,19 +13,19 @@ import {
 import { ACCOUNT_PROFILE } from './data/accountData';
 import { useDashboardState } from './hooks/useDashboardState';
 import { GuideTab } from './components/GuideTab';
+import { CraftMoneyTab } from './components/CraftMoneyTab';
 import { OverviewTab } from './components/OverviewTab';
 import { CashoutFixesTab } from './components/CashoutFixesTab';
 import { LabyrinthBucketTab } from './components/LabyrinthBucketTab';
-import { PlaybookTab } from './components/PlaybookTab';
 
-type TabId = 'guide' | 'overview' | 'cashout' | 'labyrinth' | 'playbook';
+type TabId = 'guide' | 'craft' | 'cashout' | 'labyrinth' | 'overview';
 
 const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }[] = [
   { id: 'guide', label: '傻瓜执行指引', icon: Footprints, badge: '10步' },
-  { id: 'overview', label: '完整清单', icon: LayoutDashboard },
+  { id: 'craft', label: '强化 & 炼金专精', icon: FlaskConical, badge: '新' },
   { id: 'cashout', label: '变现 & 公会', icon: Coins, badge: '1.39B+' },
-  { id: 'labyrinth', label: '迷宫 & 配装', icon: Compass },
-  { id: 'playbook', label: '炼金 / 强化 / 地下城', icon: BookOpen },
+  { id: 'labyrinth', label: '迷宫 & 地下城配装', icon: Compass },
+  { id: 'overview', label: '完整清单', icon: LayoutDashboard },
 ];
 
 export default function App() {
@@ -135,6 +135,7 @@ export default function App() {
             onToggleStep={toggleGuideStep}
           />
         )}
+        {activeTab === 'craft' && <CraftMoneyTab />}
         {activeTab === 'overview' && (
           <OverviewTab
             checklist={state.checklist}
@@ -147,7 +148,6 @@ export default function App() {
         )}
         {activeTab === 'cashout' && <CashoutFixesTab />}
         {activeTab === 'labyrinth' && <LabyrinthBucketTab />}
-        {activeTab === 'playbook' && <PlaybookTab />}
       </main>
 
       {/* Backup / Import Modal */}
