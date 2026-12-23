@@ -139,9 +139,9 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '68.94M/天',
   combatGearScore: 8448,
   skillingGearScore: 5600,
-  gold: '299M (+750M 市场待收)',
+  gold: '262M (+1,314M 市场待收)',
   cowbells: 161,
-  currentAction: '奶酪锻造 - 彩虹奶酪（0 保护连出 +7 阴森披风 ✅）',
+  currentAction: '熊熊星球 (T3) 组队冲远程 95→105+ ✅',
   tokens: [
     { name: '海盗代币', value: '已兑换挂牌', estValue: '回款中' },
     { name: '阴森代币', value: '已兑换挂牌', estValue: '回款中' },
@@ -268,7 +268,7 @@ export const SKILLS: SkillItem[] = [
   { id: 'defense', name: '防御', enName: 'Defense', level: 126, progress: 33.33, group: 'combat' },
   { id: 'stamina', name: '耐力', enName: 'Stamina', level: 125, progress: 33.79, group: 'combat' },
   { id: 'intelligence', name: '智力', enName: 'Intelligence', level: 125, progress: 60.39, group: 'combat' },
-  { id: 'ranged', name: '远程', enName: 'Ranged', level: 94, progress: 83.45, group: 'combat' },
+  { id: 'ranged', name: '远程', enName: 'Ranged', level: 95, progress: 5.0, group: 'combat' },
   { id: 'magic', name: '魔法', enName: 'Magic', level: 94, progress: 47.49, group: 'combat' },
 
   { id: 'cooking', name: '烹饪', enName: 'Cooking', level: 117, progress: 30.3, group: 'life' },
@@ -313,23 +313,24 @@ export const LOADOUTS: Loadout[] = [
   },
   {
     id: 'ranged',
-    name: '远程（迷宫水桶第一优先级）',
+    name: '远程（迷宫水桶第一优先级 · 已破 95 级冲 105+）',
     role: '海妖 / 火蜥蜴 / 树精（1套打3怪！）',
-    summary: '✅ 咖啡、护符与远程技能已修好。下一步：找队带远程 94→105+，换上 T95 远程装，1 套直接通吃 3 个迷宫怪！',
+    summary: '✅ 已破 95 级并在熊熊星球 T3 组队冲 105+！已买半人马靴 +12、超级远程咖啡、箭雨 Lv.41，背部穿 +7 阴森披风；回款后直接买齐剩余 5 件 T95 远程装（共 737M）！',
     status: 'warn',
     gear: [
-      { slot: '主手', item: '灵魂猎手弩', enhancement: 5, status: 'warn', note: '目标：+10 诅咒弓 或 +10 涟漪弩+狮蝎盾（+10以下弓优，+12/+14弩反超）' },
-      { slot: '防具', item: '待换 T95 远程套', status: 'critical', note: 'F10 中配：+7 杂技头 + +7 克拉肯身/腿 + +12 半人马靴 + +7 射手手 + +5 箭袋' },
-      { slot: '护符', item: '远程护符（已装 ✅）', status: 'ok' },
+      { slot: '主手', item: '灵魂猎手弩', enhancement: 5, status: 'warn', note: '第一优先换：咒怨之弓 +8（348M，市场回款即买）' },
+      { slot: '防具', item: '待换 4 件 T95 远程 +7（共 389M）', status: 'critical', note: '克拉肯皮衣 +7 (110M) + 克拉肯皮裤 +7 (96M) + 杂技师兜帽 +7 (87M) + 神射护腕 +7 (96M)' },
+      { slot: '脚部 / 背部', item: '半人马靴 +12 ✅ / 阴森披风 +7 ✅', status: 'ok', note: '已买齐毕业鞋，背部直接复用刚出的 +7 阴森披风' },
+      { slot: '护符', item: '高级远程护符（已装 ✅）', status: 'ok' },
     ],
     abilities: [
-      { name: '火焰箭 / 箭雨 / 沉默射击 + 狂速 + 吸血', level: 47, status: 'ok', note: '✅ 已换为远程技能组，后续把远程等级拉到 105+' },
+      { name: '凶猛光环 + 狂暴 + 精准 + 火焰箭 Lv.47 + 箭雨 Lv.41', level: 47, status: 'ok', note: '✅ 已换上箭雨，正在熊熊星球 T3 组队挂机冲 105+' },
     ],
     food: [
       { name: '太空莓蛋糕 + 甜甜圈 + 火龙果酸奶', status: 'ok' },
     ],
     drinks: [
-      { name: '远程咖啡 + 迅捷咖啡 + 暴击咖啡', status: 'ok', note: '✅ 已修正' },
+      { name: '超级远程咖啡 (2,196) + 迅捷咖啡 + 暴击咖啡', status: 'ok', note: '✅ 已补满超级远程咖啡' },
     ],
   },
   {
@@ -554,11 +555,11 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   // P2: Mid-term Bucket & Playbook Progression
   {
     id: 'ranged-bucket-project',
-    title: '水桶第一优先级：远程 94→105+ 并配 T95 远程装（1套通吃3怪）',
-    detail: '让队友组队带远程（战斗等级差不超 20% 无惩罚），配 +10 诅咒弓或 +10 涟漪弩+克拉肯套+射手手+箭袋，一口气把海妖/火蜥蜴/树精拉到可打 F10！',
+    title: '水桶第一优先级：远程 95→105+ & 买齐剩余 5 件 T95 远程装（737M）',
+    detail: '✅ 已破 95 级、买好半人马靴 +12 / 超级远程咖啡 / 换箭雨并在熊熊星球 T3 组队冲级，市场已挂 1,314M 待收。回款后买齐：咒怨之弓 +8 (348M) + 克拉肯衣/裤 +7 (110M/96M) + 杂技师兜帽 +7 (87M) + 神射护腕 +7 (96M)！',
     priority: 'P2',
     category: 'labyrinth',
-    impact: 'HG/灵犀公认 ROI 第一的水桶项目',
+    impact: 'HG/灵犀公认 ROI 第一的水桶项目，可打战斗房 4 → 7',
     done: false,
   },
   {
