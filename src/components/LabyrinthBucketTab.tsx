@@ -307,6 +307,71 @@ export function LabyrinthBucketTab() {
             <p>切<strong>枪 + 攻击护符</strong>可 100% 灌攻击经验；<strong>远魔 94→105+</strong> 找队友组队带，只要不同时低 ≥20% 且低 ≥10 级就无经验惩罚。</p>
           </div>
         </div>
+
+        {/* Solo Key Farming Cheat Sheet (Based on live simulator CSVs) */}
+        <div className="space-y-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              四大钥匙图单刷速查表（实测模拟 · 0 死亡 + 刷钥匙最快 · 注意 T0 不掉钥匙）
+            </h3>
+            <span className="text-[11px] font-medium text-indigo-700">
+              铁律：不死就用「锤子」快 20%，会死才切「锤子-吸血」；有好队优先组队 (T4 ~60M+/天 & 328K/h)
+            </span>
+          </div>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-slate-500">
+                <tr>
+                  <th className="px-3.5 py-2 font-semibold">地图（钥匙）</th>
+                  <th className="px-3.5 py-2 font-semibold">最优难度</th>
+                  <th className="px-3.5 py-2 font-semibold">推荐配装</th>
+                  <th className="px-3.5 py-2 font-semibold">战斗次数/h</th>
+                  <th className="px-3.5 py-2 font-semibold">死亡/h</th>
+                  <th className="px-3.5 py-2 font-semibold">日利 / 经验</th>
+                  <th className="px-3.5 py-2 font-semibold">为什么不打更高</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                <tr className="bg-white">
+                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">图 6 · 眼球星球</td>
+                  <td className="px-3.5 py-2 font-mono font-bold text-indigo-700 whitespace-nowrap">T3</td>
+                  <td className="px-3.5 py-2 whitespace-nowrap">锤子-吸血（或锤子）</td>
+                  <td className="px-3.5 py-2 font-mono font-semibold text-emerald-700 whitespace-nowrap">116.7 / 139.3</td>
+                  <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.00</td>
+                  <td className="px-3.5 py-2 whitespace-nowrap">44.7M/天 · 181K/h</td>
+                  <td className="px-3.5 py-2 text-slate-600">T4 次数跌到 87.3，钥匙更少、多烧 3M 食物且利润更低</td>
+                </tr>
+                <tr className="bg-white">
+                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">图 9 · 魔像洞穴</td>
+                  <td className="px-3.5 py-2 font-mono font-bold text-indigo-700 whitespace-nowrap">T1</td>
+                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">锤子（不吸血！）</td>
+                  <td className="px-3.5 py-2 font-mono font-semibold text-emerald-700 whitespace-nowrap">152.4</td>
+                  <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.00</td>
+                  <td className="px-3.5 py-2 whitespace-nowrap">27.6M/天 · 252K/h</td>
+                  <td className="px-3.5 py-2 text-slate-600">不吸血本来就 0 死亡、清怪快 20%；T2 次数跌到 89.8</td>
+                </tr>
+                <tr className="bg-white">
+                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">图 10 · 暮光之地</td>
+                  <td className="px-3.5 py-2 font-mono font-bold text-indigo-700 whitespace-nowrap">T1</td>
+                  <td className="px-3.5 py-2 whitespace-nowrap">锤子-吸血</td>
+                  <td className="px-3.5 py-2 font-mono font-semibold text-emerald-700 whitespace-nowrap">120.2</td>
+                  <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.00</td>
+                  <td className="px-3.5 py-2 whitespace-nowrap">35.9M/天 · 211K/h</td>
+                  <td className="px-3.5 py-2 text-slate-600">T0 不掉钥匙；T2 次数跌到 87.4 且开始死人</td>
+                </tr>
+                <tr className="bg-white">
+                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">图 11 · 地狱深渊</td>
+                  <td className="px-3.5 py-2 font-mono font-bold text-indigo-700 whitespace-nowrap">T1</td>
+                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">锤子-吸血</td>
+                  <td className="px-3.5 py-2 font-mono font-semibold text-emerald-700 whitespace-nowrap">112.7</td>
+                  <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.00</td>
+                  <td className="px-3.5 py-2 whitespace-nowrap">28.2M/天 · 215K/h</td>
+                  <td className="px-3.5 py-2 text-slate-600">不吸血 T1 会狂死(9.1/h)；T2 次数跌到 76.7 且死 3.1/h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   );
