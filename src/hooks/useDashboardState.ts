@@ -6,7 +6,7 @@ import {
   Category,
 } from '../data/accountData';
 
-const STORAGE_KEY = 'mwi_optimizer_xavierma_v6';
+const STORAGE_KEY = 'mwi_optimizer_xavierma_v7';
 
 export interface PersistedState {
   checklist: ChecklistItem[];
@@ -16,7 +16,7 @@ export interface PersistedState {
 
 const DEFAULT_STATE: PersistedState = {
   checklist: INITIAL_CHECKLIST,
-  completedGuideSteps: ['step-1', 'step-2'],
+  completedGuideSteps: ['step-1', 'step-2', 'step-3'],
   notes: '',
 };
 

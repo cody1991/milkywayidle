@@ -543,7 +543,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     priority: 'P0',
     category: 'labyrinth',
     impact: '榨干每天 1 张入场券的紫多拉之盒与代币收益',
-    done: false,
+    done: true,
   },
 
   // P1: High ROI Cashout & Core Power Spikes
