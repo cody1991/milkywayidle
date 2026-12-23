@@ -1,12 +1,39 @@
-import { FlaskConical, Hammer, AlertTriangle, CheckCircle2, ShieldAlert, TrendingUp, Sliders, ListChecks } from 'lucide-react';
+import { FlaskConical, Hammer, AlertTriangle, CheckCircle2, ShieldAlert, TrendingUp, Sliders, ListChecks, ArrowRight } from 'lucide-react';
+
+const CRAFT_ROADMAP = [
+  {
+    step: 1,
+    status: 'done' as const,
+    title: '配齐独立「强化」与「煉金」预设 + 天文台升至 Lv.4',
+    detail: '强化预设已配好神圣强化器 +10 / 附魔手套 +10 / 超级强化茶 + 福气茶 + 经验茶；煉金预设已装上 4,840 瓶催化茶；天文台已从 Lv.3 升到 Lv.4。',
+  },
+  {
+    step: 2,
+    status: 'next' as const,
+    title: '等市场回款，把天文台补升到 Lv.6 + 换高阶强化护符',
+    detail: '市场卖单回款后点「加入购物清单」直接买材料秒升 Lv.5 (25M) → Lv.6 (50M，黄金停手线，别升 Lv.7)，同时把「基础强化护符 +0」换成高级/专家强化护符。',
+  },
+  {
+    step: 3,
+    status: 'todo' as const,
+    title: '自敲 16 件「阴森披风」冲 +8/+10 + 启动日常点金现金流',
+    detail: '用 Enhancelator 填真实参数（Lv.95+ / 天文台 6 / 神圣 +10）看保护起始层，拿包里 16 件免费 +0 阴森披风自敲；炼金日常用 30 格挂左一单做稳健点金冲 Lv.105+。',
+  },
+  {
+    step: 4,
+    status: 'todo' as const,
+    title: '三造联动敲正期望装备赚钱 & +12 神圣合苍穹强化器',
+    detail: '喝工匠茶自产热门底材敲 +5/+7/+10 挂右一卖；后续先把 +10 神圣强化器敲到 +12，再以 70% 保留合 +8/+9 苍穹强化器（单项目严守 ≤ 1/5 现金）。',
+  },
+];
 
 const ENHANCELATOR_PARAMS = [
   { label: '强化等级 (Enhancing)', value: '95（93.7%，马上 96）' },
-  { label: '房屋天文台 (Observatory)', value: '当前 3 → 务必先升 5 或 6' },
+  { label: '房屋天文台 (Observatory)', value: '当前 4 → 务必先补到 6' },
   { label: '强化器 (Tool)', value: '神圣强化器 +10' },
   { label: '手套 (Gloves)', value: '附魔手套 +10（只加速度）' },
   { label: '袋子 (Pouch)', value: '暴饮之囊 +5' },
-  { label: '饮品 (Teas)', value: '超级强化茶 + 福气茶 + 效率茶' },
+  { label: '饮品 (Teas)', value: '超级强化茶 + 福气茶 + 经验茶（强化不喝效率茶）' },
   { label: '饰品 (Jewelry)', value: '贤者三件套 +7' },
 ];
 
@@ -20,6 +47,57 @@ const READY_ALCHEMY_MATS = [
 export function CraftMoneyTab() {
   return (
     <div className="space-y-6">
+      {/* Step-by-Step Enhancing & Alchemy Roadmap */}
+      <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-xs space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Hammer className="h-5 w-5 text-amber-600" />
+            <h2 className="text-base font-bold text-slate-900">强化 & 炼金傻瓜提升路线（按 1-2-3-4 照做）</h2>
+          </div>
+          <span className="text-xs font-medium text-amber-800">强化 Lv.95 · 炼金 Lv.97 · 天文台 Lv.4</span>
+        </div>
+        <div className="space-y-2.5">
+          {CRAFT_ROADMAP.map((item) => (
+            <div
+              key={item.step}
+              className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
+                item.status === 'done'
+                  ? 'border-emerald-200 bg-emerald-50/40'
+                  : item.status === 'next'
+                  ? 'border-indigo-300 bg-indigo-50/40 ring-1 ring-indigo-100'
+                  : 'border-slate-200 bg-slate-50/60'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
+                    item.status === 'done'
+                      ? 'bg-emerald-600 text-white'
+                      : item.status === 'next'
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-slate-800 text-white'
+                  }`}
+                >
+                  {item.step}
+                </span>
+                <span className="text-sm font-bold text-slate-900">{item.title}</span>
+                {item.status === 'done' && (
+                  <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                    <CheckCircle2 className="h-3 w-3" /> 已完成
+                  </span>
+                )}
+                {item.status === 'next' && (
+                  <span className="inline-flex items-center gap-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                    <ArrowRight className="h-3 w-3" /> 下一步
+                  </span>
+                )}
+              </div>
+              <p className="mt-1.5 pl-7 text-slate-600">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Top Side-by-Side Snapshot */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-xs">
@@ -29,12 +107,12 @@ export function CraftMoneyTab() {
               <h2 className="text-base font-bold text-slate-900">你的强化现状（Lv.95+6 · 93.7%）</h2>
             </div>
             <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-800">
-              先补天文台 + 护符再大敲
+              天文台 Lv.4 → 补到 Lv.6 再敲
             </span>
           </div>
           <div className="space-y-1.5 text-xs text-slate-600">
-            <div><span className="font-semibold text-emerald-700">已有优势：</span>神圣强化器 +10、附魔手套 +10、568 超级强化茶、5,629 福气茶、143 保护碎片、16 件 +0 阴森披风、三造全超 93 级。</div>
-            <div><span className="font-semibold text-rose-700">当前短板：</span>天文台仅 Lv.3（每级差 0.05% 乘法成功率）、强化护符仅「基础 +0」、缺少独立强化预设。</div>
+            <div><span className="font-semibold text-emerald-700">已有优势：</span>独立强化预设已建好、神圣强化器 +10、附魔手套 +10、568 超级强化茶、5,629 福气茶、143 保护碎片、16 件 +0 阴森披风、三造全超 93 级。</div>
+            <div><span className="font-semibold text-rose-700">当前待补：</span>天文台还差 Lv.5→6 两级（每级 +0.05% 乘法成功率）、强化护符仍是「基础 +0」。</div>
           </div>
         </div>
 
@@ -44,13 +122,13 @@ export function CraftMoneyTab() {
               <FlaskConical className="h-5 w-5 text-purple-600" />
               <h2 className="text-base font-bold text-slate-900">你的炼金现状（Lv.97+6 · 42.8%）</h2>
             </div>
-            <span className="rounded-md bg-purple-50 border border-purple-200 px-2 py-0.5 text-xs font-semibold text-purple-800">
-              换上催化茶立刻开工
+            <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+              ✅ 催化茶已装好，随时开工
             </span>
           </div>
           <div className="space-y-1.5 text-xs text-slate-600">
-            <div><span className="font-semibold text-emerald-700">已有优势：</span>实验室 Lv.5、神圣蒸馏器 +8、高级炼金护符 +3、4,840 催化茶、671 超级炼金茶、243 点金催化剂、63 转化催化剂。</div>
-            <div><span className="font-semibold text-rose-700">当前短板：</span>「煉金」预设漏装催化茶（还在喝经验茶），且错戴了只加强化速度的附魔手套 +10。</div>
+            <div><span className="font-semibold text-emerald-700">已有优势：</span>实验室 Lv.5、神圣蒸馏器 +8、高级炼金护符 +3、4,840 催化茶（已入预设）、671 超级炼金茶、243 点金催化剂、63 转化催化剂。</div>
+            <div><span className="font-semibold text-indigo-700">下一步：</span>用 30 格挂左一买单跑「点金打底 + 碎片/宝石多步转化链」，稳赚现金顺便冲炼金 Lv.105+。</div>
           </div>
         </div>
       </div>

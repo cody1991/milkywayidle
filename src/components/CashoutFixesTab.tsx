@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, Coins, Store, Users, Sparkles, TrendingDown, CheckCircle2, Archive } from 'lucide-react';
+import { AlertTriangle, Coins, Store, Users, Sparkles, TrendingDown, CheckCircle2, Archive, ArrowRight } from 'lucide-react';
 import {
   COWBELL_PLAN,
   DUNGEON_TOKEN_PLANS,
@@ -7,6 +7,33 @@ import {
   INVENTORY_ACTIONS,
   STALE_MARKET_ORDERS,
 } from '../data/accountData';
+
+const CASHOUT_ROADMAP = [
+  {
+    step: 1,
+    status: 'done' as const,
+    title: '修完 4 个账号配置 Bug + 挂出 ~1.55B 地下城代币与淘汰工具',
+    detail: '锤子/远程/魔法/煉金/强化预设全部修完；海盗/阴森/秘法商店 ~1.39B 与淘汰 +7 工具/+9 强化器已全部挂卖，坐等回款。',
+  },
+  {
+    step: 2,
+    status: 'done' as const,
+    title: '兑换 7 色公会信用点，点亮全部 8 个已解锁个人神龛至 Lv.1',
+    detail: '力量/节奏/精神/学者（战斗 & 生活共 8 个）已全升 Lv.1，永久绑定你的角色（换公会也不会掉）。',
+  },
+  {
+    step: 3,
+    status: 'next' as const,
+    title: '卖单回款后拉高个人神龛 + 清仓剩余咖啡/低级食物/白板装',
+    detail: '优先按插件「兑换最优推荐」补信用点，把「力量神龛(8) → 节奏神龛(8)」往 Lv.4–8 拉；顺手卖掉 15,069 基础近战咖啡 (~31M)、低级食物 (~26M) 与白板装。',
+  },
+  {
+    step: 4,
+    status: 'todo' as const,
+    title: '评估换高活跃、已开「稀有神龛」的一线公会',
+    detail: '当前公会 20/23 建筑 Lv.0 且稀有神龛未解锁；若不是熟人养老，换强公会可立刻解锁稀有神龛并吃满高阶建筑与试炼奖励。',
+  },
+];
 
 const ACCOUNT_BUGS = [
   {
@@ -33,6 +60,57 @@ export function CashoutFixesTab() {
 
   return (
     <div className="space-y-6">
+      {/* Step-by-Step Cashout & Guild Roadmap */}
+      <div className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-xs space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Store className="h-5 w-5 text-emerald-600" />
+            <h2 className="text-base font-bold text-slate-900">变现 & 公会神龛傻瓜路线（按 1-2-3-4 照做）</h2>
+          </div>
+          <span className="text-xs font-medium text-emerald-800">市场挂单 ~1.55B · 8 个神龛已 Lv.1</span>
+        </div>
+        <div className="space-y-2.5">
+          {CASHOUT_ROADMAP.map((item) => (
+            <div
+              key={item.step}
+              className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
+                item.status === 'done'
+                  ? 'border-emerald-200 bg-emerald-50/40'
+                  : item.status === 'next'
+                  ? 'border-indigo-300 bg-indigo-50/40 ring-1 ring-indigo-100'
+                  : 'border-slate-200 bg-slate-50/60'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
+                    item.status === 'done'
+                      ? 'bg-emerald-600 text-white'
+                      : item.status === 'next'
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-slate-800 text-white'
+                  }`}
+                >
+                  {item.step}
+                </span>
+                <span className="text-sm font-bold text-slate-900">{item.title}</span>
+                {item.status === 'done' && (
+                  <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                    <CheckCircle2 className="h-3 w-3" /> 已完成
+                  </span>
+                )}
+                {item.status === 'next' && (
+                  <span className="inline-flex items-center gap-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                    <ArrowRight className="h-3 w-3" /> 下一步
+                  </span>
+                )}
+              </div>
+              <p className="mt-1.5 pl-7 text-slate-600">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Section 1: Immediate Account Bugs */}
       <div className="rounded-2xl border border-rose-200 bg-white p-5 shadow-xs">
         <div className="flex items-center gap-2 mb-3">
@@ -56,8 +134,8 @@ export function CashoutFixesTab() {
             <Users className="h-5 w-5 text-indigo-600" />
             <h2 className="text-base font-bold text-slate-900">公会 & 神龛诊断（{GUILD_DATA.name} Lv.{GUILD_DATA.level}）</h2>
           </div>
-          <span className="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700">
-            10 项个人神龛全为 Lv.0 · 56,631 代币未花
+          <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+            ✅ 8 项已解锁神龛均 Lv.1 · 剩余 ~53K 代币待继续拉满
           </span>
         </div>
 

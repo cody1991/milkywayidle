@@ -1,6 +1,44 @@
 import { useState } from 'react';
-import { BookOpen, Compass, ShieldAlert, AlertCircle, Swords } from 'lucide-react';
+import { BookOpen, Compass, ShieldAlert, AlertCircle, Swords, CheckCircle2, ArrowRight } from 'lucide-react';
 import { LABYRINTH_ROOMS, LOADOUTS } from '../data/accountData';
+
+const LABYRINTH_ROADMAP = [
+  {
+    step: 1,
+    status: 'done' as const,
+    title: '迷宫基础配置 & 全自动拉满（F9 稳通）',
+    target: '已完成 · 自动化 10/15 & 火把 4/15',
+    detail: '专家茶叶/咖啡/食物箱已配齐；直奔出口 = 6、最多重试 = 2、斗篷 = 卡住时；自动化已升 10/15，开局点 8 个 1 小时有效卷轴即可全自动跑完。',
+  },
+  {
+    step: 2,
+    status: 'next' as const,
+    title: '买 1 把枪专打「暗影弓手」（最便宜立竿见影）',
+    target: '可打战斗房 3 → 4',
+    detail: '市场买 1 把 +5+ 石英枪或 T95 +7+ 枪，直接穿你现有精炼近战装换枪打暗影弓手，阈值立刻从 -35 翻正，1 分钟多通 1 个战斗房。',
+  },
+  {
+    step: 3,
+    status: 'todo' as const,
+    title: '补齐 3 个乘法底子（披风 + 神龛 + 火把上限）',
+    target: '全房胜率整体拔高',
+    detail: '等市场 1.55B 回款后：天文台升 Lv.6 自敲阴森披风 +8/+10；公会力量/节奏神龛拉到 Lv.4–8；迷宫商店攒 500 代币继续升「+20 火把上限 (4→5)」。',
+  },
+  {
+    step: 4,
+    status: 'todo' as const,
+    title: '组队带远程 94→105+ 并配 T95 远程装（ROI 第一质变！）',
+    target: '可打战斗房 4 → 7 · 稳进 F11',
+    detail: '找高战队友带远程（等级差不超 20% 无惩罚），配 +10 诅咒弓（或 +10 涟漪弩 + 克拉肯），一套装备直接打通「海妖 / 火蜥蜴 / 树精」3 个怪！',
+  },
+  {
+    step: 5,
+    status: 'todo' as const,
+    title: '补生活房 Lv.5 + 魔法 94→105 + 精炼防具 ★+12',
+    target: '补齐最后 3 怪 · 冲击 F12+',
+    detail: '把 Lv.3 的生活房拉到 Lv.5；魔法补到 105（自然叉 + 火叉 + 警戒遗物，独眼巨人改火法）；精炼升级牢记「先全身 ★+12 防具，再冲 ★+14 武器」。',
+  },
+];
 
 export function LabyrinthBucketTab() {
   const [selectedLoadout, setSelectedLoadout] = useState(LOADOUTS[0].id);
@@ -12,36 +50,79 @@ export function LabyrinthBucketTab() {
 
   return (
     <div className="space-y-6">
-      {/* Concise Labyrinth Shop Priority & Golden Rules (Replaces 14 useless +/- bars!) */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs space-y-4">
+      {/* Step-by-Step Labyrinth Progression Roadmap */}
+      <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Compass className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900">迷宫商店加点顺序 & 冲层铁律（adudu + HG 版）</h2>
+            <h2 className="text-base font-bold text-slate-900">迷宫冲层傻瓜路线（从 F9 稳通 → F11–F12+，按 1-2-3-4-5 照做）</h2>
           </div>
-          <span className="text-xs text-slate-500">
-            你的生活房全部 +46 ~ +71 已成型，短板完全在火把上限与 7 个战斗房
+          <span className="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
+            当前卡在 F10 的核心原因：7/10 战斗房偏科 0% + 生活房 Lv.3
           </span>
         </div>
 
+        <div className="space-y-2.5">
+          {LABYRINTH_ROADMAP.map((item) => (
+            <div
+              key={item.step}
+              className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
+                item.status === 'done'
+                  ? 'border-emerald-200 bg-emerald-50/40'
+                  : item.status === 'next'
+                  ? 'border-indigo-300 bg-indigo-50/40 ring-1 ring-indigo-100'
+                  : 'border-slate-200 bg-slate-50/60'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
+                      item.status === 'done'
+                        ? 'bg-emerald-600 text-white'
+                        : item.status === 'next'
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-slate-800 text-white'
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+                  <span className="text-sm font-bold text-slate-900">{item.title}</span>
+                  {item.status === 'done' && (
+                    <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                      <CheckCircle2 className="h-3 w-3" /> 已完成
+                    </span>
+                  )}
+                  {item.status === 'next' && (
+                    <span className="inline-flex items-center gap-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                      <ArrowRight className="h-3 w-3" /> 下一步
+                    </span>
+                  )}
+                </div>
+                <span className="font-semibold text-indigo-700">{item.target}</span>
+              </div>
+              <p className="mt-1.5 pl-7 text-slate-600">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+
         {/* Single crisp shop priority bar */}
-        <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 text-xs text-slate-700 leading-relaxed">
-          <span className="font-bold text-indigo-900">下一步商店加点顺序（现有 559 代币）：</span>
-          <span className="font-semibold text-rose-700"> ① 火把上限 (1/15，下级仅 200，包里 2,488 火把严重溢出！)</span> →{' '}
-          <span className="font-semibold text-amber-800"> ② 探照灯上限 (4/10，下级 300)</span> →{' '}
-          <span className="font-semibold text-slate-900"> ③ 补满 战斗伤害 / 攻速 / 暴击 (10/12 → 12/12)</span> →{' '}
-          <span className="text-slate-500"> ④ 深度稳定过 9 层后再补全自动层数 (9/15)。冷却(6/6)和斗篷(8/8)已满。</span>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 leading-relaxed">
+          <span className="font-bold text-slate-900">迷宫商店后续加点顺序（冷却 6/6、斗篷 8/8 已满，自动化 10/15 已升）：</span>
+          <span className="font-semibold text-rose-700"> ① +20 火把上限 (当前 4/15，下级 500 币，往 260–340+ 拉)</span> →{' '}
+          <span className="font-semibold text-slate-900"> ② 补满 战斗伤害 / 攻速 / 暴击 (10/12 → 12/12)</span> →{' '}
+          <span className="text-slate-600"> ③ 稳进 F11 后再补「+1 层完全自动化 (10→11，330 币)」与探照灯。</span>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs text-slate-600">
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-            <span className="font-semibold text-slate-900">先信标再斗篷：</span>被堵路时先开信标看清后面再交斗篷；失败重试<strong>不额外扣火把</strong>（进房才扣）。
+            <span className="font-semibold text-slate-900">先信标再斗篷：</span>手动摸高层箱子时先照探照灯再交斗篷；失败重试<strong>不额外扣火把</strong>（进房才扣）。
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-            <span className="font-semibold text-slate-900">1–4层不绕路捡箱：</span>5 层起按 <code className="text-indigo-700 font-semibold">x = 剩余火把/25</code> 决定提前几层全清（F10 收益 ~137M/天）。
+            <span className="font-semibold text-slate-900">直奔出口 = 6：</span>1–5 层快速过图不浪费火把，6 层起全扫宝箱拿高掉率紫多拉之盒与代币（F10 收益 ~137M/天）。
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-            <span className="font-semibold text-slate-900">外部茶/咖啡无效：</span>迷宫只吃专家箱子；但<strong>采集/效率/速度卷轴在生活房生效</strong>！装插件 GreasyFork #566829 算 70% 胜率跳过线。
+            <span className="font-semibold text-slate-900">只开 8 个有效卷轴：</span>外部茶/咖啡迷宫无效，但<strong>效率/行动速度/采集/经验 + 伤害/攻速/施法/暴击</strong>这 8 个卷轴生效！
           </div>
         </div>
       </div>
