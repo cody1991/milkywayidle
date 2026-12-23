@@ -22,7 +22,7 @@ const LABYRINTH_ROADMAP = [
     status: 'next' as const,
     title: '等 +7 阴森披风出货换装 + 拉高公会神龛 & 火把上限',
     target: '全房胜率整体拔高',
-    detail: '天文台 Lv.6 已满、+7 阴森披风已排进队列 #2（出货后换进锤子/吸血/枪预设）；接下来顺手把公会力量/节奏神龛拉到 Lv.4–8，迷宫商店优先升火把上限 (4→8/10)。',
+    detail: '天文台 Lv.6 已满、+7 阴森披风已排进队列 #2（出货后换进锤子/吸血/枪预设）；接下来顺手把公会力量/节奏神龛拉到 Lv.6，迷宫商店先把「+20 火把容量」从 4/15 升到 8/15（260 上限）。',
   },
   {
     step: 4,
@@ -110,7 +110,7 @@ export function LabyrinthBucketTab() {
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 leading-relaxed space-y-1">
           <div>
             <span className="font-bold text-slate-900">迷宫商店后续 1-2-3 加点顺序（冷却 6/6、斗篷 8/8 已满，自动化 10/15 已升）：</span>
-            <span className="font-semibold text-rose-700"> ① +20 火把容量 (当前 4/15，下级 500 币，往 8/15–10/15 拉)</span> →{' '}
+            <span className="font-semibold text-rose-700"> ① +20 火把容量 (4/15 → 8/15，260 上限，下级 500 币)</span> →{' '}
             <span className="font-semibold text-slate-900"> ② 战斗伤害 / 攻击速度 / 暴击率拉满 (10/12 → 12/12，440 币/级)</span> →{' '}
             <span className="text-slate-600"> ③ 稳打 F10–11 后再补「+1 层完全自动化 (10→11，330 币)」。</span>
           </div>
