@@ -563,7 +563,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     priority: 'P1',
     category: 'inventory',
     impact: '再释放 800M–1.5B+ 流动资金',
-    done: false,
+    done: true,
   },
   {
     id: 'spend-cowbells-smartly',

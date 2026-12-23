@@ -134,9 +134,9 @@ export function CraftMoneyTab() {
           <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
           <div>
             <span className="font-bold text-amber-950">强化 3 条保命铁律：</span>
-            ① <strong>1/5 现金法则</strong>：单项目总投入绝不超过流动现金的 20%（兑完 1.39B 代币后单次上限约 300M）；
-            ② 净利润务必按 <code className="font-semibold text-indigo-700">(卖价×0.98 - 总成本)/小时</code> 扣 2% 税；
-            ③ <code>附魔手套 +10</code> 只加速度不加成功率，尽量等社区强化/效率 Buff 时段大敲。
+            ① <strong>1/5 现金法则</strong>：单项目总投入绝不超过流动现金的 20%；
+            ② <strong>别拿 +7→+10 可交易工具硬敲练级</strong>（成品价被 125 级大佬卷到地板价，练级请敲不可交易阴森披风，或用 Enhancelator 选接近保本/正收益的便宜底材敲 +5/+7）；
+            ③ <code>附魔手套 +10</code> 只加速度不加成功率，尽量等社区强化 Buff 时段大敲。
           </div>
         </div>
       </div>
