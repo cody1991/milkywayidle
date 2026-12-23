@@ -95,11 +95,11 @@ export function OverviewTab({
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>总资产 / 现金</span>
+            <span>总资产 / 市场挂单</span>
             <Coins className="h-4 w-4 text-amber-500" />
           </div>
           <div className="mt-1.5 text-2xl font-bold text-slate-900">{ACCOUNT_PROFILE.totalAssets}</div>
-          <div className="mt-1 text-xs text-amber-700">现金仅 {ACCOUNT_PROFILE.gold} · 代币可套现 1.39B</div>
+          <div className="mt-1 text-xs text-amber-700">现金 20M · 市场挂单 ~1.55B 回款中</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">
@@ -109,17 +109,17 @@ export function OverviewTab({
           </div>
           <div className="mt-1.5 text-2xl font-bold text-slate-900">{ACCOUNT_PROFILE.combatLevel}</div>
           <div className="mt-1 text-xs text-slate-500">
-            战斗 <span className="font-semibold text-indigo-600">{ACCOUNT_PROFILE.combatGearScore}</span> · 生活 {ACCOUNT_PROFILE.skillingGearScore}
+            战斗 <span className="font-semibold text-indigo-600">{ACCOUNT_PROFILE.combatGearScore}</span> · 天文台 Lv.4
           </div>
         </div>
 
-        <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-rose-700 font-medium">
-            <span>最大免费红利</span>
-            <AlertCircle className="h-4 w-4 text-rose-500" />
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-emerald-700 font-medium">
+            <span>本轮已完成核心</span>
+            <AlertCircle className="h-4 w-4 text-emerald-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-rose-950">神龛 0 级</div>
-          <div className="mt-1 text-xs text-rose-700">56,631 公会代币 + 1,708 闲置卷轴</div>
+          <div className="mt-1.5 text-2xl font-bold text-emerald-950">神龛 8/8 Lv.1</div>
+          <div className="mt-1 text-xs text-emerald-700">迷宫自动化 10/15 · 火把上限 4/15</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">

@@ -5,6 +5,7 @@ import {
   Download,
   FlaskConical,
   Footprints,
+  Hammer,
   LayoutDashboard,
   RotateCcw,
   Upload,
@@ -13,18 +14,20 @@ import {
 import { ACCOUNT_PROFILE } from './data/accountData';
 import { useDashboardState } from './hooks/useDashboardState';
 import { GuideTab } from './components/GuideTab';
-import { CraftMoneyTab } from './components/CraftMoneyTab';
+import { EnhancingTab } from './components/EnhancingTab';
+import { AlchemyTab } from './components/AlchemyTab';
 import { OverviewTab } from './components/OverviewTab';
 import { CashoutFixesTab } from './components/CashoutFixesTab';
 import { LabyrinthBucketTab } from './components/LabyrinthBucketTab';
 
-type TabId = 'guide' | 'craft' | 'cashout' | 'labyrinth' | 'overview';
+type TabId = 'guide' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'overview';
 
 const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }[] = [
-  { id: 'guide', label: '傻瓜执行指引', icon: Footprints, badge: '10步' },
-  { id: 'craft', label: '强化 & 炼金专精', icon: FlaskConical, badge: '新' },
-  { id: 'cashout', label: '变现 & 公会', icon: Coins, badge: '1.39B+' },
-  { id: 'labyrinth', label: '迷宫 & 地下城配装', icon: Compass },
+  { id: 'guide', label: '总路线', icon: Footprints, badge: '7/10' },
+  { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: 'F10→12' },
+  { id: 'enhancing', label: '强化路线', icon: Hammer, badge: 'Lv.4→6' },
+  { id: 'alchemy', label: '炼金赚钱', icon: FlaskConical },
+  { id: 'cashout', label: '变现 & 公会', icon: Coins },
   { id: 'overview', label: '完整清单', icon: LayoutDashboard },
 ];
 
@@ -135,7 +138,10 @@ export default function App() {
             onToggleStep={toggleGuideStep}
           />
         )}
-        {activeTab === 'craft' && <CraftMoneyTab />}
+        {activeTab === 'labyrinth' && <LabyrinthBucketTab />}
+        {activeTab === 'enhancing' && <EnhancingTab />}
+        {activeTab === 'alchemy' && <AlchemyTab />}
+        {activeTab === 'cashout' && <CashoutFixesTab />}
         {activeTab === 'overview' && (
           <OverviewTab
             checklist={state.checklist}
@@ -146,8 +152,6 @@ export default function App() {
             onNotesChange={setNotes}
           />
         )}
-        {activeTab === 'cashout' && <CashoutFixesTab />}
-        {activeTab === 'labyrinth' && <LabyrinthBucketTab />}
       </main>
 
       {/* Backup / Import Modal */}

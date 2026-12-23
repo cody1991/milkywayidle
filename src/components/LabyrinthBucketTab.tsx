@@ -172,10 +172,10 @@ export function LabyrinthBucketTab() {
         </div>
       </div>
 
-      {/* Actionable Loadout Fixes Only */}
+      {/* Actionable Loadout Upgrades */}
       <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 className="text-base font-bold text-slate-900">三系水桶 & 炼金预设修改清单（只列需改项）</h2>
+          <h2 className="text-base font-bold text-slate-900">三系战斗预设后续升级清单（基础 Bug 已全部修完 ✅）</h2>
           <div className="flex flex-wrap gap-1.5">
             {LOADOUTS.map((l) => (
               <button
