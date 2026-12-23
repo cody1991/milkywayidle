@@ -139,18 +139,18 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '68.94M/天',
   combatGearScore: 8448,
   skillingGearScore: 5600,
-  gold: '392M (+763M 市场待收)',
+  gold: '299M (+750M 市场待收)',
   cowbells: 161,
-  currentAction: '采摘 - 小行星带 (13.45s/次)',
+  currentAction: '强化 +6 阴森披风（+5 已保底穿身上 ✅）→ 队列：彩虹奶酪',
   tokens: [
-    { name: '海盗代币', value: '315K', estValue: '788M' },
-    { name: '阴森代币', value: '187K', estValue: '554M' },
-    { name: '牛铃', value: '1,752', estValue: '245.7M' },
-    { name: '秘法代币', value: '21,688', estValue: '57.1M' },
+    { name: '海盗代币', value: '已兑换挂牌', estValue: '回款中' },
+    { name: '阴森代币', value: '已兑换挂牌', estValue: '回款中' },
+    { name: '牛铃', value: '161', estValue: '已开 11 配装槽' },
+    { name: '秘法代币', value: '已兑换挂牌', estValue: '回款中' },
     { name: '奇幻代币', value: '6,578', estValue: '16.1M' },
     { name: '任务代币', value: '91', estValue: '3.8M (大陨石舱)' },
-    { name: '迷宫代币', value: '559', estValue: '3.6M' },
-    { name: '公会代币', value: '56,631', estValue: '神龛专用' },
+    { name: '迷宫代币', value: '428', estValue: '下轮满 500 升火把' },
+    { name: '公会代币', value: '51,031', estValue: '神龛 10/10 全亮' },
   ],
 };
 
@@ -294,7 +294,7 @@ export const LOADOUTS: Loadout[] = [
       { slot: '主手', item: '混沌连枷', refined: true, enhancement: 12, status: 'ok', note: '终局顺序：先做全身精炼 ★+12 防具，再做 ★+14 武器！' },
       { slot: '副手', item: '骑士盾', refined: true, enhancement: 10, status: 'ok', note: '打迷宫宝箱怪可切「尖刺防护」(勿单做盾装)' },
       { slot: '身体', item: '怒涛胸甲', refined: true, enhancement: 10, status: 'ok', note: '单刷高压地狱 2 若仍扛不住，可额外买 1 件锚定胸甲混搭' },
-      { slot: '背部', item: '阴森披风', enhancement: 1, status: 'critical', note: '5× 强化收益！等天文台 Lv.6 后拿包里 16 件 +0 自敲冲 +8/+10' },
+      { slot: '背部', item: '阴森披风', enhancement: 5, status: 'ok', note: '✅ 已稳拿 +5 穿身上（三套近战共用）！正用 +1 副件免费白板蛙跳冲 +6' },
       { slot: '袋子', item: '暴饮之囊', enhancement: 5, status: 'warn', note: '全局放大咖啡/茶，后续拉到 +8/+9' },
       { slot: '饰品', item: '贤者三件套', enhancement: 7, status: 'ok', note: '挂机优秀；后期可强化至 +10（5× 部位）' },
       { slot: '护符', item: '专家近战护符（已装 ✅）', status: 'ok', note: '水桶轮流换护符：优先攻击护符追攻击(126→135+)' },
@@ -356,22 +356,22 @@ export const LOADOUTS: Loadout[] = [
 ];
 
 export const LABYRINTH_SUMMARY = {
-  tokens: 19,
-  score: 58730,
+  tokens: 428,
+  score: 59972,
   entries: '0 / 5',
   longestPath: 5,
   fullAutoFloor: 10,
   torches: { stock: 2488, cap: 180 },
   shrouds: { stock: 97, cap: 12 },
-  beacons: { stock: 108, cap: 9 },
+  beacons: { stock: 108, cap: 10 },
   essence: '232K',
 };
 
 export const LABYRINTH_UPGRADES: LabyrinthUpgrade[] = [
   { id: 'cooldown', name: '-4小时迷宫冷却', current: 6, max: 6 },
   { id: 'shroud_cap', name: '+1 斗篷容量', current: 8, max: 8 },
-  { id: 'torch_cap', name: '+20 火把容量', current: 4, max: 15, nextCost: 500, recommended: true, note: '已升至 4/15 (180容量)，下一步攒 500 代币升 5/15' },
-  { id: 'beacon_cap', name: '+1 探照灯容量', current: 4, max: 10, nextCost: 300, recommended: false, note: '库存充足，优先火把容量后再补' },
+  { id: 'torch_cap', name: '+20 火把容量', current: 4, max: 15, nextCost: 500, recommended: true, note: '当前 428 币，下轮迷宫满 500 立刻升 5/15 → 一路拉到 8/15 (260 上限)' },
+  { id: 'beacon_cap', name: '+1 探照灯容量', current: 5, max: 10, nextCost: 360, recommended: false, note: '已升 5/10，后续先拉火把容量与战斗三件套' },
   { id: 'auto_floors', name: '+1层完全自动化', current: 10, max: 15, nextCost: 330, note: '✅ 已升至 10/15！第 10 层已全自动' },
   { id: 'skill_speed', name: '+1% 专业速度', current: 10, max: 12, nextCost: 440 },
   { id: 'skill_eff', name: '+1% 专业效率', current: 10, max: 12, nextCost: 440 },
@@ -430,7 +430,7 @@ export const INITIAL_HOUSES: HouseRoom[] = [
 ];
 
 export const INITIAL_GEAR_TARGETS: GearUpgradeTarget[] = [
-  { id: 'cape', name: '阴森披风', slot: '背部', currentEnh: 1, targetEnh: 8, multiplierNote: '5× 强化收益，包里已有16件+0，务必自敲！', priority: 'P1' },
+  { id: 'cape', name: '阴森披风', slot: '背部', currentEnh: 5, targetEnh: 7, multiplierNote: '✅ 已稳拿 +5 穿身上！正用 +1 副件+白板蛙跳冲 +6', priority: 'P1' },
   { id: 'pouch', name: '暴饮之囊', slot: '袋子', currentEnh: 5, targetEnh: 9, multiplierNote: '全局放大战斗咖啡、催化茶与强化茶', priority: 'P1' },
   { id: 'charm', name: '主力战斗/强化护符', slot: '护符', currentEnh: 0, targetEnh: 6, multiplierNote: '战斗槽全空 + 强化仅基础护符+0！', priority: 'P0' },
   { id: 'enhancer', name: '神圣强化器 (→苍穹)', slot: '工具', currentEnh: 10, targetEnh: 12, multiplierNote: '+12 神圣以 70% 保留合 +8/+9 苍穹强化器最省钱', priority: 'P2' },
@@ -525,12 +525,12 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: 'upgrade-sinister-cape',
-    title: '天文台 Lv.4 → Lv.6 后自敲「阴森披风」(当前 +1 → +8/+10)',
-    detail: '✅ 已升到天文台 Lv.4！等 1.55B 市场卖单回款补升至 Lv.6（黄金停手点）+ 换高阶强化护符，再拿包里 16 件 +0 阴森披风吃满 5× 背部强化倍率。',
+    title: '天文台 Lv.6 + 蓝护符 +3 + 稳拿「+5 阴森披风」（正蛙跳冲 +6）',
+    detail: '✅ 天文台已升满 Lv.6、买好蓝强化护符 +3，并用 0 保护直通拿下 +5 阴森披风穿身上！正用换下来的 +1 副件与剩余免费白板保底冲 +6。',
     priority: 'P1',
     category: 'enhancing',
-    impact: '全身性价比最高的战力提升',
-    done: false,
+    impact: '三套近战共用，5× 背部倍率直接拉高战力',
+    done: true,
   },
   {
     id: 'buy-spear-for-labyrinth',

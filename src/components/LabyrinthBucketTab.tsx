@@ -19,14 +19,14 @@ const LABYRINTH_ROADMAP = [
   },
   {
     step: 3,
-    status: 'next' as const,
-    title: '等 +7 阴森披风出货换装 + 拉高公会神龛 & 火把上限',
-    target: '全房胜率整体拔高',
-    detail: '天文台 Lv.6 已满、+7 阴森披风已排进队列 #2（出货后换进锤子/吸血/枪预设）；接下来顺手把公会力量/节奏神龛拉到 Lv.6，迷宫商店先把「+20 火把容量」从 4/15 升到 8/15（260 上限）。',
+    status: 'done' as const,
+    title: '拿下 +5 阴森披风 + 加入神龛 #13 强会「CowBeyo」点亮 10/10 神龛',
+    target: '已完成 ✅ · F10 全自动 6/6 宝箱',
+    detail: '天文台 Lv.6 已满、+5 阴森披风已穿身上（正用 +1 副件免费冲 +6）；已无缝加入神龛 #13 强会 CowBeyo（建筑 89 / 全套 10/10 神龛点亮，力量/节奏战斗 Lv.2）；周五早 8:00 记得报名 6 项周试炼。',
   },
   {
     step: 4,
-    status: 'todo' as const,
+    status: 'next' as const,
     title: '组队带远程 94→105+ 并配 T95 远程装（ROI 第一质变！）',
     target: '可打战斗房 4 → 7 · 稳进 F11',
     detail: '找高战队友带远程（等级差不超 20% 无惩罚），配 +10 诅咒弓（或 +10 涟漪弩 + 克拉肯），一套装备直接打通「海妖 / 火蜥蜴 / 树精」3 个怪！',
@@ -109,9 +109,9 @@ export function LabyrinthBucketTab() {
         {/* Single crisp shop priority bar */}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 leading-relaxed space-y-1">
           <div>
-            <span className="font-bold text-slate-900">迷宫商店后续 1-2-3 加点顺序（冷却 6/6、斗篷 8/8 已满，自动化 10/15 已升）：</span>
-            <span className="font-semibold text-rose-700"> ① +20 火把容量 (4/15 → 8/15，260 上限，下级 500 币)</span> →{' '}
-            <span className="font-semibold text-slate-900"> ② 战斗伤害 / 攻击速度 / 暴击率拉满 (10/12 → 12/12，440 币/级)</span> →{' '}
+            <span className="font-bold text-slate-900">迷宫商店后续 1-2-3 加点顺序（当前 428 代币，冷却 6/6、斗篷 8/8 已满，自动化 10/15，探照灯 5/10）：</span>
+            <span className="font-semibold text-rose-700"> ① 下轮满 500 立刻点 +20 火把容量 (4/15 → 8/15，260 上限，注意是左数第 2 张卡)</span> →{' '}
+            <span className="font-semibold text-slate-900"> ② 攻击速度 → 战斗伤害 → 暴击率依次拉到 11/12 再全拉 12/12（440 币/级）</span> →{' '}
             <span className="text-slate-600"> ③ 稳打 F10–11 后再补「+1 层完全自动化 (10→11，330 币)」。</span>
           </div>
           <div className="text-slate-500">

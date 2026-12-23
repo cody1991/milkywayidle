@@ -10,14 +10,14 @@ const ENHANCING_ROADMAP = [
   },
   {
     step: 2,
-    status: 'next' as const,
-    title: '自敲 16 件「阴森披风」冲 +7（已排队开敲！）→ 视余粮再冲 +8',
-    target: '5× 强化倍率部位',
-    detail: '已设「目标 +7 / 保护阴森披风 (15件免费) / 起始 +4 / 重复 ∞」并补齐三色精华排入队列 #2；出货后立刻换进锤子/吸血/枪预设，若剩余免费披风多再决定冲 +8。',
+    status: 'done' as const,
+    title: '已稳拿「+5 阴森披风」穿身上（正用 +1 副件免费白板蛙跳冲 +6）',
+    target: '已完成 +5 保底 ✅',
+    detail: '采用「双件轮流蛙跳法」：先设目标 +5 / 保护 +4 / 重复 ∞，7 次 0 保护直通拿下 +5 阴森披风锁死三套近战战力；当前用换下来的 +1 副件 + 剩余 6 件免费 +0 白板与现成精华冲 +6（成了血赚，没成也有 +5 稳稳兜底，绝不再补买精华）。',
   },
   {
     step: 3,
-    status: 'todo' as const,
+    status: 'next' as const,
     title: '评估暴饮之囊 (+5 → +8/+9) & 三造联动敲正期望装备',
     target: '全局放大茶/咖啡',
     detail: '喝工匠茶自产 T85/T95 热门底材，用 Enhancelator 挑正期望成品敲 +5/+7/+10 挂右一卖，吃「制作 + 强化」双份利润。',
@@ -53,7 +53,7 @@ export function EnhancingTab() {
             <h2 className="text-base font-bold text-slate-900">强化傻瓜升级路线（SystemGP 法则 · 按 1-2-3-4 照做）</h2>
           </div>
           <span className="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-            强化 Lv.96+6 · 天文台 Lv.6 ✅ · +7 阴森披风已排队开敲
+            强化 Lv.96+8 · 天文台 Lv.6 ✅ · +5 阴森披风已穿身上（+6 蛙跳中）
           </span>
         </div>
 
@@ -133,7 +133,7 @@ export function EnhancingTab() {
               <strong>裸点 + 保护切换：</strong>低于 <code>+X</code> 全部裸点（炸了归零成本低）；达到 <code>+X</code> 后开保护（失败只降 1 级，耗 1 个保护镜或同名底材）。
             </li>
             <li>
-              <strong>同名底材最省钱：</strong>你包里 <strong>16 件 +0 阴森披风</strong> 不可交易且免费，直接拿它们当保护底材，完全不用花钱买保护镜！
+              <strong>双件轮流蛙跳法（从 +5 起跳）：</strong>保护槽<strong>只能放 +0 白板</strong>，别把白板全点成 +2/+3！先保底点出 1 件 +5 穿身上，再拿副件（如 +1）冲 +6，成了再拿 +5 冲 +7，永远不归零。
             </li>
             <li>
               <strong>盯紧方差：</strong>过保护线冲 +10/+12 时手动点几下盯进度，不要挂一整晚不管导致连炸抽干现金流。
