@@ -141,7 +141,7 @@ export const ACCOUNT_PROFILE = {
   skillingGearScore: 5600,
   gold: '299M (+750M 市场待收)',
   cowbells: 161,
-  currentAction: '强化 +6 阴森披风（+5 已保底穿身上 ✅）→ 队列：彩虹奶酪',
+  currentAction: '奶酪锻造 - 彩虹奶酪（+6 阴森披风已出货 ✅）',
   tokens: [
     { name: '海盗代币', value: '已兑换挂牌', estValue: '回款中' },
     { name: '阴森代币', value: '已兑换挂牌', estValue: '回款中' },
@@ -294,7 +294,7 @@ export const LOADOUTS: Loadout[] = [
       { slot: '主手', item: '混沌连枷', refined: true, enhancement: 12, status: 'ok', note: '终局顺序：先做全身精炼 ★+12 防具，再做 ★+14 武器！' },
       { slot: '副手', item: '骑士盾', refined: true, enhancement: 10, status: 'ok', note: '打迷宫宝箱怪可切「尖刺防护」(勿单做盾装)' },
       { slot: '身体', item: '怒涛胸甲', refined: true, enhancement: 10, status: 'ok', note: '单刷高压地狱 2 若仍扛不住，可额外买 1 件锚定胸甲混搭' },
-      { slot: '背部', item: '阴森披风', enhancement: 5, status: 'ok', note: '✅ 已稳拿 +5 穿身上（三套近战共用）！正用 +1 副件免费白板蛙跳冲 +6' },
+      { slot: '背部', item: '阴森披风', enhancement: 6, status: 'ok', note: '✅ 0 保护消耗连出 +5 & +6！当前已穿上 +6（包里还留 +5 备用 + 6 件 +0 保护）' },
       { slot: '袋子', item: '暴饮之囊', enhancement: 5, status: 'warn', note: '全局放大咖啡/茶，后续拉到 +8/+9' },
       { slot: '饰品', item: '贤者三件套', enhancement: 7, status: 'ok', note: '挂机优秀；后期可强化至 +10（5× 部位）' },
       { slot: '护符', item: '专家近战护符（已装 ✅）', status: 'ok', note: '水桶轮流换护符：优先攻击护符追攻击(126→135+)' },
@@ -364,7 +364,7 @@ export const LABYRINTH_SUMMARY = {
   torches: { stock: 2488, cap: 180 },
   shrouds: { stock: 97, cap: 12 },
   beacons: { stock: 108, cap: 10 },
-  essence: '232K',
+  essence: '235K (~144.5M，可卖 200K 回血 ~120M)',
 };
 
 export const LABYRINTH_UPGRADES: LabyrinthUpgrade[] = [
@@ -430,7 +430,7 @@ export const INITIAL_HOUSES: HouseRoom[] = [
 ];
 
 export const INITIAL_GEAR_TARGETS: GearUpgradeTarget[] = [
-  { id: 'cape', name: '阴森披风', slot: '背部', currentEnh: 5, targetEnh: 7, multiplierNote: '✅ 已稳拿 +5 穿身上！正用 +1 副件+白板蛙跳冲 +6', priority: 'P1' },
+  { id: 'cape', name: '阴森披风', slot: '背部', currentEnh: 6, targetEnh: 8, multiplierNote: '✅ 0 保护消耗连出 +5 & +6！留 +5 与 6 件 +0 等后期冲 +8', priority: 'P2' },
   { id: 'pouch', name: '暴饮之囊', slot: '袋子', currentEnh: 5, targetEnh: 9, multiplierNote: '全局放大战斗咖啡、催化茶与强化茶', priority: 'P1' },
   { id: 'charm', name: '主力战斗/强化护符', slot: '护符', currentEnh: 0, targetEnh: 6, multiplierNote: '战斗槽全空 + 强化仅基础护符+0！', priority: 'P0' },
   { id: 'enhancer', name: '神圣强化器 (→苍穹)', slot: '工具', currentEnh: 10, targetEnh: 12, multiplierNote: '+12 神圣以 70% 保留合 +8/+9 苍穹强化器最省钱', priority: 'P2' },
@@ -525,11 +525,11 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: 'upgrade-sinister-cape',
-    title: '天文台 Lv.6 + 蓝护符 +3 + 稳拿「+5 阴森披风」（正蛙跳冲 +6）',
-    detail: '✅ 天文台已升满 Lv.6、买好蓝强化护符 +3，并用 0 保护直通拿下 +5 阴森披风穿身上！正用换下来的 +1 副件与剩余免费白板保底冲 +6。',
+    title: '天文台 Lv.6 + 蓝护符 +3 + 双件蛙跳拿下「+6 阴森披风」✅',
+    detail: '✅ 天文台已升满 Lv.6、买好蓝强化护符 +3，0 保护消耗连出 +5 与 +6 阴森披风！三套主力近战已穿上 +6，包里还留 +5 备用与 6 件 +0 保护。',
     priority: 'P1',
     category: 'enhancing',
-    impact: '三套近战共用，5× 背部倍率直接拉高战力',
+    impact: '三套近战共用，5× 背部倍率大幅拉高战力',
     done: true,
   },
   {

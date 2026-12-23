@@ -11,9 +11,9 @@ const ENHANCING_ROADMAP = [
   {
     step: 2,
     status: 'done' as const,
-    title: '已稳拿「+5 阴森披风」穿身上（正用 +1 副件免费白板蛙跳冲 +6）',
-    target: '已完成 +5 保底 ✅',
-    detail: '采用「双件轮流蛙跳法」：先设目标 +5 / 保护 +4 / 重复 ∞，7 次 0 保护直通拿下 +5 阴森披风锁死三套近战战力；当前用换下来的 +1 副件 + 剩余 6 件免费 +0 白板与现成精华冲 +6（成了血赚，没成也有 +5 稳稳兜底，绝不再补买精华）。',
+    title: '已用双件蛙跳 0 保护连出「+6 阴森披风」（留 +5 & 6 件 +0 备用）',
+    target: '已完成 +6 毕业 ✅',
+    detail: '采用「双件轮流蛙跳法」：先 7 次 0 保护直通 +5，再拿 +1 副件 0 保护直通 +6！三套近战已穿 +6，包里还完好保留 +5 备用与 6 件 +0 保护，留待后期强化等级更高再冲 +8。',
   },
   {
     step: 3,
@@ -53,7 +53,7 @@ export function EnhancingTab() {
             <h2 className="text-base font-bold text-slate-900">强化傻瓜升级路线（SystemGP 法则 · 按 1-2-3-4 照做）</h2>
           </div>
           <span className="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-            强化 Lv.96+8 · 天文台 Lv.6 ✅ · +5 阴森披风已穿身上（+6 蛙跳中）
+            强化 Lv.96+8 · 天文台 Lv.6 ✅ · +6 阴森披风已穿身上（+5 备用）
           </span>
         </div>
 
