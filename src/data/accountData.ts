@@ -507,7 +507,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     priority: 'P0',
     category: 'alchemy',
     impact: '炼金效率立升 + 腾出市场挂单格',
-    done: false,
+    done: true,
   },
   {
     id: 'guild-shrines-unlock',
