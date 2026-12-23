@@ -312,10 +312,10 @@ export function LabyrinthBucketTab() {
         <div className="space-y-2 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              四大钥匙图单刷速查表（真实概率：T1 2.2% / T2 7.2% / T3 13% / T4 19.6% / T5 27%）
+              四大钥匙图单刷速查表 · 口诀「4 · 2 · 2 · 1」（全用 锤子-吸血 1 血 2 蓝）
             </h3>
             <span className="text-[11px] font-medium text-indigo-700">
-              精确公式：(战斗次数/10) × 真实概率 × 24h；T2 掉率是 T1 的 3.27 倍，能打 T2 绝不打 T1！
+              真实概率：T1 2.2% / T2 7.2% / T3 13% / T4 19.6% / T5 27%（T2 掉率是 T1 的 3.27 倍）
             </span>
           </div>
           <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -323,8 +323,8 @@ export function LabyrinthBucketTab() {
               <thead className="bg-slate-50 text-slate-500">
                 <tr>
                   <th className="px-3.5 py-2 font-semibold">地图（钥匙）</th>
-                  <th className="px-3.5 py-2 font-semibold">刷钥匙最优</th>
-                  <th className="px-3.5 py-2 font-semibold">推荐食物配置</th>
+                  <th className="px-3.5 py-2 font-semibold">单刷最优</th>
+                  <th className="px-3.5 py-2 font-semibold">统一配装</th>
                   <th className="px-3.5 py-2 font-semibold">每日期望钥匙</th>
                   <th className="px-3.5 py-2 font-semibold">死亡/h</th>
                   <th className="px-3.5 py-2 font-semibold">期望日利</th>
@@ -339,7 +339,7 @@ export function LabyrinthBucketTab() {
                   <td className="px-3.5 py-2 font-mono font-bold text-emerald-700 whitespace-nowrap">43.8 个/天</td>
                   <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.13</td>
                   <td className="px-3.5 py-2 whitespace-nowrap">45.5M/天</td>
-                  <td className="px-3.5 py-2 text-slate-600">全难度最高（T3 为 38.3 个/天、T5 跌回 32.9 个/天）</td>
+                  <td className="px-3.5 py-2 text-slate-600">全难度冠军（T3 为 38.3 个/天、T5 跌回 32.9 个/天）</td>
                 </tr>
                 <tr className="bg-white">
                   <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">图 9 · 魔像洞穴</td>
@@ -348,7 +348,7 @@ export function LabyrinthBucketTab() {
                   <td className="px-3.5 py-2 font-mono font-bold text-emerald-700 whitespace-nowrap">16.6 个/天</td>
                   <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.17</td>
                   <td className="px-3.5 py-2 whitespace-nowrap">35.8M/天</td>
-                  <td className="px-3.5 py-2 text-slate-600">T1 仅 7.1 个/天（T2 是 T1 的 2.34 倍！），T3 狂死跌至 12.4</td>
+                  <td className="px-3.5 py-2 text-slate-600">T2 是 T1 (7.1 个/天) 的 2.34 倍！T3 狂死跌至 12.4</td>
                 </tr>
                 <tr className="bg-white">
                   <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">图 10 · 暮光之地</td>
@@ -357,16 +357,16 @@ export function LabyrinthBucketTab() {
                   <td className="px-3.5 py-2 font-mono font-bold text-emerald-700 whitespace-nowrap">15.9 个/天</td>
                   <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.08</td>
                   <td className="px-3.5 py-2 whitespace-nowrap">40.3M/天</td>
-                  <td className="px-3.5 py-2 text-slate-600">T1 仅 6.6 个/天（T2 是 T1 的 2.41 倍！），利润与钥匙双第一</td>
+                  <td className="px-3.5 py-2 text-slate-600">T2 是 T1 (6.6 个/天) 的 2.41 倍！利润与钥匙双第一</td>
                 </tr>
                 <tr className="bg-white">
                   <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">图 11 · 地狱深渊</td>
-                  <td className="px-3.5 py-2 font-mono font-bold text-indigo-700 whitespace-nowrap">T1（极限钥匙 T2）</td>
-                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">T1用1血2蓝 / T2用2血1蓝</td>
-                  <td className="px-3.5 py-2 font-mono font-bold text-emerald-700 whitespace-nowrap">6.3 / 13.3 个/天</td>
-                  <td className="px-3.5 py-2 font-mono text-amber-600 whitespace-nowrap">0.00 / 3.08</td>
+                  <td className="px-3.5 py-2 font-mono font-bold text-indigo-700 whitespace-nowrap">T1</td>
+                  <td className="px-3.5 py-2 font-semibold text-slate-900 whitespace-nowrap">锤子-吸血（1血2蓝）</td>
+                  <td className="px-3.5 py-2 font-mono font-bold text-emerald-700 whitespace-nowrap">6.3 个/天</td>
+                  <td className="px-3.5 py-2 font-mono text-emerald-600 whitespace-nowrap">0.00</td>
                   <td className="px-3.5 py-2 whitespace-nowrap">30.3M/天</td>
-                  <td className="px-3.5 py-2 text-slate-600">求 0 死亡挂 T1；想钥匙翻倍切 2血1蓝 挂 T2（利润持平，钥匙 ×2.1！）</td>
+                  <td className="px-3.5 py-2 text-slate-600">T2 会狂死 6.9/h 掉效率，单刷稳挂 T1，白天有好队再蹭 T4</td>
                 </tr>
               </tbody>
             </table>

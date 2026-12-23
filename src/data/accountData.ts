@@ -305,7 +305,7 @@ export const LOADOUTS: Loadout[] = [
       { name: '5. 粉碎冲击（输出预设） / 吸血（单刷预设）', level: 60, trigger: '存活>=1 & 目标HP>=200 & 我的MP>=300', status: 'ok', note: '✅ 已拆分为两套独立预设' },
     ],
     food: [
-      { name: '太空莓蛋糕 + 太空莓甜甜圈 + 火龙果酸奶', stock: 49837, trigger: '缺失HP>=350 / >=600 / 缺失MP>=300', status: 'ok', note: '✅ 已改为 2 血 1 蓝防暴毙' },
+      { name: '组队锤子：2 血 1 蓝 / 单刷锤子-吸血：1 血 2 蓝（蛋糕+酸奶+杨桃软糖）', stock: 49837, trigger: '缺失HP>=350 / 缺失MP>=300 & >=280', status: 'ok', note: '✅ 吸血单刷改 1 血 2 蓝后彻底消除 30.9% 空蓝，全图日利+2M' },
     ],
     drinks: [
       { name: '超级/究极近战咖啡 + 迅捷咖啡 + 暴击/幸运咖啡', status: 'ok', note: '✅ 迷宫/地下城用暴击咖啡，挂机用幸运咖啡' },
