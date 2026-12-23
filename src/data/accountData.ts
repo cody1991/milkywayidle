@@ -498,7 +498,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     priority: 'P0',
     category: 'skills',
     impact: '立刻消除断 Buff 与残血空放技能的 DPS 损失',
-    done: false,
+    done: true,
   },
   {
     id: 'fix-alchemy-tea-and-orders',
@@ -525,7 +525,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     priority: 'P0',
     category: 'gear',
     impact: '白拿护符 % 经验加成 + 精准拉高攻击(126)',
-    done: false,
+    done: true,
   },
   {
     id: 'use-seals',
