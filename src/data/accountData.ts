@@ -537,12 +537,12 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     done: false,
   },
   {
-    id: 'buy-torch-cap',
-    title: '迷宫商店按 adudu 铁律优先补「火把容量」(1/15)',
-    detail: '顺序：火把上限 > CD > 斗篷 = 信标。包里囤了 2,488 个专家火把但上限只有 120，用现有 559 代币先点火把上限；实操牢记「先信标再斗篷」「1–4层只拿顺路箱」。',
+    id: 'fix-labyrinth-rush-and-crates',
+    title: '迷宫改「直奔出口 9→5」「尝试次数 1→3」并换专家茶叶/咖啡箱',
+    detail: '当前直奔出口设到 9 层导致 5–9 层高掉率紫宝箱全跳过，且还在用「基础茶叶箱/基础咖啡箱」。改完重算 70% 胜率阈值，跑 1 局后再用 559 代币点「+20 火把容量」(1/15)。',
     priority: 'P0',
     category: 'labyrinth',
-    impact: '立刻拉长单局迷宫深度与积分',
+    impact: '榨干每天 1 张入场券的紫多拉之盒与代币收益',
     done: false,
   },
 
