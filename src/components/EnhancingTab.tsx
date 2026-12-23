@@ -4,23 +4,23 @@ const ENHANCING_ROADMAP = [
   {
     step: 1,
     status: 'done' as const,
-    title: '建好独立「强化」预设 + 天文台升至 Lv.4',
+    title: '建好独立「强化」预设 + 天文台升满 Lv.6 + 换蓝强化护符 +3',
     target: '已完成',
-    detail: '已配置神圣强化器 +10、附魔手套 +10、超级强化茶 + 福气茶 + 经验茶（强化不喝效率茶）；房屋天文台已从 Lv.3 升至 Lv.4。',
+    detail: '天文台已升至黄金停手点 Lv.6（别升 Lv.7）；强化预设已配齐神圣强化器 +10、附魔手套 +10、高级强化护符 +3、究极强化茶 + 福气茶 + 经验茶。',
   },
   {
     step: 2,
     status: 'next' as const,
-    title: '等市场回款，补升天文台 Lv.4 → Lv.6 + 换高阶强化护符',
-    target: '每级 +0.05% 乘法成功率',
-    detail: '市场 1.55B 卖单回款后，点天文台「加入购物清单」直接买材料秒升 Lv.5 (25M) → Lv.6 (50M，黄金停手点，别升 Lv.7)；同时把「基础强化护符 +0」换为高级/专家强化护符。',
+    title: '自敲 16 件「阴森披风」冲 +7（已排队开敲！）→ 视余粮再冲 +8',
+    target: '5× 强化倍率部位',
+    detail: '已设「目标 +7 / 保护阴森披风 (15件免费) / 起始 +4 / 重复 ∞」并补齐三色精华排入队列 #2；出货后立刻换进锤子/吸血/枪预设，若剩余免费披风多再决定冲 +8。',
   },
   {
     step: 3,
     status: 'todo' as const,
-    title: '自敲 16 件「阴森披风」冲 +8 / +10（全身最高性价比！）',
-    target: '5× 强化倍率部位',
-    detail: '在 Enhancelator 填入真实参数（Lv.95+ / 天文台 6 / 神圣 +10）查看最低期望保护层数（通常裸点到 +4/+5），用包里 16 件免费 +0 阴森披风直接当同名保护底材自敲冲 +8/+10。',
+    title: '评估暴饮之囊 (+5 → +8/+9) & 三造联动敲正期望装备',
+    target: '全局放大茶/咖啡',
+    detail: '喝工匠茶自产 T85/T95 热门底材，用 Enhancelator 挑正期望成品敲 +5/+7/+10 挂右一卖，吃「制作 + 强化」双份利润。',
   },
   {
     step: 4,
@@ -32,12 +32,13 @@ const ENHANCING_ROADMAP = [
 ];
 
 const ENHANCELATOR_PARAMS = [
-  { label: '强化等级 (Enhancing)', value: '95（93.7%，马上 96）' },
-  { label: '房屋天文台 (Observatory)', value: '当前 Lv.4 → 务必先补到 Lv.6' },
+  { label: '强化等级 (Enhancing)', value: '96+（吃究极强化茶 +8）' },
+  { label: '房屋天文台 (Observatory)', value: '✅ Lv.6（已达黄金停手点）' },
   { label: '强化器 (Tool)', value: '神圣强化器 +10' },
   { label: '手套 (Gloves)', value: '附魔手套 +10（只加速度，不加成功率）' },
+  { label: '护符 (Charm)', value: '✅ 高级强化护符 +3' },
   { label: '袋子 (Pouch)', value: '暴饮之囊 +5' },
-  { label: '饮品 (Teas)', value: '超级强化茶 + 福气茶 + 经验茶' },
+  { label: '饮品 (Teas)', value: '大件用究极强化茶 / 平时超级强化茶 + 福气茶 + 经验茶' },
   { label: '饰品 (Jewelry)', value: '贤者三件套 +7' },
 ];
 
@@ -52,7 +53,7 @@ export function EnhancingTab() {
             <h2 className="text-base font-bold text-slate-900">强化傻瓜升级路线（SystemGP 法则 · 按 1-2-3-4 照做）</h2>
           </div>
           <span className="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-            强化 Lv.95+6 · 天文台 Lv.4 · 16 件 +0 阴森披风待敲
+            强化 Lv.96+6 · 天文台 Lv.6 ✅ · +7 阴森披风已排队开敲
           </span>
         </div>
 

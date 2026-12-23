@@ -139,7 +139,7 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '68.94M/天',
   combatGearScore: 8448,
   skillingGearScore: 5600,
-  gold: '23M (+1.52B 市场挂单)',
+  gold: '392M (+763M 市场待收)',
   cowbells: 161,
   currentAction: '采摘 - 小行星带 (13.45s/次)',
   tokens: [
@@ -388,7 +388,7 @@ export const LABYRINTH_ROOMS: LabyrinthRoom[] = [
   { name: '霜冻狙击手', enName: 'Frost Sniper', type: 'combat', loadout: '锤子', skipThreshold: 65, weakness: '钝击(锤) / 刺击(枪)', note: '近战优势房（NPC怪）' },
   { name: '火焰猎手', enName: 'Pyre Hunter', type: 'combat', loadout: '锤子', skipThreshold: 42, weakness: '挥砍(剑) / 钝击(锤)', note: '高伤火远程，锤子需保证防御' },
   { name: '宝箱怪', enName: 'Mimic', type: 'combat', loadout: '锤子', skipThreshold: 29, weakness: '反伤 / 钝击(锤)', note: '用现有精炼锤+尖刺防护即可，勿单做盾装' },
-  { name: '暗影弓手', enName: 'Shadow Archer', type: 'combat', loadout: '锤子→换枪!', skipThreshold: -35, weakness: '刺击(枪) / 挥砍(剑)', note: '最便宜提分点！买1把+5+石英枪或T95枪立刻翻正！' },
+  { name: '暗影弓手', enName: 'Shadow Archer', type: 'combat', loadout: '枪 (+10 石英枪 ✅)', skipThreshold: 73, weakness: '刺击(枪) / 挥砍(剑)', note: '✅ 已换 +10 石英枪 + 破甲之刺 Lv.40，从 -33 暴涨至 +73！' },
   { name: '海妖', enName: 'Siren', type: 'combat', loadout: '远程', skipThreshold: -30, weakness: '远程', note: '温和怪，远程95+换对装/技能/咖啡立刻能打' },
   { name: '火蜥蜴', enName: 'Salamander', type: 'combat', loadout: '远程', skipThreshold: -33, weakness: '远程', note: '烟雾爆发易秒人，需远程+足够防御' },
   { name: '树精', enName: 'Dryad', type: 'combat', loadout: '远程', skipThreshold: -38, weakness: '远程', note: 'NPC怪，远程成型后轻松通关' },
@@ -417,7 +417,7 @@ export const INITIAL_HOUSES: HouseRoom[] = [
   { id: 'archery', name: '射箭场', skill: '远程', group: 'combat', current: 3, target: 6 },
   { id: 'mystical', name: '神秘研究室', skill: '魔法', group: 'combat', current: 2, target: 5 },
 
-  { id: 'observatory', name: '天文台（强化成功率!）', skill: '强化', group: 'life', current: 4, target: 6 },
+  { id: 'observatory', name: '天文台（强化成功率!）', skill: '强化', group: 'life', current: 6, target: 6 },
   { id: 'lab', name: '实验室', skill: '炼金', group: 'life', current: 5, target: 6 },
   { id: 'kitchen', name: '厨房', skill: '烹饪', group: 'life', current: 4, target: 5 },
   { id: 'brewery', name: '冲泡坊', skill: '冲泡', group: 'life', current: 4, target: 5 },
@@ -534,12 +534,12 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: 'buy-spear-for-labyrinth',
-    title: '迷宫最便宜白嫖提分：买 1 把枪专打「暗影弓手」',
-    detail: '灵犀水桶攻略：+5+ 石英枪或 T95 +7+ 枪即可配合现有精炼近战装轻松吃掉暗影弓手（从 -35 翻正！）；宝箱怪直接锤+尖刺防护，别单做盾装。',
+    title: '迷宫最便宜白嫖提分：买 +10 石英枪打「暗影弓手」(-33→+73)',
+    detail: '✅ 已 58M 买入 +10 石英枪，借用魔法槽配破甲之刺 Lv.40，暗影弓手阈值从 -33 暴涨至 +73！',
     priority: 'P1',
     category: 'labyrinth',
     impact: '花小钱立刻多通 1 个迷宫战斗房',
-    done: false,
+    done: true,
   },
   {
     id: 'evaluate-guild-switch',

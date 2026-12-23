@@ -99,7 +99,7 @@ export function OverviewTab({
             <Coins className="h-4 w-4 text-amber-500" />
           </div>
           <div className="mt-1.5 text-2xl font-bold text-slate-900">{ACCOUNT_PROFILE.totalAssets}</div>
-          <div className="mt-1 text-xs text-amber-700">现金 20M · 市场挂单 ~1.55B 回款中</div>
+          <div className="mt-1 text-xs text-amber-700">现金 392M · 市场待收 ~763M</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">
@@ -109,7 +109,7 @@ export function OverviewTab({
           </div>
           <div className="mt-1.5 text-2xl font-bold text-slate-900">{ACCOUNT_PROFILE.combatLevel}</div>
           <div className="mt-1 text-xs text-slate-500">
-            战斗 <span className="font-semibold text-indigo-600">{ACCOUNT_PROFILE.combatGearScore}</span> · 天文台 Lv.4
+            战斗 <span className="font-semibold text-indigo-600">{ACCOUNT_PROFILE.combatGearScore}</span> · 天文台 Lv.6 ✅
           </div>
         </div>
 

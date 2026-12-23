@@ -25,7 +25,7 @@ type TabId = 'guide' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'over
 const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }[] = [
   { id: 'guide', label: '总路线', icon: Footprints, badge: '7/10' },
   { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: 'F10→12' },
-  { id: 'enhancing', label: '强化路线', icon: Hammer, badge: 'Lv.4→6' },
+  { id: 'enhancing', label: '强化路线', icon: Hammer, badge: '敲+7' },
   { id: 'alchemy', label: '炼金赚钱', icon: FlaskConical },
   { id: 'cashout', label: '变现 & 公会', icon: Coins },
   { id: 'overview', label: '完整清单', icon: LayoutDashboard },

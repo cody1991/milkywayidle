@@ -12,17 +12,17 @@ const LABYRINTH_ROADMAP = [
   },
   {
     step: 2,
-    status: 'next' as const,
-    title: '买 1 把 +10 石英枪专打「暗影弓手」（~58M 一步到位）',
-    target: '可打战斗房 3 → 4',
-    detail: '等市场回款后花 ~58M 买 +10 石英枪（左一回收 51M 几乎不亏折旧），先借用「魔法」槽位复制锤子装只换主手（0 牛铃），把暗影弓手从 -35 翻正！',
+    status: 'done' as const,
+    title: '买 1 把 +10 石英枪专打「暗影弓手」（58M 一步到位）',
+    target: '已完成 · 暗影弓手 -33 → +73！',
+    detail: '已花 58M 买入 +10 石英枪，借用原魔法槽建成「枪」预设（配 Lv.40 破甲之刺），暗影弓手阈值从 -33 暴涨到 +73，可打战斗房 3 → 4！',
   },
   {
     step: 3,
-    status: 'todo' as const,
-    title: '补齐 3 个乘法底子（披风 + 神龛 + 火把上限）',
+    status: 'next' as const,
+    title: '等 +7 阴森披风出货换装 + 拉高公会神龛 & 火把上限',
     target: '全房胜率整体拔高',
-    detail: '等市场 1.55B 回款后：天文台升 Lv.6 自敲阴森披风 +8/+10；公会力量/节奏神龛拉到 Lv.4–8；迷宫商店攒 500 代币继续升「+20 火把上限 (4→5)」。',
+    detail: '天文台 Lv.6 已满、+7 阴森披风已排进队列 #2（出货后换进锤子/吸血/枪预设）；接下来顺手把公会力量/节奏神龛拉到 Lv.4–8，迷宫商店优先升火把上限 (4→8/10)。',
   },
   {
     step: 4,
@@ -107,11 +107,16 @@ export function LabyrinthBucketTab() {
         </div>
 
         {/* Single crisp shop priority bar */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 leading-relaxed">
-          <span className="font-bold text-slate-900">迷宫商店后续加点顺序（冷却 6/6、斗篷 8/8 已满，自动化 10/15 已升）：</span>
-          <span className="font-semibold text-rose-700"> ① +20 火把上限 (当前 4/15，下级 500 币，往 260–340+ 拉)</span> →{' '}
-          <span className="font-semibold text-slate-900"> ② 补满 战斗伤害 / 攻速 / 暴击 (10/12 → 12/12)</span> →{' '}
-          <span className="text-slate-600"> ③ 稳进 F11 后再补「+1 层完全自动化 (10→11，330 币)」与探照灯。</span>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 leading-relaxed space-y-1">
+          <div>
+            <span className="font-bold text-slate-900">迷宫商店后续 1-2-3 加点顺序（冷却 6/6、斗篷 8/8 已满，自动化 10/15 已升）：</span>
+            <span className="font-semibold text-rose-700"> ① +20 火把容量 (当前 4/15，下级 500 币，往 8/15–10/15 拉)</span> →{' '}
+            <span className="font-semibold text-slate-900"> ② 战斗伤害 / 攻击速度 / 暴击率拉满 (10/12 → 12/12，440 币/级)</span> →{' '}
+            <span className="text-slate-600"> ③ 稳打 F10–11 后再补「+1 层完全自动化 (10→11，330 币)」。</span>
+          </div>
+          <div className="text-slate-500">
+            避坑：千万别现在硬憋 10,000 代币换「机缘披风」（干等 2 个月太拖节奏），也别换消耗品；先滚雪球打深层，中后期代币翻倍后再顺手换机缘披风！
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs text-slate-600">
