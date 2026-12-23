@@ -65,9 +65,10 @@ export function CashoutFixesTab() {
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
             <div className="text-sm font-semibold text-slate-900">第一步：立刻点亮个人神龛（永久绑定角色，换公会不丢！）</div>
             <p>
-              你手里有 <strong>56,631 公会代币</strong>，但 8 色信用点全为 0。用背包里溢出的闲置材料换信用点，优先点满：
-              <span className="font-semibold text-indigo-700"> 力量神龛（伤害/效率，上限8）</span> →{' '}
-              <span className="font-semibold text-indigo-700"> 节奏神龛（攻速/施法/行动速度，上限8）</span> → 精神(4) / 学者(4)。
+              路径：<strong>公会 → 商店 → 公会信用点</strong>（点开色块直接看插件「兑换最优推荐」）。
+              🟢 绿捐<code>虚空茶叶</code>、⚪ 白捐<code>福气/催化茶</code>、🔵 蓝捐<code>魔像/地狱精华</code>、⚪ 银捐<code>太阳石碎片</code>；
+              卖单收款后再买 🟤 <code>探路者磁石</code>、🔴 <code>高级护符+0</code>、🟣 <code>红厨师帽+0</code>，优先拉满
+              <span className="font-semibold text-indigo-700"> 力量(8) → 节奏(8)</span> → 精神(4) / 学者(4)。
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
