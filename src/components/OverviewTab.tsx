@@ -115,11 +115,11 @@ export function OverviewTab({
 
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs text-emerald-700 font-medium">
-            <span>本轮已完成核心</span>
+            <span>新公会 & 神龛</span>
             <AlertCircle className="h-4 w-4 text-emerald-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-emerald-950">神龛 8/8 Lv.1</div>
-          <div className="mt-1 text-xs text-emerald-700">迷宫自动化 10/15 · 火把上限 4/15</div>
+          <div className="mt-1.5 text-2xl font-bold text-emerald-950">CowBeyo #13</div>
+          <div className="mt-1 text-xs text-emerald-700">10/10 神龛点亮 · 89 建筑 · 迷宫全清 F10</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">

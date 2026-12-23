@@ -17,20 +17,20 @@ const CASHOUT_ROADMAP = [
   {
     step: 2,
     status: 'done' as const,
-    title: '兑换 7 色公会信用点，点亮全部 8 个已解锁个人神龛至 Lv.1',
-    detail: '力量/节奏/精神/学者（战斗 & 生活共 8 个）已全升 Lv.1，永久绑定你的角色（换公会也不会掉）。',
+    title: '无缝换入全服神龛榜 #13 强会「CowBeyo」并点亮全 10 个神龛',
+    detail: '已进 CowBeyo（Lv.130 / 建筑 89 / 神龛 30 含稀有 5）；10/10 个人神龛全部点亮，力量(战斗)与节奏(战斗)已升至性价比停手线 Lv.2！',
   },
   {
     step: 3,
     status: 'next' as const,
-    title: '卖单回款后拉高个人神龛 + 清仓剩余咖啡/低级食物/白板装',
-    detail: '优先按插件「兑换最优推荐」补信用点，把「力量神龛(8) → 节奏神龛(8)」往 Lv.4–8 拉；顺手卖掉 15,069 基础近战咖啡 (~31M)、低级食物 (~26M) 与白板装。',
+    title: '按需清仓剩余咖啡 / 低级食物 / 白板装（回血 ~270M+）',
+    detail: '手里已有 ~395M 现金 + 750M 待收；有空顺手卖掉 15,069 基础近战咖啡 (~31M)、低级食物 (~26M) 与 200+ 白板装（高于点金价挂卖，贴近点金价留着炼金点金）。',
   },
   {
     step: 4,
     status: 'todo' as const,
-    title: '评估换高活跃、已开「稀有神龛」的一线公会',
-    detail: '当前公会 20/23 建筑 Lv.0 且稀有神龛未解锁；若不是熟人养老，换强公会可立刻解锁稀有神龛并吃满高阶建筑与试炼奖励。',
+    title: '每周五早 8 点准时报名 CowBeyo 公会试炼 & 后期再补 Lv.3+ 神龛',
+    detail: '神龛 Lv.3+ 信用点成本陡增，现阶段优先把资金投入 +6 阴森披风与 T95 远程水桶装，等中后期资产翻倍后再慢慢补力量/节奏 Lv.3–6。',
   },
 ];
 
@@ -47,7 +47,7 @@ export function CashoutFixesTab() {
             <Store className="h-5 w-5 text-emerald-600" />
             <h2 className="text-base font-bold text-slate-900">变现 & 公会神龛傻瓜路线（按 1-2-3-4 照做）</h2>
           </div>
-          <span className="text-xs font-medium text-emerald-800">市场挂单 ~1.55B · 8 个神龛已 Lv.1</span>
+          <span className="text-xs font-medium text-emerald-800">CowBeyo #13 · 全 10 神龛点亮 · 力量/节奏战斗 Lv.2</span>
         </div>
         <div className="space-y-2.5">
           {CASHOUT_ROADMAP.map((item) => (
@@ -99,25 +99,23 @@ export function CashoutFixesTab() {
             <h2 className="text-base font-bold text-slate-900">公会 & 神龛状态（{GUILD_DATA.name} Lv.{GUILD_DATA.level}）</h2>
           </div>
           <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
-            ✅ 8 项已解锁神龛均 Lv.1 · 剩余 ~53K 代币待继续拉满
+            ✅ 10/10 神龛全点亮（力量/节奏战斗 Lv.2）· 剩余 ~51K 代币
           </span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 text-xs text-slate-600 leading-relaxed">
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
-            <div className="text-sm font-semibold text-slate-900">继续拉满个人神龛（永久绑定角色，换公会不丢！）</div>
+            <div className="text-sm font-semibold text-slate-900">个人神龛现阶段已达性价比停手线</div>
             <p>
-              路径：<strong>公会 → 商店 → 公会信用点</strong>（点开色块直接看插件「兑换最优推荐」）。
-              🟢 绿捐<code>虚空茶叶</code>、⚪ 白捐<code>福气/催化茶</code>、🔵 蓝捐<code>魔像/地狱精华</code>、⚪ 银捐<code>太阳石碎片</code>；
-              卖单收款后继续买 🟤 <code>探路者磁石</code>、🔴 <code>高级护符+0</code>、🟣 <code>红厨师帽+0</code>，优先拉满
-              <span className="font-semibold text-indigo-700"> 力量(8) → 节奏(8)</span> → 精神(4) / 学者(4)。
+              全部 10 项神龛均已点亮（含新解锁的 <strong>稀有神龛 Lv.1</strong>），<strong>力量(战斗) 2/7</strong>、<strong>节奏(战斗) 2/6</strong>。
+              Lv.3 起信用点成本暴涨，后续想升时一律看插件「兑换最优推荐」排第一的换，当前优先把钱留给阴森披风与远程水桶！
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
-            <div className="text-sm font-semibold text-slate-900">评估是否换强公会</div>
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-1.5">
+            <div className="text-sm font-semibold text-emerald-950">✅ 新公会 CowBeyo（全服神龛榜 #13）</div>
             <p>
-              现状：{GUILD_DATA.members} 人（{GUILD_DATA.deadAccounts}），{GUILD_DATA.buildingsSummary}，<strong>稀有神龛 Lv.0 未开</strong>。
-              如果不是熟人养老，建议换去高活跃、神龛上限高（含稀有神龛）且建筑齐全的一线公会。
+              {GUILD_DATA.members} 人，{GUILD_DATA.buildingsSummary}，<strong>6 项每周试炼全员打满（~11,700+ 点/周）</strong>。
+              记得下周五早 8 点重置后准时报名参加试炼白领每周公会代币！
             </p>
           </div>
         </div>
