@@ -11,9 +11,9 @@ const ENHANCING_ROADMAP = [
   {
     step: 2,
     status: 'done' as const,
-    title: '已用双件蛙跳 0 保护连出「+6 阴森披风」（留 +5 & 6 件 +0 备用）',
-    target: '已完成 +6 毕业 ✅',
-    detail: '采用「双件轮流蛙跳法」：先 7 次 0 保护直通 +5，再拿 +1 副件 0 保护直通 +6！三套近战已穿 +6，包里还完好保留 +5 备用与 6 件 +0 保护，留待后期强化等级更高再冲 +8。',
+    title: '已用双件蛙跳 0 保护三连直通「+7 阴森披风」（留 +6 & 6 件 +0）',
+    target: '已完成 +7 毕业 ✅',
+    detail: '采用「双件轮流蛙跳法」：0 保护消耗一路连出 +5 → +6 → +7！三套近战已穿上 +7，包里还完好锁着 +6 副件与 6 件 +0 保护（+8 期望 25 保护/524M，留待强化 105+ 再冲）。',
   },
   {
     step: 3,
@@ -53,7 +53,7 @@ export function EnhancingTab() {
             <h2 className="text-base font-bold text-slate-900">强化傻瓜升级路线（SystemGP 法则 · 按 1-2-3-4 照做）</h2>
           </div>
           <span className="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-            强化 Lv.96+8 · 天文台 Lv.6 ✅ · +6 阴森披风已穿身上（+5 备用）
+            强化 Lv.96+8 · 天文台 Lv.6 ✅ · +7 阴森披风毕业（+6 上锁备用）
           </span>
         </div>
 
