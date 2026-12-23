@@ -516,7 +516,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     priority: 'P0',
     category: 'guild',
     impact: '白嫖永久伤害/攻速/效率/HP/经验加成',
-    done: false,
+    done: true,
   },
   {
     id: 'equip-charms',
