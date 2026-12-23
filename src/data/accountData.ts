@@ -554,7 +554,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     priority: 'P1',
     category: 'inventory',
     impact: '一口气盘活 ~1.39B 流动资金（当前现金仅20M）',
-    done: false,
+    done: true,
   },
   {
     id: 'liquidate-dead-inventory',
