@@ -139,8 +139,8 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '68.94M/天',
   combatGearScore: 8448,
   skillingGearScore: 5600,
-  gold: '20M (+1.55B 市场挂单)',
-  cowbells: 1752,
+  gold: '23M (+1.52B 市场挂单)',
+  cowbells: 161,
   currentAction: '采摘 - 小行星带 (13.45s/次)',
   tokens: [
     { name: '海盗代币', value: '315K', estValue: '788M' },
@@ -202,9 +202,9 @@ export const STALE_MARKET_ORDERS: StaleOrder[] = [
 ];
 
 export const COWBELL_PLAN = [
-  { item: '✅ +2 配装槽位 (9→11)', cost: '已完成 (600 牛铃)', priority: 'P1', reason: '已开到 11 格，建好「锤子-吸血」和「强化」两套独立预设' },
+  { item: '✅ +2 配装槽位 (9→11)', cost: '已完成', priority: 'P1', reason: '已开到 11 格（4 战斗 + 7 生活）；当前剩余 161 牛铃' },
+  { item: '💡 枪预设暂借「魔法」槽位（0 牛铃）', cost: '0 牛铃', priority: 'P1', reason: '魔法 94 级短期迷宫用不上，先借用放「枪」打暗影弓手；以后有钱可市场买牛铃袋开第 12 格' },
   { item: '⏭️ 迷宫路径长度（已跳过）', cost: '省下 400 牛铃', priority: 'P3', reason: '已升级纯全自动迷宫（自动化 10/15），无需手动拉长路径' },
-  { item: '留存：7天哞卡 (250) / 离线上限 (200/h)', cost: '按需使用', priority: 'P2', reason: '按需开启 7 天哞卡，或补 1–2 小时离线上限（当前 18h）' },
 ];
 
 export const GUILD_DATA = {
