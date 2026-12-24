@@ -6,7 +6,7 @@ import {
   Category,
 } from '../data/accountData';
 
-const STORAGE_KEY = 'mwi_optimizer_xavierma_v25';
+const STORAGE_KEY = 'mwi_optimizer_xavierma_v26';
 
 export interface PersistedState {
   checklist: ChecklistItem[];
