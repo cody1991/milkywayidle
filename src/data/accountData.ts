@@ -139,7 +139,7 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '68.94M/天',
   combatGearScore: 8448,
   skillingGearScore: 5600,
-  gold: '630M+ (+131M 市场待收)',
+  gold: '616M (+120M 市场待收)',
   cowbells: 161,
   currentAction: '全套 T95 远程毕业 & 迷宫 7/10 战斗房翻绿 ✅',
   tokens: [
@@ -432,7 +432,7 @@ export const INITIAL_HOUSES: HouseRoom[] = [
 
 export const INITIAL_GEAR_TARGETS: GearUpgradeTarget[] = [
   { id: 'cape', name: '阴森披风', slot: '背部', currentEnh: 7, targetEnh: 8, multiplierNote: '✅ 0 保护三连直通 +7！+6 与 6 件 +0 留待后期强化 105+ 再冲 +8', priority: 'P3' },
-  { id: 'pouch', name: '暴饮之囊', slot: '袋子', currentEnh: 5, targetEnh: 9, multiplierNote: '全局放大战斗咖啡、催化茶与强化茶', priority: 'P1' },
+  { id: 'pouch', name: '暴饮之囊', slot: '袋子', currentEnh: 5, targetEnh: 10, multiplierNote: '跳过 +8(流动性差)，后续卖旧 +5(~380M) 一步到位买 +10(1,080M) 最保值！', priority: 'P2' },
   { id: 'charm', name: '主力战斗/强化护符', slot: '护符', currentEnh: 0, targetEnh: 6, multiplierNote: '战斗槽全空 + 强化仅基础护符+0！', priority: 'P0' },
   { id: 'enhancer', name: '神圣强化器 (→苍穹)', slot: '工具', currentEnh: 10, targetEnh: 12, multiplierNote: '+12 神圣以 70% 保留合 +8/+9 苍穹强化器最省钱', priority: 'P2' },
   { id: 'armor12', name: '精炼防具全套 ★', slot: '防具', currentEnh: 10, targetEnh: 12, multiplierNote: '灵犀实测：先 ★+12 全套防具，再冲 ★+14 武器', priority: 'P2' },
@@ -564,11 +564,11 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: 'upgrade-guzzling-pouch-and-auras',
-    title: '提升暴饮之囊(+5→+9) + 拉高核心光环等级(38/29/25→50+)',
-    detail: '红袋放大所有咖啡与炼金/强化茶；光环提升单刷与地下城组队输出（同级优先级：物理 > 暴击 > 速度）。',
+    title: '暴饮之囊跳过 +8 一步到位换 +10（1,080M）+ 拉高核心光环(38→50+)',
+    detail: '暴饮之囊 +8 (612.5M) 流动性差，先保留现金把 6 间 Lv.3 生活房升满 Lv.5；等后续资金充裕后卖旧 +5 (~380M) 直接买 +10 (1,080M，买一 1,040M 最保值)！',
     priority: 'P2',
     category: 'gear',
-    impact: '全场景乘法增益',
+    impact: '全场景乘法增益 + 避免二次置换扣税',
     done: false,
   },
   {
@@ -591,11 +591,11 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: 'upgrade-houses',
-    title: '补齐房屋（天文台→6、战斗房→7、生活房→5）',
-    detail: '用变现后的资金拉高天文台(直接加强化成功率)、道场/健身房/餐厅/图书馆/军械库和射箭场，永久增幅日常与迷宫。',
-    priority: 'P2',
+    title: '先花 ~200M 把 6 间 Lv.3 生活房全升至 Lv.5（兜里仍留 400M+）',
+    detail: '奶牛棚 / 花园 / 木棚 / 锻造台 / 工作间 / 缝纫室全点「加入购物清单」升 Lv.5，永久拉高迷宫 10 个生活房胜率 + 全行动经验与稀有发现！（天文台 Lv.6、射箭场 Lv.5 已完成 ✅）',
+    priority: 'P1',
     category: 'house',
-    impact: '战斗+强化+迷宫三重永久加成',
+    impact: '迷宫冲 12 层 + 全行动经验/稀有发现永久加成',
     done: false,
   },
 
