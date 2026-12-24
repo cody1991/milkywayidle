@@ -10,6 +10,7 @@ import {
   DEFERRED_ITEMS,
   RECENT_TODO_META,
   RECENT_TODO_SECTIONS,
+  SCROLL_CHEATSHEET,
 } from '../data/recentTodo';
 
 interface TodoTabProps {
@@ -192,6 +193,30 @@ export function TodoTab({ completedIds, onToggle, onReset }: TodoTabProps) {
           );
         })}
       </div>
+
+      {/* Scroll Cheatsheet */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-slate-800">
+            卷轴使用速查（绑定不可卖 · 可一次叠吃多张）
+          </h3>
+          <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700">
+            仅迷宫 & 公会试炼外生效
+          </span>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {SCROLL_CHEATSHEET.map((row) => (
+            <div
+              key={row.scene}
+              className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5"
+            >
+              <div className="text-xs font-bold text-slate-900">{row.scene}</div>
+              <div className="mt-1 text-xs font-semibold text-indigo-700">{row.scrolls}</div>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{row.tip}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Deferred / Later */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">

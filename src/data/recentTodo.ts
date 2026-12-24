@@ -20,6 +20,12 @@ export interface DeferredItem {
   note: string;
 }
 
+export interface ScrollCheatItem {
+  scene: string;
+  scrolls: string;
+  tip: string;
+}
+
 export const RECENT_TODO_META = {
   updatedAt: '2026-12-24 11:02（12/24 大更新后）',
   phaseTitle: '全屋 Lv.5 + 远程 105 → 开启魔法 10/10（不追高新版本）',
@@ -121,6 +127,29 @@ export const RECENT_TODO_SECTIONS: RecentTodoSection[] = [
         costOrTime: '约 3~4 天',
       },
     ],
+  },
+];
+
+export const SCROLL_CHEATSHEET: ScrollCheatItem[] = [
+  {
+    scene: '挂战斗冲级 / 地下城（如现在挂远程 105）',
+    scrolls: '经验 + 战斗伤害 + 攻击速度 + 暴击 + 稀有发现（玩法师再加施法速度）',
+    tip: '绑定不可卖，可一次右键叠吃 24~48 张直接凑出 12~24 小时超长 Buff，白嫖提速！',
+  },
+  {
+    scene: '挂三采（挤奶 / 采摘 / 伐木）',
+    scrolls: '采集 + 效率 + 行动速度 + 稀有发现 + 经验（需要自动加工再开加工）',
+    tip: '挂生活前一次性叠吃覆盖整段挂机时间即可。',
+  },
+  {
+    scene: '挂烹饪 / 冲泡 / 制作 / 炼金 / 强化',
+    scrolls: '效率 + 行动速度 + 经验 + 稀有发现（烹饪/冲泡再加美食卷轴）',
+    tip: '冲大批量制造或强化时白嫖省时间。',
+  },
+  {
+    scene: '进迷宫 / 打公会试炼',
+    scrolls: '一张都别开！',
+    tip: '官方机制：卷轴仅在迷宫和公会试炼「外」生效，进迷宫吃 0 效果。',
   },
 ];
 
