@@ -6,17 +6,19 @@ import {
   Category,
 } from '../data/accountData';
 
-const STORAGE_KEY = 'mwi_optimizer_xavierma_v23';
+const STORAGE_KEY = 'mwi_optimizer_xavierma_v24';
 
 export interface PersistedState {
   checklist: ChecklistItem[];
   completedGuideSteps: string[];
+  completedRecentTodos: string[];
   notes: string;
 }
 
 const DEFAULT_STATE: PersistedState = {
   checklist: INITIAL_CHECKLIST,
   completedGuideSteps: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-7', 'step-8', 'step-9'],
+  completedRecentTodos: [],
   notes: '',
 };
 
@@ -29,6 +31,7 @@ export function useDashboardState() {
       return {
         checklist: parsed.checklist ?? DEFAULT_STATE.checklist,
         completedGuideSteps: parsed.completedGuideSteps ?? [],
+        completedRecentTodos: parsed.completedRecentTodos ?? [],
         notes: parsed.notes ?? '',
       };
     } catch {
@@ -89,6 +92,25 @@ export function useDashboardState() {
     });
   };
 
+  const toggleRecentTodo = (id: string) => {
+    setState((prev) => {
+      const exists = prev.completedRecentTodos.includes(id);
+      return {
+        ...prev,
+        completedRecentTodos: exists
+          ? prev.completedRecentTodos.filter((t) => t !== id)
+          : [...prev.completedRecentTodos, id],
+      };
+    });
+  };
+
+  const resetRecentTodos = () => {
+    setState((prev) => ({
+      ...prev,
+      completedRecentTodos: [],
+    }));
+  };
+
   const setNotes = (notes: string) => {
     setState((prev) => ({ ...prev, notes }));
   };
@@ -102,6 +124,7 @@ export function useDashboardState() {
       setState({
         checklist: parsed.checklist,
         completedGuideSteps: parsed.completedGuideSteps ?? [],
+        completedRecentTodos: parsed.completedRecentTodos ?? [],
         notes: parsed.notes ?? '',
       });
       return true;
@@ -116,6 +139,8 @@ export function useDashboardState() {
     state,
     toggleChecklist,
     toggleGuideStep,
+    toggleRecentTodo,
+    resetRecentTodos,
     addChecklistItem,
     deleteChecklistItem,
     setNotes,

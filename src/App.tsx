@@ -7,12 +7,14 @@ import {
   Footprints,
   Hammer,
   LayoutDashboard,
+  ListTodo,
   RotateCcw,
   Upload,
   X,
 } from 'lucide-react';
 import { ACCOUNT_PROFILE } from './data/accountData';
 import { useDashboardState } from './hooks/useDashboardState';
+import { TodoTab } from './components/TodoTab';
 import { GuideTab } from './components/GuideTab';
 import { EnhancingTab } from './components/EnhancingTab';
 import { AlchemyTab } from './components/AlchemyTab';
@@ -20,19 +22,20 @@ import { OverviewTab } from './components/OverviewTab';
 import { CashoutFixesTab } from './components/CashoutFixesTab';
 import { LabyrinthBucketTab } from './components/LabyrinthBucketTab';
 
-type TabId = 'guide' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'overview';
+type TabId = 'todo' | 'guide' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'overview';
 
 const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }[] = [
+  { id: 'todo', label: '近期 TODO', icon: ListTodo, badge: '最新' },
   { id: 'guide', label: '总路线', icon: Footprints, badge: '7/10' },
-  { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: 'F10→12' },
-  { id: 'enhancing', label: '强化路线', icon: Hammer, badge: '敲+7' },
+  { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: 'F11→12' },
+  { id: 'enhancing', label: '强化路线', icon: Hammer, badge: '已+7' },
   { id: 'alchemy', label: '炼金赚钱', icon: FlaskConical },
   { id: 'cashout', label: '变现 & 公会', icon: Coins },
   { id: 'overview', label: '完整清单', icon: LayoutDashboard },
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('guide');
+  const [activeTab, setActiveTab] = useState<TabId>('todo');
   const [showDataModal, setShowDataModal] = useState(false);
   const [importText, setImportText] = useState('');
   const [importMsg, setImportMsg] = useState<string | null>(null);
@@ -41,6 +44,8 @@ export default function App() {
     state,
     toggleChecklist,
     toggleGuideStep,
+    toggleRecentTodo,
+    resetRecentTodos,
     addChecklistItem,
     deleteChecklistItem,
     setNotes,
@@ -132,6 +137,13 @@ export default function App() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        {activeTab === 'todo' && (
+          <TodoTab
+            completedIds={state.completedRecentTodos}
+            onToggle={toggleRecentTodo}
+            onReset={resetRecentTodos}
+          />
+        )}
         {activeTab === 'guide' && (
           <GuideTab
             completedSteps={state.completedGuideSteps}
