@@ -139,9 +139,9 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '68.94M/天',
   combatGearScore: 8448,
   skillingGearScore: 5600,
-  gold: '262M (+1,314M 市场待收)',
+  gold: '630M+ (+131M 市场待收)',
   cowbells: 161,
-  currentAction: '熊熊星球 (T3) 组队冲远程 95→105+ ✅',
+  currentAction: '全套 T95 远程毕业 & 迷宫 7/10 战斗房翻绿 ✅',
   tokens: [
     { name: '海盗代币', value: '已兑换挂牌', estValue: '回款中' },
     { name: '阴森代币', value: '已兑换挂牌', estValue: '回款中' },
@@ -313,18 +313,18 @@ export const LOADOUTS: Loadout[] = [
   },
   {
     id: 'ranged',
-    name: '远程（迷宫水桶第一优先级 · 已破 95 级冲 105+）',
-    role: '海妖 / 火蜥蜴 / 树精（1套打3怪！）',
-    summary: '✅ 已破 95 级并在熊熊星球 T3 组队冲 105+！已买半人马靴 +12、超级远程咖啡、箭雨 Lv.41，背部穿 +7 阴森披风；回款后直接买齐剩余 5 件 T95 远程装（共 737M）！',
-    status: 'warn',
+    name: '远程（T95 全套已毕业 ✅ · 迷宫 3 怪全翻绿！）',
+    role: '海妖 (+33) / 树精 (+31) / 火蜥蜴 (+19)',
+    summary: '✅ T95 远程全套毕业 + 射箭场 Lv.5 + 火焰箭 Lv.48 / 稳定射击 Lv.46！迷宫 3 怪全部暴涨翻绿（+52 ~ +68 级），接下来挂机把远程从 95 冲到 105+ 还能再涨一截！',
+    status: 'ok',
     gear: [
-      { slot: '主手', item: '灵魂猎手弩', enhancement: 5, status: 'warn', note: '第一优先换：咒怨之弓 +8（348M，市场回款即买）' },
-      { slot: '防具', item: '待换 4 件 T95 远程 +7（共 389M）', status: 'critical', note: '克拉肯皮衣 +7 (110M) + 克拉肯皮裤 +7 (96M) + 杂技师兜帽 +7 (87M) + 神射护腕 +7 (96M)' },
-      { slot: '脚部 / 背部', item: '半人马靴 +12 ✅ / 阴森披风 +7 ✅', status: 'ok', note: '已买齐毕业鞋，背部直接复用刚出的 +7 阴森披风' },
+      { slot: '主手', item: '咒怨之弓', enhancement: 8, status: 'ok', note: '✅ 已毕业（双手弓无副手）' },
+      { slot: '防具', item: '克拉肯衣/裤 +7 + 杂技师兜帽 +7 + 神射护腕 +7', status: 'ok', note: '✅ 全套 T95 远程皮甲已买齐！' },
+      { slot: '脚部 / 背部', item: '半人马靴 +12 ✅ / 阴森披风 +7 ✅', status: 'ok', note: '已毕业；后期攒奇幻代币可换奇美拉箭袋' },
       { slot: '护符', item: '高级远程护符（已装 ✅）', status: 'ok' },
     ],
     abilities: [
-      { name: '凶猛光环 + 狂暴 + 精准 + 火焰箭 Lv.47 + 箭雨 Lv.41', level: 47, status: 'ok', note: '✅ 已换上箭雨，正在熊熊星球 T3 组队挂机冲 105+' },
+      { name: '凶猛光环 Lv.38 + 狂暴 Lv.57 + 精准 Lv.57 + 火焰箭 Lv.48 + 稳定射击 Lv.46', level: 48, status: 'ok', note: '✅ 迷宫单挑已换稳定射击；挂多怪图冲级时可把 5 号位换回箭雨' },
     ],
     food: [
       { name: '太空莓蛋糕 + 甜甜圈 + 火龙果酸奶', status: 'ok' },
@@ -357,23 +357,23 @@ export const LOADOUTS: Loadout[] = [
 ];
 
 export const LABYRINTH_SUMMARY = {
-  tokens: 428,
+  tokens: 98,
   score: 59972,
   entries: '0 / 5',
   longestPath: 5,
-  fullAutoFloor: 10,
+  fullAutoFloor: 11,
   torches: { stock: 2488, cap: 180 },
   shrouds: { stock: 97, cap: 12 },
   beacons: { stock: 108, cap: 10 },
-  essence: '235K (~144.5M，可卖 200K 回血 ~120M)',
+  essence: '35K+ (已卖 200K 回血 118M ✅)',
 };
 
 export const LABYRINTH_UPGRADES: LabyrinthUpgrade[] = [
   { id: 'cooldown', name: '-4小时迷宫冷却', current: 6, max: 6 },
   { id: 'shroud_cap', name: '+1 斗篷容量', current: 8, max: 8 },
-  { id: 'torch_cap', name: '+20 火把容量', current: 4, max: 15, nextCost: 500, recommended: true, note: '当前 428 币，下轮迷宫满 500 立刻升 5/15 → 一路拉到 8/15 (260 上限)' },
+  { id: 'torch_cap', name: '+20 火把容量', current: 4, max: 15, nextCost: 500, recommended: true, note: '下一优先！接下来所有代币全升火把 4/15 → 8/15 (260 上限)' },
   { id: 'beacon_cap', name: '+1 探照灯容量', current: 5, max: 10, nextCost: 360, recommended: false, note: '已升 5/10，后续先拉火把容量与战斗三件套' },
-  { id: 'auto_floors', name: '+1层完全自动化', current: 10, max: 15, nextCost: 330, note: '✅ 已升至 10/15！第 10 层已全自动' },
+  { id: 'auto_floors', name: '+1层完全自动化', current: 11, max: 15, nextCost: 360, note: '✅ 已升至 11/15！第 11 层全自动冲 12 层' },
   { id: 'skill_speed', name: '+1% 专业速度', current: 10, max: 12, nextCost: 440 },
   { id: 'skill_eff', name: '+1% 专业效率', current: 10, max: 12, nextCost: 440 },
   { id: 'skill_succ', name: '+0.5% 专业成功率', current: 10, max: 12, nextCost: 440 },
@@ -386,27 +386,27 @@ export const LABYRINTH_UPGRADES: LabyrinthUpgrade[] = [
 ];
 
 export const LABYRINTH_ROOMS: LabyrinthRoom[] = [
-  { name: '霜冻狙击手', enName: 'Frost Sniper', type: 'combat', loadout: '锤子', skipThreshold: 65, weakness: '钝击(锤) / 刺击(枪)', note: '近战优势房（NPC怪）' },
-  { name: '火焰猎手', enName: 'Pyre Hunter', type: 'combat', loadout: '锤子', skipThreshold: 42, weakness: '挥砍(剑) / 钝击(锤)', note: '高伤火远程，锤子需保证防御' },
-  { name: '宝箱怪', enName: 'Mimic', type: 'combat', loadout: '锤子', skipThreshold: 29, weakness: '反伤 / 钝击(锤)', note: '用现有精炼锤+尖刺防护即可，勿单做盾装' },
-  { name: '暗影弓手', enName: 'Shadow Archer', type: 'combat', loadout: '枪 (+10 石英枪 ✅)', skipThreshold: 73, weakness: '刺击(枪) / 挥砍(剑)', note: '✅ 已换 +10 石英枪 + 破甲之刺 Lv.40，从 -33 暴涨至 +73！' },
-  { name: '海妖', enName: 'Siren', type: 'combat', loadout: '远程', skipThreshold: -30, weakness: '远程', note: '温和怪，远程95+换对装/技能/咖啡立刻能打' },
-  { name: '火蜥蜴', enName: 'Salamander', type: 'combat', loadout: '远程', skipThreshold: -33, weakness: '远程', note: '烟雾爆发易秒人，需远程+足够防御' },
-  { name: '树精', enName: 'Dryad', type: 'combat', loadout: '远程', skipThreshold: -38, weakness: '远程', note: 'NPC怪，远程成型后轻松通关' },
-  { name: '独眼巨人', enName: 'Cyclops', type: 'combat', loadout: '锤子→换火法!', skipThreshold: -67, weakness: '火法 / 水法', note: '你配错成锤子了！它是法系弱点(火叉+皇家火)' },
-  { name: '巨螳螂', enName: 'Giant Mantis', type: 'combat', loadout: '魔法', skipThreshold: -75, weakness: '自然法 / 火法', note: '高物理伤害，配自然法(绿叉)+月光/皇家+警戒遗物' },
-  { name: '巨蝎', enName: 'Giant Scorpion', type: 'combat', loadout: '魔法', skipThreshold: -83, weakness: '水法 / 自然法', note: '高物理伤害，前期用自然法兼顾，大后期分水法' },
+  { name: '霜冻狙击手', enName: 'Frost Sniper', type: 'combat', loadout: '锤子', skipThreshold: 74, weakness: '钝击(锤) / 刺击(枪)', note: '✅ 近战优势房（+65 → +74）' },
+  { name: '火焰猎手', enName: 'Pyre Hunter', type: 'combat', loadout: '锤子', skipThreshold: 51, weakness: '挥砍(剑) / 钝击(锤)', note: '✅ +7 阴森披风后 +42 → +51' },
+  { name: '宝箱怪', enName: 'Mimic', type: 'combat', loadout: '锤子', skipThreshold: 43, weakness: '反伤 / 钝击(锤)', note: '✅ +7 阴森披风后 +29 → +43' },
+  { name: '暗影弓手', enName: 'Shadow Archer', type: 'combat', loadout: '枪 (+10 石英枪 ✅)', skipThreshold: 75, weakness: '刺击(枪) / 挥砍(剑)', note: '✅ +10 石英枪 + 破甲之刺，从 -33 暴涨至 +75！' },
+  { name: '海妖', enName: 'Siren', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 33, weakness: '远程', note: '✅ 全套 T95 远程毕业，从 -30 暴涨至 +33（+63 级！）' },
+  { name: '树精', enName: 'Dryad', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 31, weakness: '远程', note: '✅ 全套 T95 远程毕业，从 -38 暴涨至 +31（+69 级！）' },
+  { name: '火蜥蜴', enName: 'Salamander', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 19, weakness: '远程', note: '✅ 全套 T95 远程毕业，从 -33 暴涨至 +19（+52 级！）' },
+  { name: '独眼巨人', enName: 'Cyclops', type: 'combat', loadout: '锤子→后期换火法', skipThreshold: -69, weakness: '火法 / 水法', note: '法系弱点(火叉+皇家火)，后续魔法水桶补齐' },
+  { name: '巨螳螂', enName: 'Giant Mantis', type: 'combat', loadout: '锤子→后期换自然法', skipThreshold: -17, weakness: '自然法 / 火法', note: '高物理伤害，后期配自然法(绿叉)+月光/皇家+警戒遗物' },
+  { name: '巨蝎', enName: 'Giant Scorpion', type: 'combat', loadout: '锤子→后期换自然/水法', skipThreshold: -64, weakness: '水法 / 自然法', note: '高物理伤害，后期魔法水桶一并补齐' },
 
-  { name: '采摘', enName: 'Foraging', type: 'skilling', loadout: '采集', skipThreshold: 71 },
-  { name: '挤奶', enName: 'Milking', type: 'skilling', loadout: '挤奶', skipThreshold: 70 },
-  { name: '伐木', enName: 'Woodcutting', type: 'skilling', loadout: '采集', skipThreshold: 67 },
-  { name: '奶酪锻造', enName: 'Cheesesmithing', type: 'skilling', loadout: '奶酪锻造', skipThreshold: 64 },
-  { name: '烹饪', enName: 'Cooking', type: 'skilling', loadout: '厨师', skipThreshold: 64 },
-  { name: '冲泡', enName: 'Brewing', type: 'skilling', loadout: '厨师', skipThreshold: 62 },
-  { name: '制作', enName: 'Crafting', type: 'skilling', loadout: '制作', skipThreshold: 60 },
-  { name: '缝纫', enName: 'Tailoring', type: 'skilling', loadout: '制作', skipThreshold: 60 },
-  { name: '炼金', enName: 'Alchemy', type: 'skilling', loadout: '制作', skipThreshold: 56 },
-  { name: '强化', enName: 'Enhancing', type: 'skilling', loadout: '制作', skipThreshold: 46 },
+  { name: '采摘', enName: 'Foraging', type: 'skilling', loadout: '采集', skipThreshold: 76 },
+  { name: '挤奶', enName: 'Milking', type: 'skilling', loadout: '挤奶', skipThreshold: 76 },
+  { name: '伐木', enName: 'Woodcutting', type: 'skilling', loadout: '采集', skipThreshold: 73 },
+  { name: '奶酪锻造', enName: 'Cheesesmithing', type: 'skilling', loadout: '奶酪锻造', skipThreshold: 72 },
+  { name: '烹饪', enName: 'Cooking', type: 'skilling', loadout: '厨师', skipThreshold: 72 },
+  { name: '冲泡', enName: 'Brewing', type: 'skilling', loadout: '厨师', skipThreshold: 68 },
+  { name: '制作', enName: 'Crafting', type: 'skilling', loadout: '制作', skipThreshold: 68 },
+  { name: '缝纫', enName: 'Tailoring', type: 'skilling', loadout: '制作', skipThreshold: 68 },
+  { name: '炼金', enName: 'Alchemy', type: 'skilling', loadout: '煉金', skipThreshold: 67 },
+  { name: '强化', enName: 'Enhancing', type: 'skilling', loadout: '强化', skipThreshold: 54 },
 ];
 
 export const INITIAL_HOUSES: HouseRoom[] = [
@@ -415,7 +415,7 @@ export const INITIAL_HOUSES: HouseRoom[] = [
   { id: 'library', name: '图书馆', skill: '智力', group: 'combat', current: 5, target: 7 },
   { id: 'dojo', name: '道场', skill: '攻击', group: 'combat', current: 5, target: 7 },
   { id: 'armory', name: '军械库', skill: '防御', group: 'combat', current: 4, target: 6 },
-  { id: 'archery', name: '射箭场', skill: '远程', group: 'combat', current: 3, target: 6 },
+  { id: 'archery', name: '射箭场', skill: '远程', group: 'combat', current: 5, target: 6 },
   { id: 'mystical', name: '神秘研究室', skill: '魔法', group: 'combat', current: 2, target: 5 },
 
   { id: 'observatory', name: '天文台（强化成功率!）', skill: '强化', group: 'life', current: 6, target: 6 },
@@ -555,12 +555,12 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   // P2: Mid-term Bucket & Playbook Progression
   {
     id: 'ranged-bucket-project',
-    title: '水桶第一优先级：远程 95→105+ & 买齐剩余 5 件 T95 远程装（737M）',
-    detail: '✅ 已破 95 级、买好半人马靴 +12 / 超级远程咖啡 / 换箭雨并在熊熊星球 T3 组队冲级，市场已挂 1,314M 待收。回款后买齐：咒怨之弓 +8 (348M) + 克拉肯衣/裤 +7 (110M/96M) + 杂技师兜帽 +7 (87M) + 神射护腕 +7 (96M)！',
+    title: '✅ 水桶第一优先级：T95 远程全套已买齐（海妖 +33 / 树精 +31 / 火蜥蜴 +19）',
+    detail: '✅ 已买齐咒怨之弓 +8 + 克拉肯衣/裤 +7 + 杂技师兜帽 +7 + 神射护腕 +7 + 半人马靴 +12 + 射箭场 Lv.5，迷宫可打战斗房从 4 → 7！后续挂机把远程 95 冲到 105+ 继续拔高！',
     priority: 'P2',
     category: 'labyrinth',
-    impact: 'HG/灵犀公认 ROI 第一的水桶项目，可打战斗房 4 → 7',
-    done: false,
+    impact: 'HG/灵犀公认 ROI 第一的水桶项目，已全线翻绿冲 F11–12',
+    done: true,
   },
   {
     id: 'upgrade-guzzling-pouch-and-auras',

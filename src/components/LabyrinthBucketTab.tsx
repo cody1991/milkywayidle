@@ -26,15 +26,15 @@ const LABYRINTH_ROADMAP = [
   },
   {
     step: 4,
-    status: 'next' as const,
-    title: '远程冲 105+ & 回款买齐剩余 5 件 T95 远程装（共 737M · ROI 第一质变！）',
-    target: '已破 95 级 · 可打战斗房 4 → 7 冲 F11–12',
-    detail: '✅ 已破 95 级并在熊熊星球 T3 组队挂机，已装半人马靴 +12 / 箭雨 Lv.41 / 超级远程咖啡 / +7 阴森披风，市场已挂 1,314M。回款后买齐：咒怨之弓 +8 (348M) + 克拉肯衣 +7 (110M) + 克拉肯裤 +7 (96M) + 杂技师兜帽 +7 (87M) + 神射护腕 +7 (96M)，一套打通「海妖 / 火蜥蜴 / 树精」！',
+    status: 'done' as const,
+    title: 'T95 远程全套毕业 + 射箭场 Lv.5（迷宫战斗房 4 → 7 全部翻绿！）',
+    target: '已完成 ✅ · 海妖 +33 / 树精 +31 / 火蜥蜴 +19',
+    detail: '✅ 已买齐咒怨之弓 +8 + 克拉肯衣/裤 +7 + 杂技师兜帽 +7 + 神射护腕 +7 + 半人马靴 +12，火焰箭 Lv.48 / 稳定射击 Lv.46，射箭场 Lv.5！自动化升至 11/15，准备全自动冲进 F12！',
   },
   {
     step: 5,
-    status: 'todo' as const,
-    title: '补生活房 Lv.5 + 魔法 94→105 + 精炼防具 ★+12',
+    status: 'next' as const,
+    title: '远程挂机冲 105+ + 拉满火把 4→8/15 + 后期补魔法 94→105 & ★+12 防具',
     target: '补齐最后 3 怪 · 冲击 F12+',
     detail: '把 Lv.3 的生活房拉到 Lv.5；魔法补到 105（自然叉 + 火叉 + 警戒遗物，独眼巨人改火法）；精炼升级牢记「先全身 ★+12 防具，再冲 ★+14 武器」。',
   },
@@ -57,8 +57,8 @@ export function LabyrinthBucketTab() {
             <Compass className="h-5 w-5 text-indigo-600" />
             <h2 className="text-base font-bold text-slate-900">迷宫冲层傻瓜路线（从 F9 稳通 → F11–F12+，按 1-2-3-4-5 照做）</h2>
           </div>
-          <span className="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
-            当前卡在 F10 的核心原因：7/10 战斗房偏科 0% + 生活房 Lv.3
+          <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+            最新突破：7/10 战斗房全绿 + 自动化 11/15 → 正式冲击 F11–F12！
           </span>
         </div>
 
@@ -109,10 +109,10 @@ export function LabyrinthBucketTab() {
         {/* Single crisp shop priority bar */}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 leading-relaxed space-y-1">
           <div>
-            <span className="font-bold text-slate-900">迷宫商店后续 1-2-3 加点顺序（当前 428 代币，冷却 6/6、斗篷 8/8 已满，自动化 10/15，探照灯 5/10）：</span>
-            <span className="font-semibold text-rose-700"> ① 下轮满 500 立刻点 +20 火把容量 (4/15 → 8/15，260 上限，注意是左数第 2 张卡)</span> →{' '}
+            <span className="font-bold text-slate-900">迷宫商店后续 1-2-3 加点顺序（冷却 6/6、斗篷 8/8 已满，自动化 11/15，探照灯 5/10）：</span>
+            <span className="font-semibold text-rose-700"> ① 接下来所有代币全点 +20 火把容量 (4/15 → 8/15，260 上限，下级 500 币，左数第 2 张卡)</span> →{' '}
             <span className="font-semibold text-slate-900"> ② 攻击速度 → 战斗伤害 → 暴击率依次拉到 11/12 再全拉 12/12（440 币/级）</span> →{' '}
-            <span className="text-slate-600"> ③ 稳打 F10–11 后再补「+1 层完全自动化 (10→11，330 币)」。</span>
+            <span className="text-slate-600"> ③ 稳打 F12 后再补「+1 层完全自动化 (11→12)」。</span>
           </div>
           <div className="text-slate-500">
             避坑：千万别现在硬憋 10,000 代币换「机缘披风」（干等 2 个月太拖节奏），也别换消耗品；先滚雪球打深层，中后期代币翻倍后再顺手换机缘披风！
