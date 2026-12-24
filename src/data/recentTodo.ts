@@ -157,8 +157,8 @@ export const SCROLL_CHEATSHEET: ScrollCheatItem[] = [
 
 export const DEFERRED_ITEMS: DeferredItem[] = [
   {
-    title: '暴饮之囊：卖旧 +5 一步直换 +10',
-    note: '买完魔法套后手里仍剩 ~500M+，加上卖旧 +5（~380M），很快就能凑齐 ~1,080M 一步换 +10！',
+    title: '暴饮之囊 +5 → +10：钱够了再换，当前不急',
+    note: '+10 约 1,080M，卖旧 +5 回 ~380M，净差 ~700M。魔法套已花 ~567M，现金 171M + 挂单 611M 还不够；+5 现在够用，等迷宫/双冲 105 攒到钱再说。',
   },
   {
     title: '腰带 & 符石（1~2 周后低价入场）',
