@@ -6,7 +6,7 @@ import {
   Category,
 } from '../data/accountData';
 
-const STORAGE_KEY = 'mwi_optimizer_xavierma_v31';
+const STORAGE_KEY = 'mwi_optimizer_xavierma_v32';
 
 export interface PersistedState {
   checklist: ChecklistItem[];
@@ -18,7 +18,7 @@ export interface PersistedState {
 const DEFAULT_STATE: PersistedState = {
   checklist: INITIAL_CHECKLIST,
   completedGuideSteps: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-7', 'step-8', 'step-9'],
-  completedRecentTodos: ['todo-done-t95-water', 'todo-done-lab-f11', 'todo-done-golem-t3'],
+  completedRecentTodos: ['todo-friday-trials', 'todo-done-t95-water', 'todo-done-lab-f11', 'todo-done-golem-t3'],
   notes: '',
 };
 
