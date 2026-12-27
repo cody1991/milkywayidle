@@ -6,8 +6,9 @@ export interface SellListItem {
 
 export const SELL_LIST_UPDATED_AT = '2026-12-27';
 
-// 默认已标记卖出的序号（1~26 已在 12-26 ~ 12-27 挂出）
-export const DEFAULT_SOLD_IDS: number[] = Array.from({ length: 26 }, (_, i) => i + 1);
+// 默认已标记卖出的序号（1~57 至「野兽护腕」已在 12-26 ~ 12-27 挂出）
+export const DEFAULT_SOLD_IDS: number[] = Array.from({ length: 57 }, (_, i) => i + 1);
+export const SELL_LIST_DEFAULT_VERSION = 2;
 
 export const SELL_LIST_ITEMS: SellListItem[] = [
   { id: 1, name: '星光碎片', qty: '856' },
