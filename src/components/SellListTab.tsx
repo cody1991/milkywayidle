@@ -64,9 +64,9 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
           <button
             onClick={onResetSold}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition"
-            title="恢复默认（1~57 已卖出，58~92 待卖出）"
+            title="恢复默认（1~60 已卖出，61~92 待卖出）"
           >
-            <RotateCcw className="h-3.5 w-3.5" /> 恢复默认 (1-57 已卖)
+            <RotateCcw className="h-3.5 w-3.5" /> 恢复默认 (1-60 已卖)
           </button>
         </div>
 
