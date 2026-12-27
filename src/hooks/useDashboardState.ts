@@ -5,6 +5,7 @@ import {
   Priority,
   Category,
 } from '../data/accountData';
+import { DEFAULT_SOLD_IDS } from '../data/sellList';
 
 const STORAGE_KEY = 'mwi_optimizer_xavierma_v33';
 
@@ -12,13 +13,15 @@ export interface PersistedState {
   checklist: ChecklistItem[];
   completedGuideSteps: string[];
   completedRecentTodos: string[];
+  soldSellListIds: number[];
   notes: string;
 }
 
 const DEFAULT_STATE: PersistedState = {
   checklist: INITIAL_CHECKLIST,
   completedGuideSteps: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-7', 'step-8', 'step-9'],
-  completedRecentTodos: ['todo-friday-trials', 'todo-done-pouch-10', 'todo-done-t95-water', 'todo-done-lab-f11', 'todo-done-golem-t3'],
+  completedRecentTodos: ['todo-friday-trials', 'todo-done-pouch-10', 'todo-done-t95-water', 'todo-done-all-17-houses'],
+  soldSellListIds: DEFAULT_SOLD_IDS,
   notes: '',
 };
 
@@ -32,6 +35,9 @@ export function useDashboardState() {
         checklist: parsed.checklist ?? DEFAULT_STATE.checklist,
         completedGuideSteps: parsed.completedGuideSteps ?? [],
         completedRecentTodos: parsed.completedRecentTodos ?? [],
+        soldSellListIds: Array.isArray(parsed.soldSellListIds)
+          ? parsed.soldSellListIds
+          : DEFAULT_STATE.soldSellListIds,
         notes: parsed.notes ?? '',
       };
     } catch {
@@ -111,6 +117,25 @@ export function useDashboardState() {
     }));
   };
 
+  const toggleSoldSellItem = (id: number) => {
+    setState((prev) => {
+      const exists = prev.soldSellListIds.includes(id);
+      return {
+        ...prev,
+        soldSellListIds: exists
+          ? prev.soldSellListIds.filter((s) => s !== id)
+          : [...prev.soldSellListIds, id],
+      };
+    });
+  };
+
+  const resetSoldSellItems = () => {
+    setState((prev) => ({
+      ...prev,
+      soldSellListIds: DEFAULT_SOLD_IDS,
+    }));
+  };
+
   const setNotes = (notes: string) => {
     setState((prev) => ({ ...prev, notes }));
   };
@@ -125,6 +150,9 @@ export function useDashboardState() {
         checklist: parsed.checklist,
         completedGuideSteps: parsed.completedGuideSteps ?? [],
         completedRecentTodos: parsed.completedRecentTodos ?? [],
+        soldSellListIds: Array.isArray(parsed.soldSellListIds)
+          ? parsed.soldSellListIds
+          : DEFAULT_STATE.soldSellListIds,
         notes: parsed.notes ?? '',
       });
       return true;
@@ -141,6 +169,8 @@ export function useDashboardState() {
     toggleGuideStep,
     toggleRecentTodo,
     resetRecentTodos,
+    toggleSoldSellItem,
+    resetSoldSellItems,
     addChecklistItem,
     deleteChecklistItem,
     setNotes,

@@ -9,12 +9,15 @@ import {
   LayoutDashboard,
   ListTodo,
   RotateCcw,
+  ShoppingBag,
   Upload,
   X,
 } from 'lucide-react';
 import { ACCOUNT_PROFILE } from './data/accountData';
+import { SELL_LIST_ITEMS } from './data/sellList';
 import { useDashboardState } from './hooks/useDashboardState';
 import { TodoTab } from './components/TodoTab';
+import { SellListTab } from './components/SellListTab';
 import { GuideTab } from './components/GuideTab';
 import { EnhancingTab } from './components/EnhancingTab';
 import { AlchemyTab } from './components/AlchemyTab';
@@ -22,17 +25,7 @@ import { OverviewTab } from './components/OverviewTab';
 import { CashoutFixesTab } from './components/CashoutFixesTab';
 import { LabyrinthBucketTab } from './components/LabyrinthBucketTab';
 
-type TabId = 'todo' | 'guide' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'overview';
-
-const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }[] = [
-  { id: 'todo', label: '近期 TODO', icon: ListTodo, badge: '最新' },
-  { id: 'guide', label: '总路线', icon: Footprints, badge: '7/10' },
-  { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: 'F11→12' },
-  { id: 'enhancing', label: '强化路线', icon: Hammer, badge: '已+7' },
-  { id: 'alchemy', label: '炼金赚钱', icon: FlaskConical },
-  { id: 'cashout', label: '变现 & 公会', icon: Coins },
-  { id: 'overview', label: '完整清单', icon: LayoutDashboard },
-];
+type TabId = 'todo' | 'sell' | 'guide' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'overview';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('todo');
@@ -46,6 +39,8 @@ export default function App() {
     toggleGuideStep,
     toggleRecentTodo,
     resetRecentTodos,
+    toggleSoldSellItem,
+    resetSoldSellItems,
     addChecklistItem,
     deleteChecklistItem,
     setNotes,
@@ -53,6 +48,25 @@ export default function App() {
     importJson,
     resetAll,
   } = useDashboardState();
+
+  const soldIdSet = new Set(state.soldSellListIds);
+  const remainingSellCount = SELL_LIST_ITEMS.filter((item) => !soldIdSet.has(item.id)).length;
+
+  const tabs: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }[] = [
+    { id: 'todo', label: '近期 TODO', icon: ListTodo, badge: '最新' },
+    {
+      id: 'sell',
+      label: '清仓卖货',
+      icon: ShoppingBag,
+      badge: remainingSellCount > 0 ? `剩 ${remainingSellCount}` : '已清空',
+    },
+    { id: 'guide', label: '总路线', icon: Footprints, badge: '7/10' },
+    { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: 'F11→12' },
+    { id: 'enhancing', label: '强化路线', icon: Hammer, badge: '已+7' },
+    { id: 'alchemy', label: '炼金赚钱', icon: FlaskConical },
+    { id: 'cashout', label: '变现 & 公会', icon: Coins },
+    { id: 'overview', label: '完整清单', icon: LayoutDashboard },
+  ];
 
   const handleCopyExport = async () => {
     try {
@@ -108,7 +122,7 @@ export default function App() {
         {/* Navigation Tabs */}
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <nav className="flex gap-1 overflow-x-auto pb-px">
-            {TABS.map((tab) => {
+            {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
@@ -142,6 +156,13 @@ export default function App() {
             completedIds={state.completedRecentTodos}
             onToggle={toggleRecentTodo}
             onReset={resetRecentTodos}
+          />
+        )}
+        {activeTab === 'sell' && (
+          <SellListTab
+            soldIds={state.soldSellListIds}
+            onToggleSold={toggleSoldSellItem}
+            onResetSold={resetSoldSellItems}
           />
         )}
         {activeTab === 'guide' && (
