@@ -106,6 +106,39 @@ export const RECENT_TODO_SECTIONS: RecentTodoSection[] = [
       },
     ],
   },
+  {
+    id: 'after-ranged-105',
+    stepLabel: '第三步',
+    title: '远程也到 105 之后：切回主力「锤子」全力刷钱 + 追攻击',
+    subtitle: '魔法 105 + 远程 105 双副系毕业，全面转入主力锤子刷钱攒 1.5B 阶段',
+    accent: 'amber',
+    items: [
+      {
+        id: 'todo-hammer-farm-and-attack',
+        title: '切回主力「锤子」刷暮光 T3 / 清地下城钥匙本，定向追攻击 126 → 135+',
+        detail:
+          '组队刷暮光之地 T3 或合成包里钥匙碎片打 D3 秘法 / D4 海盗精炼本（打本换暴击咖啡，攒着的战斗/经验卷轴就是这时候开吃）；优先追攻击（当前 126 vs 近战 144），同时刷新一次迷宫远程阈值。',
+        tag: '主力回归',
+        costOrTime: '远程 105 后',
+      },
+      {
+        id: 'todo-belt-auras-trials',
+        title: '1~2 周内低价配齐腰带/符石 + 补光环至 50+ + 每周五报名公会试炼',
+        detail:
+          '等符石腰带与基础核心溢价跌稳后低价填满空槽；有闲钱把猛烈光环(38) / 狂暴光环(38)补到 50+；每周五早 8:00 准时报名 CowBeyo 6 项周试炼。',
+        tag: '中期补强',
+        costOrTime: '1~2 周内',
+      },
+      {
+        id: 'todo-refined-armor-12',
+        title: '攒够 1.5B+ 启动终局大件：先全身精炼防具 ★+10 → ★+12',
+        detail:
+          '先防具后武器（锤子/切枪通用，直接打穿迷宫 12 层+）；之后再看 ★+14 混沌连枷、+12 神圣合苍穹强化器与强化 105+ 冲 +8 阴森披风。',
+        tag: '终局目标',
+        costOrTime: '攒够 1.5B+',
+      },
+    ],
+  },
 ];
 
 export const SCROLL_CHEATSHEET: ScrollCheatItem[] = [
