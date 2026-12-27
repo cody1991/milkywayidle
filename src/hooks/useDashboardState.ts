@@ -8,9 +8,11 @@ import {
 import { DEFAULT_SOLD_IDS, SELL_LIST_DEFAULT_VERSION } from '../data/sellList';
 
 const STORAGE_KEY = 'mwi_optimizer_xavierma_v33';
+const CHECKLIST_VERSION = 2;
 
 export interface PersistedState {
   checklist: ChecklistItem[];
+  checklistVersion?: number;
   completedGuideSteps: string[];
   completedRecentTodos: string[];
   soldSellListIds: number[];
@@ -20,7 +22,8 @@ export interface PersistedState {
 
 const DEFAULT_STATE: PersistedState = {
   checklist: INITIAL_CHECKLIST,
-  completedGuideSteps: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-7', 'step-8', 'step-9'],
+  checklistVersion: CHECKLIST_VERSION,
+  completedGuideSteps: [],
   completedRecentTodos: [],
   soldSellListIds: DEFAULT_SOLD_IDS,
   sellListDefaultVersion: SELL_LIST_DEFAULT_VERSION,
@@ -40,8 +43,13 @@ export function useDashboardState() {
         parsed.sellListDefaultVersion === SELL_LIST_DEFAULT_VERSION
           ? existingSold
           : Array.from(new Set([...existingSold, ...DEFAULT_SOLD_IDS]));
+      const checklist =
+        parsed.checklistVersion === CHECKLIST_VERSION && Array.isArray(parsed.checklist)
+          ? parsed.checklist
+          : DEFAULT_STATE.checklist;
       return {
-        checklist: parsed.checklist ?? DEFAULT_STATE.checklist,
+        checklist,
+        checklistVersion: CHECKLIST_VERSION,
         completedGuideSteps: parsed.completedGuideSteps ?? [],
         completedRecentTodos: parsed.completedRecentTodos ?? [],
         soldSellListIds,

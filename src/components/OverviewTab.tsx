@@ -99,27 +99,27 @@ export function OverviewTab({
             <Coins className="h-4 w-4 text-amber-500" />
           </div>
           <div className="mt-1.5 text-2xl font-bold text-slate-900">{ACCOUNT_PROFILE.totalAssets}</div>
-          <div className="mt-1 text-xs text-amber-700">现金 392M · 市场待收 ~763M</div>
+          <div className="mt-1 text-xs text-amber-700">{ACCOUNT_PROFILE.gold}</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>战斗等级 / 装分</span>
+            <span>总等级 / 战斗等级</span>
             <Shield className="h-4 w-4 text-indigo-500" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900">{ACCOUNT_PROFILE.combatLevel}</div>
+          <div className="mt-1.5 text-2xl font-bold text-slate-900">{ACCOUNT_PROFILE.totalLevel}</div>
           <div className="mt-1 text-xs text-slate-500">
-            战斗 <span className="font-semibold text-indigo-600">{ACCOUNT_PROFILE.combatGearScore}</span> · 天文台 Lv.6 ✅
+            战斗 <span className="font-semibold text-indigo-600">{ACCOUNT_PROFILE.combatLevel}</span> · 全 17 房 Lv.5+
           </div>
         </div>
 
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs text-emerald-700 font-medium">
-            <span>新公会 & 神龛</span>
+            <span>公会 & 迷宫</span>
             <AlertCircle className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="mt-1.5 text-2xl font-bold text-emerald-950">CowBeyo #13</div>
-          <div className="mt-1 text-xs text-emerald-700">10/10 神龛点亮 · 89 建筑 · 迷宫全清 F10</div>
+          <div className="mt-1 text-xs text-emerald-700">10/10 神龛点亮 · 8/10 迷宫战房翻绿</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">

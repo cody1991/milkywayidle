@@ -1,42 +1,21 @@
 import { useState } from 'react';
-import { BookOpen, Compass, ShieldAlert, AlertCircle, Swords, CheckCircle2, ArrowRight } from 'lucide-react';
+import { BookOpen, Compass, ShieldAlert, AlertCircle, Swords, ArrowRight } from 'lucide-react';
 import { LABYRINTH_ROOMS, LOADOUTS } from '../data/accountData';
 
 const LABYRINTH_ROADMAP = [
   {
     step: 1,
-    status: 'done' as const,
-    title: '迷宫基础配置 & 全自动拉满（F9 稳通）',
-    target: '已完成 · 自动化 10/15 & 火把 4/15',
-    detail: '专家茶叶/咖啡/食物箱已配齐；直奔出口 = 6、最多重试 = 2、斗篷 = 卡住时；自动化已升 10/15，开局点 8 个 1 小时有效卷轴即可全自动跑完。',
+    status: 'next' as const,
+    title: '迷宫代币优先拉火把 6/15 → 7/15（700 币，当前仅差 44 币）',
+    target: '12-28 12:00 秒升 7/15',
+    detail: '20 个新阈值已全部对齐（8/10 战斗房翻正，采摘 +102 / 挤奶 +96）。下轮升完 7/15 后看火把余量决定停手转探照灯(5/10) + 战斗四件套(12/12)，还是再补一级到 8/15；完全自动化 11/15 → 12/15 等能稳进 12 层再补。',
   },
   {
     step: 2,
-    status: 'done' as const,
-    title: '买 1 把 +10 石英枪专打「暗影弓手」（58M 一步到位）',
-    target: '已完成 · 暗影弓手 -33 → +73！',
-    detail: '已花 58M 买入 +10 石英枪，借用原魔法槽建成「枪」预设（配 Lv.40 破甲之刺），暗影弓手阈值从 -33 暴涨到 +73，可打战斗房 3 → 4！',
-  },
-  {
-    step: 3,
-    status: 'done' as const,
-    title: '拿下 +7 阴森披风 + 加入神龛 #13 强会「CowBeyo」点亮 10/10 神龛',
-    target: '已完成 ✅ · F10 全自动 6/6 宝箱',
-    detail: '天文台 Lv.6 已满、0 保护三连直通 +7 阴森披风已穿身上（+6 上锁备用）；已无缝加入神龛 #13 强会 CowBeyo（建筑 89 / 全套 10/10 神龛点亮，力量/节奏战斗 Lv.2）；周五早 8:00 记得报名 6 项周试炼。',
-  },
-  {
-    step: 4,
-    status: 'done' as const,
-    title: 'T95 远程全套毕业 + 射箭场 Lv.5（迷宫战斗房 4 → 7 全部翻绿！）',
-    target: '已完成 ✅ · 海妖 +33 / 树精 +31 / 火蜥蜴 +19',
-    detail: '✅ 已买齐咒怨之弓 +8 + 克拉肯衣/裤 +7 + 杂技师兜帽 +7 + 神射护腕 +7 + 半人马靴 +12，火焰箭 Lv.48 / 稳定射击 Lv.46，射箭场 Lv.5！自动化升至 11/15，准备全自动冲进 F12！',
-  },
-  {
-    step: 5,
-    status: 'next' as const,
-    title: '远程挂机冲 105+ + 拉满火把 4→8/15 + 后期补魔法 94→105 & ★+12 防具',
-    target: '补齐最后 3 怪 · 冲击 F12+',
-    detail: '把 Lv.3 的生活房拉到 Lv.5；魔法补到 105（自然叉 + 火叉 + 警戒遗物，独眼巨人改火法）；精炼升级牢记「先全身 ★+12 防具，再冲 ★+14 武器」。',
+    status: 'todo' as const,
+    title: '远程挂机冲 105 + 后期精炼防具 ★+12，彻底打穿 F12+',
+    target: '冲击 F12+',
+    detail: '魔法已 105、全 17 间房已 Lv.5+；远程冲完 105 后靠迷宫 + 挂机攒 1.5B+ 流动资金，按「先全身 ★+12 防具，再冲 ★+14 武器」顺序跃迁。',
   },
 ];
 
@@ -55,10 +34,10 @@ export function LabyrinthBucketTab() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Compass className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900">迷宫冲层傻瓜路线（从 F9 稳通 → F11–F12+，按 1-2-3-4-5 照做）</h2>
+            <h2 className="text-base font-bold text-slate-900">迷宫冲层路线（下一步目标）</h2>
           </div>
           <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
-            最新突破：7/10 战斗房全绿 + 自动化 11/15 → 正式冲击 F11–F12！
+            8/10 战斗房翻绿 · 全 17 房 Lv.5+ · 火把 6/15 (656 币)
           </span>
         </div>
 
@@ -67,9 +46,7 @@ export function LabyrinthBucketTab() {
             <div
               key={item.step}
               className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
-                item.status === 'done'
-                  ? 'border-emerald-200 bg-emerald-50/40'
-                  : item.status === 'next'
+                item.status === 'next'
                   ? 'border-indigo-300 bg-indigo-50/40 ring-1 ring-indigo-100'
                   : 'border-slate-200 bg-slate-50/60'
               }`}
@@ -78,9 +55,7 @@ export function LabyrinthBucketTab() {
                 <div className="flex items-center gap-2">
                   <span
                     className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
-                      item.status === 'done'
-                        ? 'bg-emerald-600 text-white'
-                        : item.status === 'next'
+                      item.status === 'next'
                         ? 'bg-indigo-600 text-white'
                         : 'bg-slate-800 text-white'
                     }`}
@@ -88,11 +63,6 @@ export function LabyrinthBucketTab() {
                     {item.step}
                   </span>
                   <span className="text-sm font-bold text-slate-900">{item.title}</span>
-                  {item.status === 'done' && (
-                    <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-3 w-3" /> 已完成
-                    </span>
-                  )}
                   {item.status === 'next' && (
                     <span className="inline-flex items-center gap-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
                       <ArrowRight className="h-3 w-3" /> 下一步

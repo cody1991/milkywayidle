@@ -4,7 +4,6 @@ import {
   Compass,
   Download,
   FlaskConical,
-  Footprints,
   Hammer,
   LayoutDashboard,
   ListTodo,
@@ -18,14 +17,13 @@ import { SELL_LIST_ITEMS } from './data/sellList';
 import { useDashboardState } from './hooks/useDashboardState';
 import { TodoTab } from './components/TodoTab';
 import { SellListTab } from './components/SellListTab';
-import { GuideTab } from './components/GuideTab';
 import { EnhancingTab } from './components/EnhancingTab';
 import { AlchemyTab } from './components/AlchemyTab';
 import { OverviewTab } from './components/OverviewTab';
 import { CashoutFixesTab } from './components/CashoutFixesTab';
 import { LabyrinthBucketTab } from './components/LabyrinthBucketTab';
 
-type TabId = 'todo' | 'sell' | 'guide' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'overview';
+type TabId = 'todo' | 'sell' | 'labyrinth' | 'enhancing' | 'alchemy' | 'cashout' | 'overview';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('todo');
@@ -36,7 +34,6 @@ export default function App() {
   const {
     state,
     toggleChecklist,
-    toggleGuideStep,
     toggleRecentTodo,
     resetRecentTodos,
     toggleSoldSellItem,
@@ -60,12 +57,11 @@ export default function App() {
       icon: ShoppingBag,
       badge: remainingSellCount > 0 ? `剩 ${remainingSellCount}` : '已清空',
     },
-    { id: 'guide', label: '总路线', icon: Footprints, badge: '7/10' },
-    { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: 'F11→12' },
-    { id: 'enhancing', label: '强化路线', icon: Hammer, badge: '已+7' },
+    { id: 'labyrinth', label: '迷宫冲层', icon: Compass, badge: '8/10 绿' },
+    { id: 'enhancing', label: '强化路线', icon: Hammer },
     { id: 'alchemy', label: '炼金赚钱', icon: FlaskConical },
     { id: 'cashout', label: '变现 & 公会', icon: Coins },
-    { id: 'overview', label: '完整清单', icon: LayoutDashboard },
+    { id: 'overview', label: '中后期清单', icon: LayoutDashboard },
   ];
 
   const handleCopyExport = async () => {
@@ -163,12 +159,6 @@ export default function App() {
             soldIds={state.soldSellListIds}
             onToggleSold={toggleSoldSellItem}
             onResetSold={resetSoldSellItems}
-          />
-        )}
-        {activeTab === 'guide' && (
-          <GuideTab
-            completedSteps={state.completedGuideSteps}
-            onToggleStep={toggleGuideStep}
           />
         )}
         {activeTab === 'labyrinth' && <LabyrinthBucketTab />}

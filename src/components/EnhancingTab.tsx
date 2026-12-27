@@ -1,43 +1,29 @@
-import { Hammer, ShieldAlert, Sliders, ListChecks, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Hammer, ShieldAlert, Sliders, ListChecks, ArrowRight } from 'lucide-react';
 
 const ENHANCING_ROADMAP = [
   {
     step: 1,
-    status: 'done' as const,
-    title: '建好独立「强化」预设 + 天文台升满 Lv.6 + 换蓝强化护符 +3',
-    target: '已完成',
-    detail: '天文台已升至黄金停手点 Lv.6（别升 Lv.7）；强化预设已配齐神圣强化器 +10、附魔手套 +10、高级强化护符 +3、究极强化茶 + 福气茶 + 经验茶。',
+    status: 'next' as const,
+    title: '三造联动敲正期望装备 & 稳步拉高强化等级至 105+',
+    target: '正期望盈利 + 冲级',
+    detail: '喝工匠茶自产 T85/T95 热门底材，用 Enhancelator 挑正期望成品敲 +5/+7/+10 挂右一卖，吃「制作 + 强化」双份利润；严守单项目 ≤ 1/5 现金。',
   },
   {
     step: 2,
-    status: 'done' as const,
-    title: '已用双件蛙跳 0 保护三连直通「+7 阴森披风」（留 +6 & 6 件 +0）',
-    target: '已完成 +7 毕业 ✅',
-    detail: '采用「双件轮流蛙跳法」：0 保护消耗一路连出 +5 → +6 → +7！三套近战已穿上 +7，包里还完好锁着 +6 副件与 6 件 +0 保护（+8 期望 25 保护/524M，留待强化 105+ 再冲）。',
-  },
-  {
-    step: 3,
-    status: 'next' as const,
-    title: '评估暴饮之囊 (+5 → +8/+9) & 三造联动敲正期望装备',
-    target: '全局放大茶/咖啡',
-    detail: '喝工匠茶自产 T85/T95 热门底材，用 Enhancelator 挑正期望成品敲 +5/+7/+10 挂右一卖，吃「制作 + 强化」双份利润。',
-  },
-  {
-    step: 4,
     status: 'todo' as const,
-    title: '三造联动赚双份利润 & +12 神圣强化器合苍穹强化器',
-    target: '进入高阶强化盈利区',
-    detail: '喝工匠茶自产 T85/T95 热门底材敲 +5/+7/+10 挂右一卖；工具升级别裸敲苍穹，先把 +10 神圣强化器敲到 +12，再以 70% 保留合 +8/+9 苍穹强化器（单项目严守 ≤ 1/5 现金）。',
+    title: '+12 神圣强化器合苍穹强化器 & 后期强化 105+ 再冲 +8 阴森披风',
+    target: '高阶强化阶段',
+    detail: '工具升级别裸敲苍穹，先把 +10 神圣强化器敲到 +12，再以 70% 保留合 +8/+9 苍穹强化器；阴森披风留着 +6 副件与 6 件 +0，等强化 105+ 且白板 ≥ 15 件再冲 +8/+10。',
   },
 ];
 
 const ENHANCELATOR_PARAMS = [
-  { label: '强化等级 (Enhancing)', value: '96+（吃究极强化茶 +8）' },
-  { label: '房屋天文台 (Observatory)', value: '✅ Lv.6（已达黄金停手点）' },
+  { label: '强化等级 (Enhancing)', value: '96+（吃究极强化茶 +9）' },
+  { label: '房屋天文台 (Observatory)', value: 'Lv.6（已达黄金停手点）' },
   { label: '强化器 (Tool)', value: '神圣强化器 +10' },
   { label: '手套 (Gloves)', value: '附魔手套 +10（只加速度，不加成功率）' },
-  { label: '护符 (Charm)', value: '✅ 高级强化护符 +3' },
-  { label: '袋子 (Pouch)', value: '暴饮之囊 +5' },
+  { label: '护符 (Charm)', value: '高级强化护符 +3' },
+  { label: '袋子 (Pouch)', value: '暴饮之囊 +10' },
   { label: '饮品 (Teas)', value: '大件用究极强化茶 / 平时超级强化茶 + 福气茶 + 经验茶' },
   { label: '饰品 (Jewelry)', value: '贤者三件套 +7' },
 ];
@@ -50,10 +36,10 @@ export function EnhancingTab() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Hammer className="h-5 w-5 text-amber-600" />
-            <h2 className="text-base font-bold text-slate-900">强化傻瓜升级路线（SystemGP 法则 · 按 1-2-3-4 照做）</h2>
+            <h2 className="text-base font-bold text-slate-900">强化路线（SystemGP 法则 · 后续规划）</h2>
           </div>
           <span className="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-            强化 Lv.96+8 · 天文台 Lv.6 ✅ · +7 阴森披风毕业（+6 上锁备用）
+            强化 Lv.96+9 · 天文台 Lv.6 · 暴饮 +10 · 阴森披风 +7
           </span>
         </div>
 
@@ -62,9 +48,7 @@ export function EnhancingTab() {
             <div
               key={item.step}
               className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
-                item.status === 'done'
-                  ? 'border-emerald-200 bg-emerald-50/40'
-                  : item.status === 'next'
+                item.status === 'next'
                   ? 'border-indigo-300 bg-indigo-50/40 ring-1 ring-indigo-100'
                   : 'border-slate-200 bg-slate-50/60'
               }`}
@@ -73,9 +57,7 @@ export function EnhancingTab() {
                 <div className="flex items-center gap-2">
                   <span
                     className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
-                      item.status === 'done'
-                        ? 'bg-emerald-600 text-white'
-                        : item.status === 'next'
+                      item.status === 'next'
                         ? 'bg-indigo-600 text-white'
                         : 'bg-slate-800 text-white'
                     }`}
@@ -83,11 +65,6 @@ export function EnhancingTab() {
                     {item.step}
                   </span>
                   <span className="text-sm font-bold text-slate-900">{item.title}</span>
-                  {item.status === 'done' && (
-                    <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-3 w-3" /> 已完成
-                    </span>
-                  )}
                   {item.status === 'next' && (
                     <span className="inline-flex items-center gap-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
                       <ArrowRight className="h-3 w-3" /> 下一步

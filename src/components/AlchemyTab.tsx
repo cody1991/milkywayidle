@@ -3,39 +3,30 @@ import { FlaskConical, CheckCircle2, TrendingUp, AlertTriangle, ArrowRight } fro
 const ALCHEMY_ROADMAP = [
   {
     step: 1,
-    status: 'done' as const,
-    title: '配好「煉金」预设（催化茶 4,840 + 超级炼金茶 + 效率茶）',
-    target: '已完成',
-    detail: '已换上 4,840 瓶催化茶 + 高级炼金护符 +3 + 神圣蒸馏器 +8 + 实验室 Lv.5，炼金等级只加效率不加成功率，Lv.97 现在就能直接稳赚。',
-  },
-  {
-    step: 2,
     status: 'next' as const,
     title: '打开 MWITools 炼金利润榜，筛选「高成交 + 3M–5M+/h」点金货',
     target: '最稳零砸盘风险',
-    detail: '跳过一天只成交几个的冷门虚高货，挑日成交量大、每小时净赚 3M–5M+ 的装备/箱子做点金打底，顺手把包里贴近点金价的 +0 白板装备点金清仓。',
+    detail: '跳过一天只成交几个的冷门虚高货，挑日成交量大、每小时净赚 3M–5M+ 的装备/箱子做点金打底，顺手把贴近点金价的闲置白板装备点金清仓。',
   },
   {
-    step: 3,
+    step: 2,
     status: 'todo' as const,
     title: '用 30 格挂左一买单（吃 1-tick 价差）批量跑点金冲 Lv.105+',
     target: '绝不扫右一原料',
     detail: '选 5–10 个高利润品种，用左一价（或左一 +1 tick）分批挂买单收原料；收满批量点金直接变现金，稳定现金流同时拉高炼金等级。',
   },
   {
-    step: 4,
+    step: 3,
     status: 'todo' as const,
     title: '小仓位切入「多步转化链」与「分解强化精华」复利',
     target: '省 2% 税 + 联动强化',
-    detail: '用包里现成的太阳石/月亮石/星光碎片与宝石做「宝石转化 → 合成太阳石 → 转化太阳石」省中间税；或收低价废强装分解强化精华供给自己敲披风。',
+    detail: '用「宝石转化 → 合成太阳石 → 转化太阳石」省 2% 中间税；或收低价废强装分解强化精华供给自己敲大件。',
   },
 ];
 
 const READY_ALCHEMY_MATS = [
-  { name: '200+ 件 +0 白板装备', qty: '暗影皮衣31 / 重盾10 / 法杖等', use: '先查市价，贴近点金价直接点金清仓冲经验' },
-  { name: '三色高阶碎片', qty: '太阳石 2,040 / 月亮石 2,891 / 星光 724', use: '多步转化链核心原料（配合 63 个转化催化剂）' },
-  { name: '宝石库存', qty: '珍珠167 / 紫水晶116 / 翡翠111 / 琥珀60 / 石榴石51', use: '做「宝石转化 → 合成太阳石 → 转化太阳石」省 2% 税链' },
-  { name: '炼金耗材与茶', qty: '催化茶 4,840 / 超级炼金茶 671 / 点金催化剂 243', use: '完全够直接开工，不用额外花钱买茶' },
+  { name: '炼金耗材与茶', qty: '催化茶 4,840 / 超级炼金茶 671 / 点金催化剂 243 / 转化催化剂 63', use: '完全够直接开工，不用额外花钱买茶和催化剂' },
+  { name: '预设状态', qty: '炼金 Lv.97+6 / 实验室 Lv.5 / 高级炼金护符 +3', use: '炼金等级只加效率不加成功率，现在就能直接稳赚' },
 ];
 
 export function AlchemyTab() {
@@ -46,7 +37,7 @@ export function AlchemyTab() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <FlaskConical className="h-5 w-5 text-purple-600" />
-            <h2 className="text-base font-bold text-slate-900">炼金赚钱傻瓜路线（InabaMeguru 法则 · 按 1-2-3-4 照做）</h2>
+            <h2 className="text-base font-bold text-slate-900">炼金赚钱路线（InabaMeguru 法则 · 后续规划）</h2>
           </div>
           <span className="rounded-md bg-purple-50 border border-purple-200 px-2.5 py-0.5 text-xs font-semibold text-purple-800">
             炼金 Lv.97+6 · 实验室 Lv.5 · 4,840 催化茶已就位
@@ -58,9 +49,7 @@ export function AlchemyTab() {
             <div
               key={item.step}
               className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
-                item.status === 'done'
-                  ? 'border-emerald-200 bg-emerald-50/40'
-                  : item.status === 'next'
+                item.status === 'next'
                   ? 'border-indigo-300 bg-indigo-50/40 ring-1 ring-indigo-100'
                   : 'border-slate-200 bg-slate-50/60'
               }`}
@@ -69,9 +58,7 @@ export function AlchemyTab() {
                 <div className="flex items-center gap-2">
                   <span
                     className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
-                      item.status === 'done'
-                        ? 'bg-emerald-600 text-white'
-                        : item.status === 'next'
+                      item.status === 'next'
                         ? 'bg-indigo-600 text-white'
                         : 'bg-slate-800 text-white'
                     }`}
@@ -79,11 +66,6 @@ export function AlchemyTab() {
                     {item.step}
                   </span>
                   <span className="text-sm font-bold text-slate-900">{item.title}</span>
-                  {item.status === 'done' && (
-                    <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-3 w-3" /> 已完成
-                    </span>
-                  )}
                   {item.status === 'next' && (
                     <span className="inline-flex items-center gap-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
                       <ArrowRight className="h-3 w-3" /> 下一步

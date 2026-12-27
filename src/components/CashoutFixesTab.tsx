@@ -10,27 +10,15 @@ import {
 const CASHOUT_ROADMAP = [
   {
     step: 1,
-    status: 'done' as const,
-    title: '修完 4 个账号配置 Bug + 撤压价死单 + 挂出 ~1.55B 卖单',
-    detail: '锤子/锤子-吸血/远程/魔法/煉金/强化预设全部修完；4 笔压价死单已重挂；海盗/阴森/秘法商店 ~1.39B 与淘汰 +7 工具/+9 强化器已全部挂卖。',
+    status: 'next' as const,
+    title: '在「清仓卖货」标签页按顺序清空剩余 32 项（61 ~ 92）',
+    detail: '1 ~ 60 已全部挂出，当前 30/30 格卖单共 202.9M 回血中；空出格子就切到顶部「清仓卖货」往下补挂并标记已卖。',
   },
   {
     step: 2,
-    status: 'done' as const,
-    title: '无缝换入全服神龛榜 #13 强会「CowBeyo」并点亮全 10 个神龛',
-    detail: '已进 CowBeyo（Lv.130 / 建筑 89 / 神龛 30 含稀有 5）；10/10 个人神龛全部点亮，力量(战斗)与节奏(战斗)已升至性价比停手线 Lv.2！',
-  },
-  {
-    step: 3,
-    status: 'next' as const,
-    title: '按需清仓剩余咖啡 / 低级食物 / 白板装（回血 ~270M+）',
-    detail: '手里已有 ~395M 现金 + 750M 待收；有空顺手卖掉 15,069 基础近战咖啡 (~31M)、低级食物 (~26M) 与 200+ 白板装（高于点金价挂卖，贴近点金价留着炼金点金）。',
-  },
-  {
-    step: 4,
     status: 'todo' as const,
     title: '每周五早 8 点准时报名 CowBeyo 公会试炼 & 后期再补 Lv.3+ 神龛',
-    detail: '神龛 Lv.3+ 信用点成本陡增，现阶段优先把资金投入 +6 阴森披风与 T95 远程水桶装，等中后期资产翻倍后再慢慢补力量/节奏 Lv.3–6。',
+    detail: '神龛 Lv.3+ 信用点成本陡增，现阶段优先攒钱冲 1.5B 做精炼防具 ★+12，等中后期资产翻倍后再慢慢补力量/节奏 Lv.3–6。',
   },
 ];
 
@@ -45,7 +33,7 @@ export function CashoutFixesTab() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Store className="h-5 w-5 text-emerald-600" />
-            <h2 className="text-base font-bold text-slate-900">变现 & 公会神龛傻瓜路线（按 1-2-3-4 照做）</h2>
+            <h2 className="text-base font-bold text-slate-900">变现 & 公会神龛（后续事项）</h2>
           </div>
           <span className="text-xs font-medium text-emerald-800">CowBeyo #13 · 全 10 神龛点亮 · 力量/节奏战斗 Lv.2</span>
         </div>
@@ -54,9 +42,7 @@ export function CashoutFixesTab() {
             <div
               key={item.step}
               className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
-                item.status === 'done'
-                  ? 'border-emerald-200 bg-emerald-50/40'
-                  : item.status === 'next'
+                item.status === 'next'
                   ? 'border-indigo-300 bg-indigo-50/40 ring-1 ring-indigo-100'
                   : 'border-slate-200 bg-slate-50/60'
               }`}
@@ -64,9 +50,7 @@ export function CashoutFixesTab() {
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
-                    item.status === 'done'
-                      ? 'bg-emerald-600 text-white'
-                      : item.status === 'next'
+                    item.status === 'next'
                       ? 'bg-indigo-600 text-white'
                       : 'bg-slate-800 text-white'
                   }`}
@@ -74,11 +58,6 @@ export function CashoutFixesTab() {
                   {item.step}
                 </span>
                 <span className="text-sm font-bold text-slate-900">{item.title}</span>
-                {item.status === 'done' && (
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                    <CheckCircle2 className="h-3 w-3" /> 已完成
-                  </span>
-                )}
                 {item.status === 'next' && (
                   <span className="inline-flex items-center gap-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
                     <ArrowRight className="h-3 w-3" /> 下一步
