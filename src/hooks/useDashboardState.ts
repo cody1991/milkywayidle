@@ -21,7 +21,7 @@ export interface PersistedState {
 const DEFAULT_STATE: PersistedState = {
   checklist: INITIAL_CHECKLIST,
   completedGuideSteps: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-7', 'step-8', 'step-9'],
-  completedRecentTodos: ['todo-friday-trials', 'todo-done-pouch-10', 'todo-done-t95-water', 'todo-done-all-17-houses'],
+  completedRecentTodos: [],
   soldSellListIds: DEFAULT_SOLD_IDS,
   sellListDefaultVersion: SELL_LIST_DEFAULT_VERSION,
   notes: '',
