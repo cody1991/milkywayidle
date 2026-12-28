@@ -12,11 +12,15 @@ import {
   RECENT_TODO_SECTIONS,
   SCROLL_CHEATSHEET,
 } from '../data/recentTodo';
+import { LabyrinthTokenTodoCard } from './LabyrinthTokenTodoCard';
 
 interface TodoTabProps {
   completedIds: string[];
   onToggle: (id: string) => void;
   onReset: () => void;
+  completedLabyrinthTokens: string[];
+  onToggleLabyrinthToken: (id: string) => void;
+  onResetLabyrinthTokens: () => void;
 }
 
 const ACCENT_STYLES = {
@@ -37,7 +41,14 @@ const ACCENT_STYLES = {
   },
 };
 
-export function TodoTab({ completedIds, onToggle, onReset }: TodoTabProps) {
+export function TodoTab({
+  completedIds,
+  onToggle,
+  onReset,
+  completedLabyrinthTokens,
+  onToggleLabyrinthToken,
+  onResetLabyrinthTokens,
+}: TodoTabProps) {
   const allItems = RECENT_TODO_SECTIONS.flatMap((s) => s.items);
   const doneCount = allItems.filter((item) => completedIds.includes(item.id)).length;
   const totalCount = allItems.length;
@@ -193,6 +204,13 @@ export function TodoTab({ completedIds, onToggle, onReset }: TodoTabProps) {
           );
         })}
       </div>
+
+      {/* Interactive Labyrinth Token Queue */}
+      <LabyrinthTokenTodoCard
+        completedIds={completedLabyrinthTokens}
+        onToggle={onToggleLabyrinthToken}
+        onReset={onResetLabyrinthTokens}
+      />
 
       {/* Scroll Cheatsheet */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">

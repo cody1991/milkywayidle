@@ -27,15 +27,15 @@ export interface ScrollCheatItem {
 }
 
 export const RECENT_TODO_META = {
-  updatedAt: '2026-12-28 10:10',
-  phaseTitle: '远程 100 → 105 冲刺中 · 今日中午迷宫升火把 7/15 · 第二批清仓清单 122 项已出炉',
+  updatedAt: '2026-12-28 17:50',
+  phaseTitle: '熊熊 T3 冲远程 101 → 105 · 迷宫 F11 满箱 (769 币) · 火把停 7/15 直补战斗科技',
   summary:
-    '远程已升至 Lv.100 (90%)、物理光环已拉升（现钞 47M + 9/30 挂单 107M）、原 92 项清仓清单已清空并生成第二批 122 项新清单。现在眼球 T3 稳挂冲 105，等今日 12:00 迷宫新票。',
+    '熊熊星球 T3 3 人队稳挂中（远程 101 级 59.84%，156.6K/h · 42.7M/天）。迷宫停在 F11（宝藏 6/6 已满、剩余 81 火把 / 0 斗篷、769 币），火把已溢出停在 7/15，接下来直接按「迷宫代币兑换队列」顺序拉满战斗四件套 12/12。',
   stats: [
-    { label: '当前挂机状态', value: '眼球星球 T3', sub: '远程 100 (90%) 冲 105 · 3 人队' },
-    { label: '冲级进度', value: '远程 100 → 105', sub: '魔法已 105 ✅ · 总等级 1,927' },
-    { label: '迷宫与代币', value: '火把 6/15 · 656 币', sub: '仅差 44 币升 7/15 · 今日 12:00 新票' },
-    { label: '房屋与资金', value: '现钞 47M', sub: '17/17 房 Lv.5+ ✅ · 9/30 卖单 107M' },
+    { label: '当前挂机状态', value: '熊熊星球 T3', sub: '3 人队 156.6K/h · 42.7M/天' },
+    { label: '冲级进度', value: '远程 101 → 105', sub: '当前 59.84% · 魔法已 105 ✅' },
+    { label: '迷宫与代币', value: '769 币 · F11 满箱', sub: '火把停 7/15 ✅ · 剩余 81 火把' },
+    { label: '房屋与资金', value: '现钞 76M (+5.76M)', sub: '净资产 17.64B · 5/30 挂单' },
   ],
 };
 
@@ -49,52 +49,52 @@ export const RECENT_TODO_SECTIONS: RecentTodoSection[] = [
     items: [
       {
         id: 'todo-ranged-105',
-        title: '魔像洞穴 T3 挂满「远程」99 → 105 级（可叠开伤害/攻速卷轴提速）',
+        title: '熊熊星球 T3 稳挂「远程」101 (59.84%) → 105 级（可叠开伤害/攻速卷轴提速）',
         detail:
-          '当前 3 人队 202.6K/h（5 号位已切箭雨 Lv.41，预设保持稳定射击不覆盖）。经验卷轴(42张)继续留给后期主力锤子，但包里伤害(119)/攻速(135)/暴击(58)卷轴很富裕，可直接叠开提速；现钞 145M 也可顺手把凶猛光环(38)拉到 50+。',
+          '当前 3 人队（13bxys + xavierma + wsp123）156.6K/h、42.7M/天，0 阵亡无断药，排队丛林 T1 兜底。经验卷轴继续留给后期主力锤子，伤害/攻速/暴击卷轴富裕可直接叠开提速。',
         tag: '持续主线',
-        costOrTime: '约 1.5~2 天',
+        costOrTime: '约 1.5 天',
       },
       {
         id: 'todo-sell-remaining-32',
-        title: '按新版「清仓卖货」清单挂出第二批（122 项），盯住「神圣强化器 +9 (63.75M)」',
+        title: '市场领 5.76M + 25 个空槽挂第二批清仓，盯「神圣强化器 +9 (63.75M)」',
         detail:
-          '原 92 项已全部清空 ✅，已按实时背包重出第二批 122 项清单（现钞 47M + 9/30 挂单 107M，21 个空槽可用）。优先挂迷宫专家食物/茶/咖啡箱、多余战斗/生活精华与高量材料；同时检查「神圣强化器 +9」盘口是否被压价。',
-        tag: '第二批清仓',
-        costOrTime: '9/30 挂单中',
+          '稀有发现耳环已成交待领 5.76M；当前 5/30 挂单（25 个空槽），神圣强化器 +9 仍在 63.75M 未被压价。趁高价把迷宫新掉落（精炼碎片 12、迷宫精华 8,240、专家食物/茶/咖啡箱 56/25/25）及第二批 122 项顺手挂出。',
+        tag: '领钱 + 清仓',
+        costOrTime: '5/30 挂单中',
       },
       {
         id: 'todo-purple-gift-50',
-        title: '小紫牛礼物新一轮 14/50（不急，随手推进）',
+        title: '小紫牛礼物新一轮 37/50（当前 0/20 任务，2h 14m 后刷新）',
         detail:
-          '上一轮已跨过 50/50 进度 ✅；当前任务栏 3/20（击败臭鼬 0/63、冲泡效率茶 169/542、制作紫心木板 0/461），后续顺手清即可。',
+          '已推进至 37/50（任务代币 27）；当前无待做任务，等刷新后顺手清即可，炼金 97 级已 99.62% 即将升级。',
         tag: '顺手白嫖',
-        costOrTime: '新一轮 14/50',
+        costOrTime: '新一轮 37/50',
       },
     ],
   },
   {
     id: 'next-lab',
     stepLabel: '第二步',
-    title: '今日迷宫（周一 12-28 12:00 新票到账）→ 秒升火把 7/15',
-    subtitle: '20 个新阈值已对齐（远程三怪已涨至 +35/+36/+20），中午直接开跑！',
+    title: '迷宫 F11 结算 & 代币规划（火把停 7/15 ✅）→ 按下方队列直补战斗/专业 12/12',
+    subtitle: '实测火把 7/15 打完 F11 还剩 81 个，瓶颈已转为斗篷（满级 8/8）与战斗属性',
     accent: 'emerald',
     items: [
       {
         id: 'todo-lab-torch-7',
-        title: '进图满 700 币立刻升「+20 火把容量」(6/15 → 7/15)',
+        title: '结束 F11 迷宫（6/6 宝藏已满），火把停在 7/15，按下方「迷宫代币兑换队列」顺序点科技',
         detail:
-          '当前 656 币仅差 44 币，进图秒升 7/15（240 上限）。后续先拉火把到 7/15~8/15，**跳过探照灯**（纯全自动不消耗，想用库存 95 个可在迷宫助手点 + 启用），直接补战斗四件套 & 专业四件套至 12/12。',
+          'F11 剩余 81 火把 / 0 斗篷且多房间 0% 胜率，可直接结束结算。今天 769 币先点队列 #1「攻击速度 10 → 11」(440 币，剩 329 币)，勾选后队列会自动高亮下一个该点的项目。',
         tag: '迷宫升级',
-        costOrTime: '12-28 12:00',
+        costOrTime: '今天 769 币',
       },
       {
         id: 'todo-lab-auto-hold',
-        title: '「完全自动化 11/15 → 12/15」先暂缓，等能稳进 12 层再补',
+        title: '「完全自动化 11/15 → 12/15」先暂缓，等能稳进 12 层再插队点（360 币）',
         detail:
-          '目前 11/15 已覆盖 11 层，暂不花 360 币，优先拉火把 7/15~8/15 与战斗/专业科技 12/12。',
+          '目前 11/15 已覆盖 11 层，队列里已单独列为「条件插队」，稳进 F12 时随时花 360 币补上。',
         tag: '代币规划',
-        costOrTime: '360 代币（后置）',
+        costOrTime: '360 代币（插队）',
       },
       {
         id: 'todo-sell-runes',
@@ -185,4 +185,191 @@ export const DEFERRED_ITEMS: DeferredItem[] = [
     title: '阴森披风 +8/★（后期再冲）',
     note: '阴森披风继续用锁定 +7，包里保留 6 件 +0 底材，等强化 105+ 且白板 ≥ 15 件再冲 +8/+10 并精炼 ★。',
   },
+];
+
+export interface LabyrinthTokenStep {
+  id: string;
+  order: number;
+  phase: 'combat' | 'skilling' | 'conditional';
+  name: string;
+  fromTo: string;
+  cost: number;
+  note: string;
+}
+
+export const LABYRINTH_TOKEN_QUEUE: LabyrinthTokenStep[] = [
+  // 第一阶段：战斗四件套 12/12（专治 F11 卡关）
+  {
+    id: 'lab-tok-as-11',
+    order: 1,
+    phase: 'combat',
+    name: '攻击速度',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '物理/远程 7 个战斗房全吃，今天 769 币优先点它（剩 329 币）',
+  },
+  {
+    id: 'lab-tok-dmg-11',
+    order: 2,
+    phase: 'combat',
+    name: '战斗伤害',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '全战斗通用乘法增伤',
+  },
+  {
+    id: 'lab-tok-crit-11',
+    order: 3,
+    phase: 'combat',
+    name: '暴击率',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '全战斗通用',
+  },
+  {
+    id: 'lab-tok-cast-10',
+    order: 4,
+    phase: 'combat',
+    name: '施法速度',
+    fromTo: '9 → 10',
+    cost: 400,
+    note: '拉水法（巨蝎/独眼）与技能循环',
+  },
+  {
+    id: 'lab-tok-as-12',
+    order: 5,
+    phase: 'combat',
+    name: '攻击速度',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '攻速封顶 12/12',
+  },
+  {
+    id: 'lab-tok-dmg-12',
+    order: 6,
+    phase: 'combat',
+    name: '战斗伤害',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '战斗伤害封顶 12/12',
+  },
+  {
+    id: 'lab-tok-crit-12',
+    order: 7,
+    phase: 'combat',
+    name: '暴击率',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '暴击率封顶 12/12',
+  },
+  {
+    id: 'lab-tok-cast-11',
+    order: 8,
+    phase: 'combat',
+    name: '施法速度',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '补齐施法速度',
+  },
+  {
+    id: 'lab-tok-cast-12',
+    order: 9,
+    phase: 'combat',
+    name: '施法速度',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '战斗四件套全部毕业 12/12',
+  },
+
+  // 第二阶段：专业四件套 12/12（为 F12/F13 铺路）
+  {
+    id: 'lab-tok-succ-11',
+    order: 10,
+    phase: 'skilling',
+    name: '专业成功率',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '优先护住最薄弱的强化房（+65）',
+  },
+  {
+    id: 'lab-tok-spd-11',
+    order: 11,
+    phase: 'skilling',
+    name: '专业速度',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '为 F12/F13 高难生活房提速',
+  },
+  {
+    id: 'lab-tok-dbl-11',
+    order: 12,
+    phase: 'skilling',
+    name: '专业双倍进度',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '提升生活房冲刺效率',
+  },
+  {
+    id: 'lab-tok-eff-11',
+    order: 13,
+    phase: 'skilling',
+    name: '专业效率',
+    fromTo: '10 → 11',
+    cost: 440,
+    note: '补齐生活四件套 11/12',
+  },
+  {
+    id: 'lab-tok-succ-12',
+    order: 14,
+    phase: 'skilling',
+    name: '专业成功率',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '专业成功率封顶 12/12',
+  },
+  {
+    id: 'lab-tok-spd-12',
+    order: 15,
+    phase: 'skilling',
+    name: '专业速度',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '专业速度封顶 12/12',
+  },
+  {
+    id: 'lab-tok-dbl-12',
+    order: 16,
+    phase: 'skilling',
+    name: '专业双倍进度',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '专业双倍进度封顶 12/12',
+  },
+  {
+    id: 'lab-tok-eff-12',
+    order: 17,
+    phase: 'skilling',
+    name: '专业效率',
+    fromTo: '11 → 12',
+    cost: 480,
+    note: '专业四件套全部毕业 12/12',
+  },
+
+  // 条件插队项（不阻塞主队列“下一个”指针）
+  {
+    id: 'lab-tok-auto-12',
+    order: 0,
+    phase: 'conditional',
+    name: '+1 层完全自动化',
+    fromTo: '11 → 12',
+    cost: 360,
+    note: '条件插队：实测能稳定进 F12 时随时花 360 币点出',
+  },
+];
+
+export const LABYRINTH_TOKEN_SKIP_NOTES: string[] = [
+  '火把停在 7/15（200 上限）：打完 F11 还剩 81 火把，已严重溢出，以后冲 F13+ 真缺火把再花 800 币升 8/15。',
+  '跳过探照灯（停在 5/10）：纯全自动迷宫不消耗探照灯。',
+  '暂缓经验（停在 5/12）：等战斗 + 专业四件套全部 12/12 再补。',
+  '别憋 10,000 币机缘披风或买消耗品：现阶段太拖节奏，等科技满、稳打高层代币翻倍后再顺手换。',
 ];

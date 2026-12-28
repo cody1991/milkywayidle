@@ -1,14 +1,21 @@
 import { useState } from 'react';
 import { BookOpen, Compass, ShieldAlert, AlertCircle, Swords, ArrowRight } from 'lucide-react';
 import { LABYRINTH_ROOMS, LOADOUTS } from '../data/accountData';
+import { LabyrinthTokenTodoCard } from './LabyrinthTokenTodoCard';
+
+interface LabyrinthBucketTabProps {
+  completedLabyrinthTokens: string[];
+  onToggleLabyrinthToken: (id: string) => void;
+  onResetLabyrinthTokens: () => void;
+}
 
 const LABYRINTH_ROADMAP = [
   {
     step: 1,
     status: 'next' as const,
-    title: '迷宫代币优先拉火把 6/15 → 7/15（700 币，当前仅差 44 币）',
-    target: '12-28 12:00 秒升 7/15',
-    detail: '20 个新阈值已全部对齐（8/10 战斗房翻正，采摘 +102 / 挤奶 +96）。下轮升完 7/15 后看火把余量决定停手还是再升 8/15；跳过探照灯（纯全自动不耗，库存 95 个想用可在迷宫助手点 + 启用），直接补战斗四件套 & 专业四件套至 12/12，稳进 12 层再补完全自动化 12/15。',
+    title: '火把停 7/15（F11 剩 81 火把）→ 按下方队列直补战斗四件套 → 专业四件套 12/12',
+    target: '当前 769 币 · 先点攻速 10→11',
+    detail: '20 个新阈值已全部对齐（8/10 战斗房翻正，采摘 +102 / 挤奶 +96）。实测火把 7/15 打完 F11 还剩 81 个，瓶颈已转为斗篷与战斗属性。跳过火把 8/15 与探照灯，直接按下方兑换队列点满战斗与专业科技，稳进 F12 时插队点自动化 11→12（360 币）。',
   },
   {
     step: 2,
@@ -19,7 +26,11 @@ const LABYRINTH_ROADMAP = [
   },
 ];
 
-export function LabyrinthBucketTab() {
+export function LabyrinthBucketTab({
+  completedLabyrinthTokens,
+  onToggleLabyrinthToken,
+  onResetLabyrinthTokens,
+}: LabyrinthBucketTabProps) {
   const [selectedLoadout, setSelectedLoadout] = useState(LOADOUTS[0].id);
   const combatRooms = LABYRINTH_ROOMS.filter((r) => r.type === 'combat');
   const active = LOADOUTS.find((l) => l.id === selectedLoadout) ?? LOADOUTS[0];
@@ -37,7 +48,7 @@ export function LabyrinthBucketTab() {
             <h2 className="text-base font-bold text-slate-900">迷宫冲层路线（下一步目标）</h2>
           </div>
           <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
-            8/10 战斗房翻绿 · 全 17 房 Lv.5+ · 火把 6/15 (656 币)
+            8/10 战斗房翻绿 · 全 17 房 Lv.5+ · 769 币 · 火把停 7/15（F11 剩 81）
           </span>
         </div>
 
@@ -76,18 +87,12 @@ export function LabyrinthBucketTab() {
           ))}
         </div>
 
-        {/* Single crisp shop priority bar */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 leading-relaxed space-y-1">
-          <div>
-            <span className="font-bold text-slate-900">迷宫商店后续 1-2-3 加点顺序（冷却 6/6、斗篷 8/8 已满，自动化 11/15，探照灯 5/10）：</span>
-            <span className="font-semibold text-rose-700"> ① 接下来所有代币全点 +20 火把容量 (4/15 → 8/15，260 上限，下级 500 币，左数第 2 张卡)</span> →{' '}
-            <span className="font-semibold text-slate-900"> ② 攻击速度 → 战斗伤害 → 暴击率依次拉到 11/12 再全拉 12/12（440 币/级）</span> →{' '}
-            <span className="text-slate-600"> ③ 稳打 F12 后再补「+1 层完全自动化 (11→12)」。</span>
-          </div>
-          <div className="text-slate-500">
-            避坑：千万别现在硬憋 10,000 代币换「机缘披风」（干等 2 个月太拖节奏），也别换消耗品；先滚雪球打深层，中后期代币翻倍后再顺手换机缘披风！
-          </div>
-        </div>
+        {/* Interactive Labyrinth Token Upgrade Queue */}
+        <LabyrinthTokenTodoCard
+          completedIds={completedLabyrinthTokens}
+          onToggle={onToggleLabyrinthToken}
+          onReset={onResetLabyrinthTokens}
+        />
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs text-slate-600">
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">

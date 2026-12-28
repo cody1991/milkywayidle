@@ -36,6 +36,8 @@ export default function App() {
     toggleChecklist,
     toggleRecentTodo,
     resetRecentTodos,
+    toggleLabyrinthToken,
+    resetLabyrinthTokens,
     toggleSoldSellItem,
     resetSoldSellItems,
     addChecklistItem,
@@ -152,6 +154,9 @@ export default function App() {
             completedIds={state.completedRecentTodos}
             onToggle={toggleRecentTodo}
             onReset={resetRecentTodos}
+            completedLabyrinthTokens={state.completedLabyrinthTokens}
+            onToggleLabyrinthToken={toggleLabyrinthToken}
+            onResetLabyrinthTokens={resetLabyrinthTokens}
           />
         )}
         {activeTab === 'sell' && (
@@ -161,7 +166,13 @@ export default function App() {
             onResetSold={resetSoldSellItems}
           />
         )}
-        {activeTab === 'labyrinth' && <LabyrinthBucketTab />}
+        {activeTab === 'labyrinth' && (
+          <LabyrinthBucketTab
+            completedLabyrinthTokens={state.completedLabyrinthTokens}
+            onToggleLabyrinthToken={toggleLabyrinthToken}
+            onResetLabyrinthTokens={resetLabyrinthTokens}
+          />
+        )}
         {activeTab === 'enhancing' && <EnhancingTab />}
         {activeTab === 'alchemy' && <AlchemyTab />}
         {activeTab === 'cashout' && <CashoutFixesTab />}
