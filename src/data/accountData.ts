@@ -127,29 +127,29 @@ export const ACCOUNT_PROFILE = {
   characterId: '334613',
   profileUrl: 'https://www.milkywayidle.com/game?characterId=334613',
   mode: 'Standard',
-  snapshotDate: '2026-12-27',
-  totalLevel: 1922,
+  snapshotDate: '2026-12-28',
+  totalLevel: 1926,
   combatLevel: 136.6,
-  totalAssets: '18.57B',
+  totalAssets: '17.22B',
   liquidAssets: '14.69B',
   equippedValue: '7.64B',
-  tradeableInventory: '7.04B',
+  tradeableInventory: '7.48B',
   illiquidAssets: '3.89B',
   untradeableTokensValue: '1.95B',
   dailyProfit7d: '68.94M/天',
   combatGearScore: 8448,
   skillingGearScore: 5600,
-  gold: '23.2M (+202.9M 市场 30/30 满格卖单)',
-  cowbells: 71,
-  currentAction: '全 17 房 Lv.5+ 毕业 ✅ · 魔法 104(99.5%) 即将切远程 96→105',
+  gold: '145M (+137M 市场 25/30 卖单)',
+  cowbells: 76,
+  currentAction: '魔像洞穴 T3 稳队挂远程 99 (15%) → 105 · 魔法已 105 ✅',
   tokens: [
-    { name: '海盗代币', value: '已兑换挂牌', estValue: '回款中' },
-    { name: '阴森代币', value: '已兑换挂牌', estValue: '回款中' },
-    { name: '牛铃', value: '161', estValue: '已开 11 配装槽' },
-    { name: '秘法代币', value: '已兑换挂牌', estValue: '回款中' },
-    { name: '奇幻代币', value: '6,578', estValue: '16.1M' },
-    { name: '任务代币', value: '91', estValue: '3.8M (大陨石舱)' },
-    { name: '迷宫代币', value: '428', estValue: '下轮满 500 升火把' },
+    { name: '海盗代币', value: '1,072', estValue: '已兑换回款' },
+    { name: '阴森代币', value: '1,078', estValue: '已兑换回款' },
+    { name: '牛铃', value: '76', estValue: '已开 11 配装槽' },
+    { name: '秘法代币', value: '1,688', estValue: '已兑换回款' },
+    { name: '奇幻代币', value: '578', estValue: '积攒中' },
+    { name: '任务代币', value: '5', estValue: '小紫牛 42/50' },
+    { name: '迷宫代币', value: '656', estValue: '12-28 12:00 秒升火把 7/15' },
     { name: '公会代币', value: '51,031', estValue: '神龛 10/10 全亮' },
   ],
 };
@@ -194,11 +194,10 @@ export const DUNGEON_TOKEN_PLANS: DungeonTokenPlan[] = [
 ];
 
 export const STALE_MARKET_ORDERS: StaleOrder[] = [
-  { item: '灵魂碎片', qty: '0 / 1', listedPrice: '420.8K', currentAsk: '387.2K', netValue: '404K', age: '2天', status: '被压价 -8.0%' },
-  { item: '地狱余烬', qty: '0 / 2', listedPrice: '388.8K', currentAsk: '385.6K', netValue: '746K', age: '2天', status: '被压价 -0.8%' },
-  { item: '恶魔核心', qty: '0 / 1', listedPrice: '598.0K', currentAsk: '582.0K', netValue: '574K', age: '4天', status: '被压价 -2.7%' },
-  { item: '亡者之魂', qty: '0 / 7', listedPrice: '657.5K', currentAsk: '645.0K', netValue: '4.42M', age: '4天', status: '被压价 -1.9%' },
-  { item: '基础远程护符', qty: '0 / 3', listedPrice: '837.0K', currentAsk: '837.0K', netValue: '2.41M', age: '5天', status: '5天滞销(0成交)' },
+  { item: '神圣强化器 +9', qty: '0 / 1', listedPrice: '63.75M', currentAsk: '待核实时右一', netValue: '61.2M', age: '24h', status: '大单 0 成交，建议核价' },
+  { item: '基础茶叶箱', qty: '0 / 55', listedPrice: '104.4K', currentAsk: '104.4K', netValue: '5.51M', age: '12h', status: '12h 0成交' },
+  { item: '紫茶叶', qty: '0 / 195K', listedPrice: '25', currentAsk: '25', netValue: '4.70M', age: '12h', status: '12h 0成交' },
+  { item: '棉花布料', qty: '0 / 8,078', listedPrice: '580', currentAsk: '580', netValue: '4.49M', age: '12h', status: '12h 0成交' },
 ];
 
 export const COWBELL_PLAN = [
@@ -259,13 +258,13 @@ export const INVENTORY_ACTIONS: InventoryActionItem[] = [
 ];
 
 export const SKILLS: SkillItem[] = [
-  { id: 'melee', name: '近战', enName: 'Melee', level: 144, progress: 63.97, group: 'combat' },
-  { id: 'attack', name: '攻击', enName: 'Attack', level: 126, progress: 78.14, group: 'combat' },
-  { id: 'defense', name: '防御', enName: 'Defense', level: 126, progress: 33.33, group: 'combat' },
-  { id: 'stamina', name: '耐力', enName: 'Stamina', level: 125, progress: 33.79, group: 'combat' },
-  { id: 'intelligence', name: '智力', enName: 'Intelligence', level: 125, progress: 60.39, group: 'combat' },
-  { id: 'ranged', name: '远程', enName: 'Ranged', level: 96, progress: 21.32, group: 'combat' },
-  { id: 'magic', name: '魔法', enName: 'Magic', level: 104, progress: 99.51, group: 'combat' },
+  { id: 'melee', name: '近战', enName: 'Melee', level: 144, progress: 70.13, group: 'combat' },
+  { id: 'attack', name: '攻击', enName: 'Attack', level: 126, progress: 79.38, group: 'combat' },
+  { id: 'defense', name: '防御', enName: 'Defense', level: 126, progress: 33.6, group: 'combat' },
+  { id: 'stamina', name: '耐力', enName: 'Stamina', level: 125, progress: 34.09, group: 'combat' },
+  { id: 'intelligence', name: '智力', enName: 'Intelligence', level: 125, progress: 60.68, group: 'combat' },
+  { id: 'ranged', name: '远程', enName: 'Ranged', level: 99, progress: 14.69, group: 'combat' },
+  { id: 'magic', name: '魔法', enName: 'Magic', level: 105, progress: 3.71, group: 'combat' },
 
   { id: 'cooking', name: '烹饪', enName: 'Cooking', level: 117, progress: 30.3, group: 'life' },
   { id: 'foraging', name: '采摘', enName: 'Foraging', level: 115, progress: 95.22, group: 'life' },
@@ -275,8 +274,8 @@ export const SKILLS: SkillItem[] = [
   { id: 'crafting', name: '制作', enName: 'Crafting', level: 108, progress: 62.34, group: 'life' },
   { id: 'woodcutting', name: '伐木', enName: 'Woodcutting', level: 105, progress: 50.74, group: 'life' },
   { id: 'tailoring', name: '缝纫', enName: 'Tailoring', level: 102, progress: 51.38, group: 'life' },
-  { id: 'alchemy', name: '炼金', enName: 'Alchemy', level: 97, progress: 42.8, bonus: 6, group: 'life' },
-  { id: 'enhancing', name: '强化', enName: 'Enhancing', level: 95, progress: 93.72, bonus: 6, group: 'life' },
+  { id: 'alchemy', name: '炼金', enName: 'Alchemy', level: 97, progress: 91.01, bonus: 6, group: 'life' },
+  { id: 'enhancing', name: '强化', enName: 'Enhancing', level: 96, progress: 41.04, bonus: 9, group: 'life' },
 ];
 
 export const LOADOUTS: Loadout[] = [
@@ -331,23 +330,22 @@ export const LOADOUTS: Loadout[] = [
   },
   {
     id: 'magic',
-    name: '魔法（迷宫补短板至 8-9 层）',
-    role: '巨螳螂 / 巨蝎 / 独眼巨人',
-    summary: '✅ 咖啡、护符与火系技能已修好。远程成型后再补魔法 94→105，配自然叉 + 火叉 + 警戒遗物（勿穿锚定），止步 F8–F9 最划算。',
-    status: 'warn',
+    name: '魔法（Lv.105 毕业 ✅ · T95 水法稳吃巨蝎）',
+    role: '巨蝎 (+21) / 独眼巨人 (-9) / 巨螳螂 (-14)',
+    summary: '✅ 魔法已升至 Lv.105 + T95 水法全套 + 元素光环 Lv.33，巨蝎已 +21 翻绿！独眼 (-9) 与巨螳螂 (-14) 仅小负，全自动 11 层直接斗篷跳过，等后期冲 F12+ 再考虑补火/自然杖。',
+    status: 'ok',
     gear: [
-      { slot: '主手', item: '鹿角兔之杖', enhancement: 0, status: 'warn', note: '后续目标：+10 自然法杖(螳螂/蝎子) + +10 火法杖(独眼巨人)' },
-      { slot: '防具/副手', item: '待换月光/皇家 + 警戒遗物', status: 'warn', note: '三怪全物理伤害，警戒遗物优于主教典籍；低投入法系别穿锚定' },
-      { slot: '护符', item: '魔法护符（已装 ✅）', status: 'ok' },
+      { slot: '主手', item: 'T95 水法杖 + 皇家水系 +7', status: 'ok', note: '已稳吃巨蝎 (+21)；后期冲 F12+ 可再补高强火法杖/自然法杖覆盖独眼与巨螳螂' },
+      { slot: '护符', item: '高级魔法护符（已装 ✅）', status: 'ok' },
     ],
     abilities: [
-      { name: '火球术 / 烈焰爆破 / 火焰风暴 + 神秘光环', level: 50, status: 'ok', note: '✅ 已装火系高阶技能；后续把迷宫独眼巨人从锤子改绑魔法预设' },
+      { name: '水系核心输出 + 元素光环 Lv.33', level: 33, status: 'ok', note: '✅ 迷宫已对齐；后续拉满迷宫施法速度 12/12 与元素光环可顺带把独眼翻正' },
     ],
     food: [
       { name: '太空莓蛋糕 + 甜甜圈 + 火龙果酸奶', status: 'ok' },
     ],
     drinks: [
-      { name: '魔法咖啡 + 吟唱咖啡 + 暴击咖啡', status: 'ok', note: '✅ 已修正' },
+      { name: '超级魔法咖啡 + 吟唱咖啡 + 暴击咖啡', status: 'ok', note: '✅ 已修正' },
     ],
   },
 ];
@@ -386,9 +384,9 @@ export const LABYRINTH_ROOMS: LabyrinthRoom[] = [
   { name: '火焰猎手', enName: 'Pyre Hunter', type: 'combat', loadout: '锤子', skipThreshold: 51, weakness: '挥砍(剑) / 钝击(锤)', note: '✅ 70% 精算阈值 (+51)' },
   { name: '宝箱怪', enName: 'Mimic', type: 'combat', loadout: '锤子', skipThreshold: 33, weakness: '反伤 / 钝击(锤)', note: '✅ 锤子稳吃 (+33)' },
   { name: '暗影弓手', enName: 'Shadow Archer', type: 'combat', loadout: '枪 (+10 石英枪 ✅)', skipThreshold: 74, weakness: '刺击(枪) / 挥砍(剑)', note: '✅ +10 石英枪 + 破甲之刺 (+74)' },
-  { name: '海妖', enName: 'Siren', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 34, weakness: '远程', note: '✅ T95 远程全套 (+34)' },
-  { name: '树精', enName: 'Dryad', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 35, weakness: '远程', note: '✅ T95 远程全套 (+35)' },
-  { name: '火蜥蜴', enName: 'Salamander', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 19, weakness: '远程', note: '✅ T95 远程全套 (+19)' },
+  { name: '海妖', enName: 'Siren', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 35, weakness: '远程', note: '✅ T95 远程全套 (+35)' },
+  { name: '树精', enName: 'Dryad', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 36, weakness: '远程', note: '✅ T95 远程全套 (+36)' },
+  { name: '火蜥蜴', enName: 'Salamander', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 20, weakness: '远程', note: '✅ T95 远程全套 (+20)' },
   { name: '独眼巨人', enName: 'Cyclops', type: 'combat', loadout: '魔法 (T95 水法 ✅)', skipThreshold: -9, weakness: '火法 / 水法', note: '✅ 水法 + 元素光环 33 (-9)' },
   { name: '巨螳螂', enName: 'Giant Mantis', type: 'combat', loadout: '锤子', skipThreshold: -14, weakness: '自然法 / 火法', note: '仅小负 -14' },
   { name: '巨蝎', enName: 'Giant Scorpion', type: 'combat', loadout: '魔法 (T95 水法 ✅)', skipThreshold: 21, weakness: '水法 / 自然法', note: '✅ T95 水法 + 元素光环 33 (+21)' },

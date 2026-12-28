@@ -42,7 +42,7 @@ export function useDashboardState() {
       const soldSellListIds =
         parsed.sellListDefaultVersion === SELL_LIST_DEFAULT_VERSION
           ? existingSold
-          : Array.from(new Set([...existingSold, ...DEFAULT_SOLD_IDS]));
+          : DEFAULT_SOLD_IDS;
       const checklist =
         parsed.checklistVersion === CHECKLIST_VERSION && Array.isArray(parsed.checklist)
           ? parsed.checklist

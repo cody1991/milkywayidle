@@ -19,7 +19,7 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
   const totalCount = SELL_LIST_ITEMS.length;
   const soldCount = SELL_LIST_ITEMS.filter((item) => soldSet.has(item.id)).length;
   const unsoldCount = totalCount - soldCount;
-  const progressPct = Math.round((soldCount / totalCount) * 100);
+  const progressPct = totalCount === 0 ? 100 : Math.round((soldCount / totalCount) * 100);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -64,9 +64,9 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
           <button
             onClick={onResetSold}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition"
-            title="恢复默认（1~60 已卖出，61~92 待卖出）"
+            title="将所有物品重置为待卖出"
           >
-            <RotateCcw className="h-3.5 w-3.5" /> 恢复默认 (1-60 已卖)
+            <RotateCcw className="h-3.5 w-3.5" /> 重置勾选
           </button>
         </div>
 
@@ -128,7 +128,7 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
       <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
         {filteredItems.length === 0 ? (
           <div className="py-12 text-center text-sm text-slate-400">
-            {filter === 'unsold' && !query ? '🎉 全部 92 项清仓物品已卖完！' : '没有匹配的物品'}
+            {filter === 'unsold' && !query ? `🎉 全部 ${totalCount} 项清仓物品已卖完！` : '没有匹配的物品'}
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -138,6 +138,7 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
                   <th className="w-16 px-4 py-2.5 font-semibold">状态</th>
                   <th className="w-16 px-3 py-2.5 font-semibold">序号</th>
                   <th className="px-3 py-2.5 font-semibold">精确中文名（点击复制）</th>
+                  <th className="w-24 px-3 py-2.5 text-right font-semibold">数量</th>
                   <th className="w-32 px-4 py-2.5 text-right font-semibold">操作</th>
                 </tr>
               </thead>
@@ -184,6 +185,7 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
                           )}
                         </button>
                       </td>
+                      <td className="px-3 py-2.5 text-right font-mono text-xs text-slate-600">{item.qty}</td>
                       <td className="px-4 py-2.5 text-right">
                         <button
                           onClick={() => onToggleSold(item.id)}
