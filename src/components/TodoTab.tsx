@@ -12,6 +12,7 @@ import {
   RECENT_TODO_SECTIONS,
   SCROLL_CHEATSHEET,
 } from '../data/recentTodo';
+import { LABYRINTH_SUMMARY } from '../data/accountData';
 import { LabyrinthTokenTodoCard } from './LabyrinthTokenTodoCard';
 
 interface TodoTabProps {
@@ -210,6 +211,7 @@ export function TodoTab({
         completedIds={completedLabyrinthTokens}
         onToggle={onToggleLabyrinthToken}
         onReset={onResetLabyrinthTokens}
+        currentTokens={LABYRINTH_SUMMARY.tokens}
       />
 
       {/* Scroll Cheatsheet */}

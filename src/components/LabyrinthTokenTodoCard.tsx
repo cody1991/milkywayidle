@@ -24,7 +24,7 @@ export function LabyrinthTokenTodoCard({
   completedIds,
   onToggle,
   onReset,
-  currentTokens = 769,
+  currentTokens = 329,
 }: LabyrinthTokenTodoCardProps) {
   const mainSteps = LABYRINTH_TOKEN_QUEUE.filter((s) => s.phase !== 'conditional').sort(
     (a, b) => a.order - b.order

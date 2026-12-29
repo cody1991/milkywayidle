@@ -8,7 +8,8 @@ import {
 import { DEFAULT_SOLD_IDS, SELL_LIST_DEFAULT_VERSION } from '../data/sellList';
 
 const STORAGE_KEY = 'mwi_optimizer_xavierma_v33';
-const CHECKLIST_VERSION = 3;
+const CHECKLIST_VERSION = 4;
+const DEFAULT_COMPLETED_LABYRINTH_TOKENS = ['lab-tok-as-11'];
 
 export interface PersistedState {
   checklist: ChecklistItem[];
@@ -26,7 +27,7 @@ const DEFAULT_STATE: PersistedState = {
   checklistVersion: CHECKLIST_VERSION,
   completedGuideSteps: [],
   completedRecentTodos: [],
-  completedLabyrinthTokens: [],
+  completedLabyrinthTokens: DEFAULT_COMPLETED_LABYRINTH_TOKENS,
   soldSellListIds: DEFAULT_SOLD_IDS,
   sellListDefaultVersion: SELL_LIST_DEFAULT_VERSION,
   notes: '',
@@ -54,9 +55,14 @@ export function useDashboardState() {
         checklistVersion: CHECKLIST_VERSION,
         completedGuideSteps: parsed.completedGuideSteps ?? [],
         completedRecentTodos: parsed.completedRecentTodos ?? [],
-        completedLabyrinthTokens: Array.isArray(parsed.completedLabyrinthTokens)
-          ? parsed.completedLabyrinthTokens
-          : [],
+        completedLabyrinthTokens: Array.from(
+          new Set([
+            ...DEFAULT_COMPLETED_LABYRINTH_TOKENS,
+            ...(Array.isArray(parsed.completedLabyrinthTokens)
+              ? parsed.completedLabyrinthTokens
+              : []),
+          ])
+        ),
         soldSellListIds,
         sellListDefaultVersion: SELL_LIST_DEFAULT_VERSION,
         notes: parsed.notes ?? '',
@@ -153,7 +159,7 @@ export function useDashboardState() {
   const resetLabyrinthTokens = () => {
     setState((prev) => ({
       ...prev,
-      completedLabyrinthTokens: [],
+      completedLabyrinthTokens: DEFAULT_COMPLETED_LABYRINTH_TOKENS,
     }));
   };
 
@@ -190,9 +196,14 @@ export function useDashboardState() {
         checklist: parsed.checklist,
         completedGuideSteps: parsed.completedGuideSteps ?? [],
         completedRecentTodos: parsed.completedRecentTodos ?? [],
-        completedLabyrinthTokens: Array.isArray(parsed.completedLabyrinthTokens)
-          ? parsed.completedLabyrinthTokens
-          : [],
+        completedLabyrinthTokens: Array.from(
+          new Set([
+            ...DEFAULT_COMPLETED_LABYRINTH_TOKENS,
+            ...(Array.isArray(parsed.completedLabyrinthTokens)
+              ? parsed.completedLabyrinthTokens
+              : []),
+          ])
+        ),
         soldSellListIds: Array.isArray(parsed.soldSellListIds)
           ? parsed.soldSellListIds
           : DEFAULT_STATE.soldSellListIds,
