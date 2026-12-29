@@ -8,7 +8,7 @@ import {
 import { DEFAULT_SOLD_IDS, SELL_LIST_DEFAULT_VERSION } from '../data/sellList';
 
 const STORAGE_KEY = 'mwi_optimizer_xavierma_v33';
-const CHECKLIST_VERSION = 5;
+const CHECKLIST_VERSION = 6;
 const DEFAULT_COMPLETED_LABYRINTH_TOKENS = ['lab-tok-as-11'];
 
 export interface PersistedState {

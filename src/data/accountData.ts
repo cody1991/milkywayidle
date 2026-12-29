@@ -139,9 +139,9 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '46.5M/天（暮光 T3 期望日利，实得 66.5M/天）',
   combatGearScore: 7242,
   skillingGearScore: 6168,
-  gold: '168M (+749K 待领 · 挂单 89M)',
+  gold: '~131M（已购专家攻击护符 39.2M，换下的专家近战护符待挂 ~39.6M 回血 · 挂单 88M）',
   cowbells: 83,
-  currentAction: '远程 105 (13.83%) 已毕业 ✅ · 仍在暮光 T3 3 人队，待还原远程迷宫配装并切回主力锤子',
+  currentAction: '主力锤子（专家攻击护符 + 幸运咖啡）暮光之地 T3 3 人队刷钱 + 追攻击 126 → 135+ · 魔法/远程 105 双毕业 ✅',
   tokens: [
     { name: '海盗代币', value: '1,072', estValue: '已兑换回款' },
     { name: '阴森代币', value: '1,078', estValue: '已兑换回款' },
@@ -292,7 +292,7 @@ export const LOADOUTS: Loadout[] = [
       { slot: '背部', item: '阴森披风', enhancement: 7, status: 'ok', note: '✅ 0 保护消耗三连直通 +5 → +6 → +7！当前已穿上 +7（+6 上锁备用 + 6 件 +0 零损耗）' },
       { slot: '袋子', item: '暴饮之囊', enhancement: 5, status: 'warn', note: '全局放大咖啡/茶，后续拉到 +8/+9' },
       { slot: '饰品', item: '贤者三件套', enhancement: 7, status: 'ok', note: '挂机优秀；后期可强化至 +10（5× 部位）' },
-      { slot: '护符', item: '专家近战护符（已装 ✅）', status: 'ok', note: '水桶轮流换护符：优先攻击护符追攻击(126→135+)' },
+      { slot: '护符', item: '专家攻击护符 +0（已换装 ✅）', status: 'ok', note: '✅ 已从近战护符平换为攻击护符，主追攻击 126 → 135+；换下的专家近战护符挂右一 (~39.6M) 回血' },
     ],
     abilities: [
       { name: '1. 猛烈光环（物理光环）', level: 38, trigger: '物理光环未生效', status: 'warn', note: '光环偏低，后续拉到 50+' },
@@ -310,7 +310,7 @@ export const LOADOUTS: Loadout[] = [
     id: 'ranged',
     name: '远程（Lv.105 毕业 ✅ · T95 全套 · 迷宫 3 怪全翻绿！）',
     role: '海妖 (+33) / 树精 (+31) / 火蜥蜴 (+19)',
-    summary: '✅ 远程已满 105 级 (13.83%) 毕业！当前暮光 T3 挂机仍带双血食 + 吸血 (Lv.58)，切回主力锤子前务必先还原为迷宫单挑配置并刷新一次迷宫远程阈值。',
+    summary: '✅ 远程 Lv.105 (13.83%) 已毕业并已还原迷宫单挑配置、刷新阈值！迷宫 3 怪全绿（海妖 +32/+38、树精 +30/+41、火蜥蜴 +18/+22），现阶段不再练远程。',
     status: 'ok',
     gear: [
       { slot: '主手', item: '咒怨之弓', enhancement: 8, status: 'ok', note: '✅ 已毕业（双手弓无副手）' },
@@ -319,7 +319,7 @@ export const LOADOUTS: Loadout[] = [
       { slot: '护符', item: '高级远程护符（已装 ✅）', status: 'ok' },
     ],
     abilities: [
-      { name: '猛烈光环 Lv.44 + 吸血 Lv.58（挂机临时）+ 精准 Lv.57 + 火焰箭 Lv.48 + 稳定射击 Lv.47', level: 48, status: 'ok', note: '✅ 稳定射击已在栏内（无治疗技能）；切回锤子前注意把挂机临时带的吸血与双血食还原为迷宫单挑配置' },
+      { name: '猛烈光环 Lv.44 + 狂暴 Lv.62 + 精准 Lv.57 + 烈焰箭 Lv.48 + 稳定射击 Lv.47', level: 48, status: 'ok', note: '✅ 已还原迷宫单挑配置并刷新阈值' },
     ],
     food: [
       { name: '太空莓蛋糕 + 甜甜圈 + 火龙果酸奶', status: 'ok' },
@@ -383,12 +383,12 @@ export const LABYRINTH_ROOMS: LabyrinthRoom[] = [
   { name: '霜冻狙击手', enName: 'Frost Sniper', type: 'combat', loadout: '锤子', skipThreshold: 75, weakness: '钝击(锤) / 刺击(枪)', note: '✅ 70% 精算阈值 (+75)' },
   { name: '火焰猎手', enName: 'Pyre Hunter', type: 'combat', loadout: '锤子', skipThreshold: 51, weakness: '挥砍(剑) / 钝击(锤)', note: '✅ 70% 精算阈值 (+51)' },
   { name: '宝箱怪', enName: 'Mimic', type: 'combat', loadout: '锤子', skipThreshold: 33, weakness: '反伤 / 钝击(锤)', note: '✅ 锤子稳吃 (+33)' },
-  { name: '暗影弓手', enName: 'Shadow Archer', type: 'combat', loadout: '枪 (+10 石英枪 ✅)', skipThreshold: 74, weakness: '刺击(枪) / 挥砍(剑)', note: '✅ +10 石英枪 + 破甲之刺 (+74)' },
-  { name: '海妖', enName: 'Siren', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 35, weakness: '远程', note: '✅ T95 远程全套 (+35)' },
-  { name: '树精', enName: 'Dryad', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 36, weakness: '远程', note: '✅ T95 远程全套 (+36)' },
-  { name: '火蜥蜴', enName: 'Salamander', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 20, weakness: '远程', note: '✅ T95 远程全套 (+20)' },
+  { name: '暗影弓手', enName: 'Shadow Archer', type: 'combat', loadout: '枪 (+10 石英枪 ✅)', skipThreshold: 75, weakness: '刺击(枪) / 挥砍(剑)', note: '✅ +10 石英枪 + 破甲之刺 (+75)' },
+  { name: '海妖', enName: 'Siren', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 32, weakness: '远程', note: '✅ 远程 105 (70% +32 / 50% +38)' },
+  { name: '树精', enName: 'Dryad', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 30, weakness: '远程', note: '✅ 远程 105 (70% +30 / 50% +41)' },
+  { name: '火蜥蜴', enName: 'Salamander', type: 'combat', loadout: '远程 (T95 全套 ✅)', skipThreshold: 18, weakness: '远程', note: '✅ 远程 105 (70% +18 / 50% +22)' },
   { name: '独眼巨人', enName: 'Cyclops', type: 'combat', loadout: '魔法 (T95 水法 ✅)', skipThreshold: -9, weakness: '火法 / 水法', note: '✅ 水法 + 元素光环 33 (-9)' },
-  { name: '巨螳螂', enName: 'Giant Mantis', type: 'combat', loadout: '锤子', skipThreshold: -14, weakness: '自然法 / 火法', note: '仅小负 -14' },
+  { name: '巨螳螂', enName: 'Giant Mantis', type: 'combat', loadout: '锤子', skipThreshold: -13, weakness: '自然法 / 火法', note: '仅小负 -13，F11 斗篷跳过' },
   { name: '巨蝎', enName: 'Giant Scorpion', type: 'combat', loadout: '魔法 (T95 水法 ✅)', skipThreshold: 21, weakness: '水法 / 自然法', note: '✅ T95 水法 + 元素光环 33 (+21)' },
 
   { name: '采摘', enName: 'Foraging', type: 'skilling', loadout: '采集', skipThreshold: 102 },
@@ -436,12 +436,12 @@ export const INITIAL_GEAR_TARGETS: GearUpgradeTarget[] = [
 export const INITIAL_CHECKLIST: ChecklistItem[] = [
   {
     id: 'ranged-to-105',
-    title: '远程已满 105 ✅：还原远程迷宫配装 → 刷新阈值 → 切回主力锤子换攻击护符',
-    detail: '远程已达 105 级 (13.83%)，双副系毕业！先把远程双血食 + 吸血还原为迷宫单挑配置并刷新迷宫远程阈值，再切回主力锤子、平换专家攻击护符追攻击 126 → 135+。',
+    title: '✅ 远程 105 毕业 + 还原迷宫配置并切回主力锤子（已换专家攻击护符）',
+    detail: '魔法 105 + 远程 105 双副系已毕业，远程迷宫单挑配置已还原并刷新阈值，已切回主力锤子 + 专家攻击护符挂暮光 T3 追攻击 126 → 135+。',
     priority: 'P1',
     category: 'skills',
     impact: '拉高远程 3 个迷宫房（海妖/树精/火蜥蜴）与整体水桶深度',
-    done: false,
+    done: true,
   },
   {
     id: 'labyrinth-torch-7-8',
