@@ -128,20 +128,20 @@ export const ACCOUNT_PROFILE = {
   profileUrl: 'https://www.milkywayidle.com/game?characterId=334613',
   mode: 'Standard',
   snapshotDate: '2026-12-29',
-  totalLevel: 1930,
+  totalLevel: 1932,
   combatLevel: 136.6,
-  totalAssets: '17.66B',
+  totalAssets: '17.48B',
   liquidAssets: '13.86B',
   equippedValue: '6.04B',
   tradeableInventory: '7.74B',
   illiquidAssets: '3.81B',
   untradeableTokensValue: '406M',
-  dailyProfit7d: '43.6M/天（暮光 T3 实时）',
+  dailyProfit7d: '46.5M/天（暮光 T3 期望日利，实得 66.5M/天）',
   combatGearScore: 7242,
   skillingGearScore: 6168,
-  gold: '118M (+3.73M 待领 · 23/30 挂单 81M)',
+  gold: '168M (+749K 待领 · 挂单 89M)',
   cowbells: 83,
-  currentAction: '暮光之地 T3 3 人队挂远程 103 (72.20%) → 105（今晚毕业）· 迷宫 0/5 券',
+  currentAction: '远程 105 (13.83%) 已毕业 ✅ · 仍在暮光 T3 3 人队，待还原远程迷宫配装并切回主力锤子',
   tokens: [
     { name: '海盗代币', value: '1,072', estValue: '已兑换回款' },
     { name: '阴森代币', value: '1,078', estValue: '已兑换回款' },
@@ -263,7 +263,7 @@ export const SKILLS: SkillItem[] = [
   { id: 'defense', name: '防御', enName: 'Defense', level: 126, progress: 33.6, group: 'combat' },
   { id: 'stamina', name: '耐力', enName: 'Stamina', level: 125, progress: 34.09, group: 'combat' },
   { id: 'intelligence', name: '智力', enName: 'Intelligence', level: 125, progress: 60.68, group: 'combat' },
-  { id: 'ranged', name: '远程', enName: 'Ranged', level: 103, progress: 72.2, group: 'combat' },
+  { id: 'ranged', name: '远程', enName: 'Ranged', level: 105, progress: 13.83, group: 'combat' },
   { id: 'magic', name: '魔法', enName: 'Magic', level: 105, progress: 7.14, group: 'combat' },
 
   { id: 'cooking', name: '烹饪', enName: 'Cooking', level: 117, progress: 45.16, group: 'life' },
@@ -308,9 +308,9 @@ export const LOADOUTS: Loadout[] = [
   },
   {
     id: 'ranged',
-    name: '远程（T95 全套已毕业 ✅ · 迷宫 3 怪全翻绿！）',
+    name: '远程（Lv.105 毕业 ✅ · T95 全套 · 迷宫 3 怪全翻绿！）',
     role: '海妖 (+33) / 树精 (+31) / 火蜥蜴 (+19)',
-    summary: '✅ T95 远程全套毕业 + 射箭场 Lv.5 + 火焰箭 Lv.48 / 稳定射击 Lv.46！迷宫 3 怪全部暴涨翻绿（+52 ~ +68 级），接下来挂机把远程从 95 冲到 105+ 还能再涨一截！',
+    summary: '✅ 远程已满 105 级 (13.83%) 毕业！当前暮光 T3 挂机仍带双血食 + 吸血 (Lv.58)，切回主力锤子前务必先还原为迷宫单挑配置并刷新一次迷宫远程阈值。',
     status: 'ok',
     gear: [
       { slot: '主手', item: '咒怨之弓', enhancement: 8, status: 'ok', note: '✅ 已毕业（双手弓无副手）' },
@@ -319,7 +319,7 @@ export const LOADOUTS: Loadout[] = [
       { slot: '护符', item: '高级远程护符（已装 ✅）', status: 'ok' },
     ],
     abilities: [
-      { name: '凶猛光环 Lv.38 + 狂暴 Lv.57 + 精准 Lv.57 + 火焰箭 Lv.48 + 稳定射击 Lv.46', level: 48, status: 'ok', note: '✅ 迷宫单挑已换稳定射击；挂多怪图冲级时可把 5 号位换回箭雨' },
+      { name: '猛烈光环 Lv.44 + 吸血 Lv.58（挂机临时）+ 精准 Lv.57 + 火焰箭 Lv.48 + 稳定射击 Lv.47', level: 48, status: 'ok', note: '✅ 稳定射击已在栏内（无治疗技能）；切回锤子前注意把挂机临时带的吸血与双血食还原为迷宫单挑配置' },
     ],
     food: [
       { name: '太空莓蛋糕 + 甜甜圈 + 火龙果酸奶', status: 'ok' },
@@ -436,8 +436,8 @@ export const INITIAL_GEAR_TARGETS: GearUpgradeTarget[] = [
 export const INITIAL_CHECKLIST: ChecklistItem[] = [
   {
     id: 'ranged-to-105',
-    title: '暮光之地 T3 稳队挂「远程」103 → 105 级（预计今晚毕业）',
-    detail: '当前 103 级 (72.20%)、341.4K/h 稳刷中，兜底丛林 T1；满 105 后切回主力锤子并平换专家攻击护符。',
+    title: '远程已满 105 ✅：还原远程迷宫配装 → 刷新阈值 → 切回主力锤子换攻击护符',
+    detail: '远程已达 105 级 (13.83%)，双副系毕业！先把远程双血食 + 吸血还原为迷宫单挑配置并刷新迷宫远程阈值，再切回主力锤子、平换专家攻击护符追攻击 126 → 135+。',
     priority: 'P1',
     category: 'skills',
     impact: '拉高远程 3 个迷宫房（海妖/树精/火蜥蜴）与整体水桶深度',
@@ -446,7 +446,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   {
     id: 'labyrinth-torch-7-8',
     title: '迷宫代币：火把停 7/15，按队列拉满战斗四件套 → 专业四件套 12/12',
-    detail: 'F11 已结算且攻击速度已点至 11/12，当前剩 329 币（0/5 券，1d 2h 后新券）。下趟迷宫补齐 440 币点战斗伤害 10→11，再依次拉满战斗四件套与专业四件套至 12/12；稳进 F12 时插队点完全自动化 11→12（360 币）。',
+    detail: 'F11 已结算且攻击速度已点至 11/12，当前剩 329 币（0/5 券，17h 22m 后新券）。下趟迷宫补齐 440 币点战斗伤害 10→11，再依次拉满战斗四件套与专业四件套至 12/12；稳进 F12 时插队点完全自动化 11→12（360 币）。',
     priority: 'P1',
     category: 'labyrinth',
     impact: '突破 F11 战斗房瓶颈，多开高层紫宝箱与代币',
