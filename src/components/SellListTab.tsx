@@ -1,6 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Check, CheckCircle2, Circle, Copy, RotateCcw, Search, ShoppingBag } from 'lucide-react';
-import { SELL_LIST_ITEMS, SELL_LIST_UPDATED_AT } from '../data/sellList';
+import {
+  SELL_LIST_DEFAULT_VERSION,
+  SELL_LIST_ITEMS,
+  SELL_LIST_UPDATED_AT,
+} from '../data/sellList';
+
+const COPIED_STORAGE_KEY = `mwi_sell_list_copied_v${SELL_LIST_DEFAULT_VERSION}`;
 
 interface SellListTabProps {
   soldIds: number[];
@@ -13,8 +19,26 @@ type FilterMode = 'unsold' | 'all' | 'sold';
 export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabProps) {
   const [filter, setFilter] = useState<FilterMode>('unsold');
   const [query, setQuery] = useState('');
-  const [copiedId, setCopiedId] = useState<number | null>(null);
+  const [copiedIds, setCopiedIds] = useState<number[]>(() => {
+    try {
+      const raw = localStorage.getItem(COPIED_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter((x): x is number => typeof x === 'number') : [];
+    } catch {
+      return [];
+    }
+  });
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(COPIED_STORAGE_KEY, JSON.stringify(copiedIds));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [copiedIds]);
+
+  const copiedSet = useMemo(() => new Set(copiedIds), [copiedIds]);
   const soldSet = useMemo(() => new Set(soldIds), [soldIds]);
   const totalCount = SELL_LIST_ITEMS.length;
   const soldCount = SELL_LIST_ITEMS.filter((item) => soldSet.has(item.id)).length;
@@ -35,13 +59,20 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
   const handleCopy = async (id: number, name: string) => {
     try {
       await navigator.clipboard.writeText(name);
-      setCopiedId(id);
-      window.setTimeout(() => {
-        setCopiedId((curr) => (curr === id ? null : curr));
-      }, 1200);
+      setCopiedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
     } catch {
       // ignore clipboard errors
     }
+  };
+
+  const handleResetAll = () => {
+    setCopiedIds([]);
+    try {
+      localStorage.removeItem(COPIED_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    onResetSold();
   };
 
   return (
@@ -62,9 +93,9 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
           </div>
 
           <button
-            onClick={onResetSold}
+            onClick={handleResetAll}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition"
-            title="将所有物品重置为待卖出"
+            title="将所有物品重置为待卖出，并清空已复制标记"
           >
             <RotateCcw className="h-3.5 w-3.5" /> 重置勾选
           </button>
@@ -145,7 +176,7 @@ export function SellListTab({ soldIds, onToggleSold, onResetSold }: SellListTabP
               <tbody className="divide-y divide-slate-100">
                 {filteredItems.map((item) => {
                   const isSold = soldSet.has(item.id);
-                  const isCopied = copiedId === item.id;
+                  const isCopied = copiedSet.has(item.id);
                   return (
                     <tr
                       key={item.id}
