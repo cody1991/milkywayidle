@@ -127,29 +127,29 @@ export const ACCOUNT_PROFILE = {
   characterId: '334613',
   profileUrl: 'https://www.milkywayidle.com/game?characterId=334613',
   mode: 'Standard',
-  snapshotDate: '2026-12-30',
-  totalLevel: 1933,
-  combatLevel: 136.6,
-  totalAssets: '17.52B',
-  liquidAssets: '13.86B',
+  snapshotDate: '2026-12-31',
+  totalLevel: 1934,
+  combatLevel: 136.7,
+  totalAssets: '17.66B',
+  liquidAssets: '13.41B',
   equippedValue: '6.04B',
   tradeableInventory: '7.74B',
   illiquidAssets: '3.81B',
   untradeableTokensValue: '406M',
-  dailyProfit7d: '46.5M/天（暮光 T3 期望日利，实得 66.5M/天）',
+  dailyProfit7d: '81.4M/天（巨龙星球 3 人队期望净利，实得节奏 72.4M/天）',
   combatGearScore: 10991,
   skillingGearScore: 6233,
-  gold: '~123M（出售挂单 131M 含专家近战护符 ~39.6M）',
-  cowbells: 83,
-  currentAction: '主力锤子（专家攻击护符 + 1 血 2 蓝）暮光 T3 3 人队刷钱追攻击 · 队列 #1 点金海盗精华 (5,000) → #2 地狱深渊 T1',
+  gold: '~176M（出售挂单 126M，21/30 格）',
+  cowbells: 156,
+  currentAction: '主力锤子（巨龙星球 3 人队）刷钱追攻击 127 → 135+ · 队列 #1 蜗牛(57) → #2 桃子酸奶(531) → #3 地狱深渊 T1',
   tokens: [
     { name: '海盗代币', value: '1,072', estValue: '已兑换回款' },
     { name: '阴森代币', value: '1,078', estValue: '已兑换回款' },
-    { name: '牛铃', value: '83', estValue: '已开 11 配装槽' },
+    { name: '牛铃', value: '156', estValue: '已开 11 配装槽' },
     { name: '秘法代币', value: '1,688', estValue: '已兑换回款' },
     { name: '奇幻代币', value: '578', estValue: '积攒中' },
-    { name: '任务代币', value: '27', estValue: '做高币/删低币' },
-    { name: '迷宫代币', value: '329', estValue: '攻速 11/12 ✅，下目标战伤 11（440 币）' },
+    { name: '任务代币', value: '91', estValue: '小紫牛 46/50' },
+    { name: '迷宫代币', value: '79', estValue: '战伤/暴击/攻速均 11/12 ✅，下目标攻速 12（480 币）' },
     { name: '公会代币', value: '51,031', estValue: '神龛 10/10 全亮' },
   ],
 };
@@ -194,10 +194,10 @@ export const DUNGEON_TOKEN_PLANS: DungeonTokenPlan[] = [
 ];
 
 export const STALE_MARKET_ORDERS: StaleOrder[] = [
-  { item: '神圣强化器 +9', qty: '0 / 1', listedPrice: '63.75M', currentAsk: '待核实时右一', netValue: '61.2M', age: '24h', status: '大单 0 成交，建议核价' },
-  { item: '基础茶叶箱', qty: '0 / 55', listedPrice: '104.4K', currentAsk: '104.4K', netValue: '5.51M', age: '12h', status: '12h 0成交' },
-  { item: '紫茶叶', qty: '0 / 195K', listedPrice: '25', currentAsk: '25', netValue: '4.70M', age: '12h', status: '12h 0成交' },
-  { item: '棉花布料', qty: '0 / 8,078', listedPrice: '580', currentAsk: '580', netValue: '4.49M', age: '12h', status: '12h 0成交' },
+  { item: '神圣强化器 +9', qty: '0 / 1', listedPrice: '61.25M', currentAsk: '61.25M', netValue: '58.8M', age: '24h+', status: '仍是最低价，继续等成交' },
+  { item: '专家近战护符', qty: '0 / 1', listedPrice: '37.92M', currentAsk: '37.92M', netValue: '36.4M', age: '新挂', status: '12-31 09:56 挂出' },
+  { item: '基础防御护符', qty: '0 / 6', listedPrice: '837K', currentAsk: '837K', netValue: '4.82M', age: '2d', status: '2d 未成交，最低价横盘' },
+  { item: '基础近战护符', qty: '0 / 3', listedPrice: '837K', currentAsk: '837K', netValue: '2.41M', age: '2d', status: '2d 未成交，最低价横盘' },
 ];
 
 export const COWBELL_PLAN = [
@@ -259,7 +259,7 @@ export const INVENTORY_ACTIONS: InventoryActionItem[] = [
 
 export const SKILLS: SkillItem[] = [
   { id: 'melee', name: '近战', enName: 'Melee', level: 144, progress: 70.7, group: 'combat' },
-  { id: 'attack', name: '攻击', enName: 'Attack', level: 126, progress: 79.57, group: 'combat' },
+  { id: 'attack', name: '攻击', enName: 'Attack', level: 127, progress: 31.27, group: 'combat' },
   { id: 'defense', name: '防御', enName: 'Defense', level: 126, progress: 33.6, group: 'combat' },
   { id: 'stamina', name: '耐力', enName: 'Stamina', level: 125, progress: 34.09, group: 'combat' },
   { id: 'intelligence', name: '智力', enName: 'Intelligence', level: 125, progress: 60.68, group: 'combat' },
@@ -274,8 +274,8 @@ export const SKILLS: SkillItem[] = [
   { id: 'crafting', name: '制作', enName: 'Crafting', level: 108, progress: 88.21, group: 'life' },
   { id: 'woodcutting', name: '伐木', enName: 'Woodcutting', level: 105, progress: 87.27, group: 'life' },
   { id: 'tailoring', name: '缝纫', enName: 'Tailoring', level: 102, progress: 80.89, group: 'life' },
-  { id: 'alchemy', name: '炼金', enName: 'Alchemy', level: 97, progress: 99.62, bonus: 6, group: 'life' },
-  { id: 'enhancing', name: '强化', enName: 'Enhancing', level: 96, progress: 49.83, bonus: 9, group: 'life' },
+  { id: 'alchemy', name: '炼金', enName: 'Alchemy', level: 98, progress: 25.69, bonus: 6, group: 'life' },
+  { id: 'enhancing', name: '强化', enName: 'Enhancing', level: 96, progress: 62.21, bonus: 9, group: 'life' },
 ];
 
 export const LOADOUTS: Loadout[] = [
@@ -351,12 +351,12 @@ export const LOADOUTS: Loadout[] = [
 ];
 
 export const LABYRINTH_SUMMARY = {
-  tokens: 329,
+  tokens: 79,
   score: 63882,
   entries: '0 / 5',
   longestPath: 5,
   fullAutoFloor: 11,
-  torches: { stock: 1725, cap: 240 },
+  torches: { stock: 1555, cap: 240 },
   shrouds: { stock: 38, cap: 12 },
   beacons: { stock: 95, cap: 10 },
   essence: '8,240（可挂卖）',
@@ -372,10 +372,10 @@ export const LABYRINTH_UPGRADES: LabyrinthUpgrade[] = [
   { id: 'skill_eff', name: '+1% 专业效率', current: 10, max: 12, nextCost: 440 },
   { id: 'skill_succ', name: '+0.5% 专业成功率', current: 10, max: 12, nextCost: 440 },
   { id: 'skill_double', name: '+1% 专业双倍进度', current: 10, max: 12, nextCost: 440 },
-  { id: 'combat_dmg', name: '+1% 战斗伤害', current: 10, max: 12, nextCost: 440, recommended: true },
+  { id: 'combat_dmg', name: '+1% 战斗伤害', current: 11, max: 12, nextCost: 480, recommended: true },
   { id: 'attack_speed', name: '+1% 攻击速度', current: 11, max: 12, nextCost: 480, recommended: true },
-  { id: 'cast_speed', name: '+1% 施法速度', current: 9, max: 12, nextCost: 400 },
-  { id: 'crit_rate', name: '+1% 暴击率', current: 10, max: 12, nextCost: 440, recommended: true },
+  { id: 'cast_speed', name: '+1% 施法速度', current: 10, max: 12, nextCost: 440 },
+  { id: 'crit_rate', name: '+1% 暴击率', current: 11, max: 12, nextCost: 480, recommended: true },
   { id: 'exp', name: '+1% 经验', current: 5, max: 12, nextCost: 480 },
 ];
 
@@ -446,7 +446,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   {
     id: 'labyrinth-torch-7-8',
     title: '迷宫代币：火把停 7/15，按队列拉满战斗四件套 → 专业四件套 12/12',
-    detail: 'F11 已结算且攻击速度已点至 11/12，当前剩 329 币（0/5 券，17h 22m 后新券）。下趟迷宫补齐 440 币点战斗伤害 10→11，再依次拉满战斗四件套与专业四件套至 12/12；稳进 F12 时插队点完全自动化 11→12（360 币）。',
+    detail: 'F11 已结算且已连点战伤 11 / 暴击 11 / 施法 10（攻速 11），当前剩 79 币（0/5 券，1d 2h 后新券）。下趟迷宫补齐 480 币点攻击速度 11→12，再依次拉满战斗四件套与专业四件套至 12/12；稳进 F12 时插队点完全自动化 11→12（360 币）。',
     priority: 'P1',
     category: 'labyrinth',
     impact: '突破 F11 战斗房瓶颈，多开高层紫宝箱与代币',
