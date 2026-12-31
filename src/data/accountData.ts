@@ -130,7 +130,7 @@ export const ACCOUNT_PROFILE = {
   snapshotDate: '2026-12-31',
   totalLevel: 1934,
   combatLevel: 136.7,
-  totalAssets: '17.66B',
+  totalAssets: '17.64B',
   liquidAssets: '13.41B',
   equippedValue: '6.04B',
   tradeableInventory: '7.74B',
@@ -139,7 +139,7 @@ export const ACCOUNT_PROFILE = {
   dailyProfit7d: '81.4M/天（巨龙星球 3 人队期望净利，实得节奏 72.4M/天）',
   combatGearScore: 10991,
   skillingGearScore: 6233,
-  gold: '~176M（出售挂单 126M，21/30 格）',
+  gold: '~189M（出售挂单 114M，20/30 格，0 被压价）',
   cowbells: 156,
   currentAction: '主力锤子（巨龙星球 3 人队）刷钱追攻击 127 → 135+ · 队列 #1 蜗牛(57) → #2 桃子酸奶(531) → #3 地狱深渊 T1',
   tokens: [
@@ -195,7 +195,7 @@ export const DUNGEON_TOKEN_PLANS: DungeonTokenPlan[] = [
 
 export const STALE_MARKET_ORDERS: StaleOrder[] = [
   { item: '神圣强化器 +9', qty: '0 / 1', listedPrice: '61.25M', currentAsk: '61.25M', netValue: '58.8M', age: '24h+', status: '仍是最低价，继续等成交' },
-  { item: '专家近战护符', qty: '0 / 1', listedPrice: '37.92M', currentAsk: '37.92M', netValue: '36.4M', age: '新挂', status: '12-31 09:56 挂出' },
+  { item: '专家近战护符', qty: '0 / 1', listedPrice: '37.6M', currentAsk: '37.76M', netValue: '36.09M', age: '新挂', status: '12-31 10:09 改价重挂' },
   { item: '基础防御护符', qty: '0 / 6', listedPrice: '837K', currentAsk: '837K', netValue: '4.82M', age: '2d', status: '2d 未成交，最低价横盘' },
   { item: '基础近战护符', qty: '0 / 3', listedPrice: '837K', currentAsk: '837K', netValue: '2.41M', age: '2d', status: '2d 未成交，最低价横盘' },
 ];
@@ -247,7 +247,7 @@ export const INVENTORY_CATEGORIES = [
 ];
 
 export const INVENTORY_ACTIONS: InventoryActionItem[] = [
-  { name: '剩余 32 项清仓货（61 ~ 92，见「清仓卖货」页）', qty: '32 项', estValue: '持续回血', action: 'sell', reason: '1 ~ 60 已全部挂出，市场空出格子就按「清仓卖货」表顺着挂完。' },
+  { name: '剩余 23 项尾货清仓（见「清仓卖货」页）', qty: '23 项', estValue: '持续回血', action: 'sell', reason: '旧 96 项已基本清完/挂出，市场空出格子（当前 20/30）顺着清掉尾货即可。' },
   { name: '迷宫产出的精炼碎片 / 符文 / 宝箱', qty: '随掉随卖', estValue: '每趟 ~30M+', action: 'sell', reason: '短期不自己搓迷宫装，趁新版本溢价高直接挂卖换现钞。' },
 
   { name: '剩余 ~51K 公会代币（后期配合捐材料拉 Lv.3+ 神龛）', qty: '~51,000', estValue: '永久神龛', action: 'use', reason: '10 个神龛均已点亮，力量/节奏战斗 Lv.2；中后期资产充裕后再按插件最优推荐补 Lv.3+。' },
